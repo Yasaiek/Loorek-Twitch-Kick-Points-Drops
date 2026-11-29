@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.15
+- Settings → Themes and atmosphere: 11 colour themes for the whole panel (Aurora, Sunset, Sakura, Ocean, Forest, Twitch, Kick, Autumn, Winter, Graphite and the classic Loorek), or Auto, which changes with the season.
+- Weather in the window: snow, rain, falling leaves, cherry petals or fireflies over the panel (Auto picks by the season and the day). Clicks go through it as usual; it can be switched off.
+- It piles up: snow settles on top of the tiles and drifts at the bottom, leaves heap up, rain fills a puddle with waves. Sweep it with the mouse: snow is pushed aside and puffs up, leaves fly, the puddle ripples. The piles are kept for a few hours after closing the window.
+- Day and night: the background follows the real sun and moon for your time zone – dawn, day, golden hour, dusk, and night with twinkling stars, shooting stars and the moon in its real phase. "Play a whole day" shows the full cycle in 24 seconds.
+- Holiday decorations: fairy lights along the top in December (they light up under the pointer), fireworks on New Year's Eve.
+
 ## 0.9.14
 - Settings → Window look: make the whole panel window see-through (40–100%), and pick the colour of its title bar (presets or your own colour; "Reopen the window" applies it).
 
