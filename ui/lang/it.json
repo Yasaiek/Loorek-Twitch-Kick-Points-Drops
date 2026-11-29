@@ -365,5 +365,18 @@
 "upd.failShort": "Non riuscito",
 "upd.checkedAt": "controllato {t}",
 "farm.earning": "In corso",
-"farm.got": "{a} su {b} riscattati"
+"farm.got": "{a} su {b} riscattati",
+"nav.history": "Cronologia",
+"hist.sub": "Tutto ciò che il tuo account ha ricevuto dai drop – dall'inventario Twitch, anche quanto riscattato senza Loorek. Clicca un giorno per aprirlo.",
+"hist.searchPh": "Cerca un gioco o una ricompensa…",
+"hist.count": "{n} ricompense",
+"hist.today": "Oggi",
+"hist.yesterday": "Ieri",
+"hist.loading": "Carico la cronologia…",
+"hist.none": "Nessun risultato per la ricerca.",
+"hist.empty": "Ancora nessuna ricompensa dei drop sull'account.",
+"hist.site": "account: {s}",
+"hist.noGame": "gioco sconosciuto",
+"hist.other": "Twitch",
+"err.timeout": "nessuna risposta in tempo"
 }

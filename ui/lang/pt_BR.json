@@ -365,5 +365,18 @@
 "upd.failShort": "Falhou",
 "upd.checkedAt": "verificado {t}",
 "farm.earning": "Ganhando agora",
-"farm.got": "{a} de {b} resgatados"
+"farm.got": "{a} de {b} resgatados",
+"nav.history": "Histórico",
+"hist.sub": "Tudo o que sua conta recebeu de drops – do inventário da Twitch, inclusive o que foi resgatado sem o Loorek. Clique em um dia para abri-lo.",
+"hist.searchPh": "Buscar jogo ou recompensa…",
+"hist.count": "{n} recompensas",
+"hist.today": "Hoje",
+"hist.yesterday": "Ontem",
+"hist.loading": "Carregando o histórico…",
+"hist.none": "Nada corresponde à busca.",
+"hist.empty": "Ainda não há recompensas de drops na conta.",
+"hist.site": "conta: {s}",
+"hist.noGame": "jogo desconhecido",
+"hist.other": "Twitch",
+"err.timeout": "sem resposta a tempo"
 }

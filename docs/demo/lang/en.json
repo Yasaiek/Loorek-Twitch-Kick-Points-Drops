@@ -365,5 +365,18 @@
 "upd.failShort": "Check failed",
 "upd.checkedAt": "checked {t}",
 "farm.earning": "Earning now",
-"farm.got": "claimed {a} of {b}"
+"farm.got": "claimed {a} of {b}",
+"nav.history": "History",
+"hist.sub": "Everything your account got from drops – from Twitch's inventory, including what was claimed without Loorek. Click a day to open it.",
+"hist.searchPh": "Search a game or reward…",
+"hist.count": "{n} rewards",
+"hist.today": "Today",
+"hist.yesterday": "Yesterday",
+"hist.loading": "Loading the history…",
+"hist.none": "Nothing matches the search.",
+"hist.empty": "No drop rewards on the account yet.",
+"hist.site": "account: {s}",
+"hist.noGame": "unknown game",
+"hist.other": "Twitch",
+"err.timeout": "no answer in time"
 }

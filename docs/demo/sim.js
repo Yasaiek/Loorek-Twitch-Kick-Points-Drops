@@ -184,6 +184,13 @@
       case 'kickLoginCancel': S.kick.login = false; break;
       case 'kickToken': out.result = 'bad'; break;
       case 'kickLogout': S.kick.state = 'out'; S.kick.login = false; note('info', 'L.kickOut'); break;
+      case 'history': {
+        const H = 3600e3, now = Date.now(), d0 = new Date(); d0.setHours(21, 10, 0, 0);
+        const g = (n) => Object.values(GAMES).find((x) => x.name === n) || {};
+        const it = (h, name, game, loorek, img) => ({ name, game, art: g(game).art || '', campaign: '', at: d0.getTime() - h * H, count: 1, loorek, img: img || (g(game).art || '') });
+        out.items = [it(0.2, 'R4 Operator Card', 'Rainbow Six Siege', true), it(1.1, 'Weekly Crate', 'Apex Legends', true), it(2.4, 'Wraith Charm', 'Apex Legends', true), it(25, 'Dreadnought Banner', 'Sea of Thieves', true), it(26.5, 'Ancient Spark Emote', 'Sea of Thieves', false), it(49, 'Tactical Warning', 'Cyberpunk 2077', true), it(52, 'Neon Jacket', 'Cyberpunk 2077', true), it(98, 'Primogem Pack', 'Genshin Impact', false)].map((x) => ({ ...x, at: Math.min(x.at, now - 60e3) }));
+        break;
+      }
       case 'queueToggle': toggle(S.queue, (q.game || {}).id); break;
       case 'queueReorder': reorder(S.queue, q.order || [], (id) => id); break;
       case 'trackToggle': toggle(S.tracked, (q.game || {}).id); break;

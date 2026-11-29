@@ -274,6 +274,7 @@ func (e *Engine) fetchDrops(now time.Time) bool {
 	}
 	inventory := dig(inv, "currentUser", "inventory")
 	e.dumpInventory(inventory)
+	defer func() { e.hist.fromInventory(list(dig(inventory, "gameEventDrops")), e.campsCopy()) }()
 	claimed := map[string]time.Time{}
 	for _, b := range list(dig(inventory, "gameEventDrops")) {
 		claimed[str(dig(b, "id"))] = parseTime(dig(b, "lastAwardedAt"))
@@ -401,6 +402,7 @@ func (e *Engine) claimDrops(now time.Time) {
 				e.drops.nextFetch = next // a daily reward: read when its next round opens
 			}
 			e.mu.Unlock()
+			e.hist.claimed(j.c, j.d, now)
 			e.log.OK("L.claimed", j.d.Name, j.c.Game.Name)
 			continue
 		}
@@ -1047,4 +1049,15 @@ func (e *Engine) trackToggle(g GameRef) {
 	e.saveSettings()
 	e.mu.Unlock()
 	e.poke()
+}
+
+// campsCopy: the open campaigns, for the history to learn which game each reward belongs to.
+func (e *Engine) campsCopy() map[string]*Campaign {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	m := make(map[string]*Campaign, len(e.drops.camps))
+	for k, v := range e.drops.camps {
+		m[k] = v
+	}
+	return m
 }

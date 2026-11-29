@@ -505,6 +505,8 @@ func (s *server) handleOp(req opReq) map[string]any {
 		} else {
 			go e.quitApp()
 		}
+	case "history": // the drops history (Drops → History)
+		return map[string]any{"ok": true, "items": e.hist.view()}
 	case "dataOpen":
 		openFolder(e.dir)
 	case "dataPick": // the system folder picker; the program's own folder is made inside the one picked

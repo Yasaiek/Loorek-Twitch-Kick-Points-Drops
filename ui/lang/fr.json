@@ -365,5 +365,18 @@
 "upd.failShort": "Échec",
 "upd.checkedAt": "vérifié à {t}",
 "farm.earning": "En cours",
-"farm.got": "{a} sur {b} récupérés"
+"farm.got": "{a} sur {b} récupérés",
+"nav.history": "Historique",
+"hist.sub": "Tout ce que votre compte a reçu des drops – depuis l'inventaire Twitch, y compris ce qui a été récupéré sans Loorek. Cliquez sur un jour pour l'ouvrir.",
+"hist.searchPh": "Rechercher un jeu ou une récompense…",
+"hist.count": "{n} récompenses",
+"hist.today": "Aujourd'hui",
+"hist.yesterday": "Hier",
+"hist.loading": "Chargement de l'historique…",
+"hist.none": "Rien ne correspond à la recherche.",
+"hist.empty": "Aucune récompense de drop sur le compte pour l'instant.",
+"hist.site": "compte : {s}",
+"hist.noGame": "jeu inconnu",
+"hist.other": "Twitch",
+"err.timeout": "pas de réponse à temps"
 }

@@ -365,5 +365,18 @@
 "upd.failShort": "Nie udało się",
 "upd.checkedAt": "sprawdzono {t}",
 "farm.earning": "Teraz zdobywasz",
-"farm.got": "odebrane {a} z {b}"
+"farm.got": "odebrane {a} z {b}",
+"nav.history": "Historia",
+"hist.sub": "Wszystko, co wpadło na Twoje konto z dropów – z ekwipunku Twitcha, także odebrane bez Loorka. Kliknij dzień, żeby go rozwinąć.",
+"hist.searchPh": "Szukaj gry albo nagrody…",
+"hist.count": "{n} nagród",
+"hist.today": "Dziś",
+"hist.yesterday": "Wczoraj",
+"hist.loading": "Wczytuję historię…",
+"hist.none": "Nic nie pasuje do wyszukiwania.",
+"hist.empty": "Na koncie nie ma jeszcze żadnych nagród z dropów.",
+"hist.site": "konto: {s}",
+"hist.noGame": "nieznana gra",
+"hist.other": "Twitch",
+"err.timeout": "brak odpowiedzi na czas"
 }

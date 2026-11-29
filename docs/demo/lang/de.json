@@ -365,5 +365,18 @@
 "upd.failShort": "Fehlgeschlagen",
 "upd.checkedAt": "geprüft {t}",
 "farm.earning": "Gerade dran",
-"farm.got": "{a} von {b} abgeholt"
+"farm.got": "{a} von {b} abgeholt",
+"nav.history": "Verlauf",
+"hist.sub": "Alles, was dein Konto aus Drops bekommen hat – aus dem Twitch-Inventar, auch ohne Loorek Abgeholtes. Klick auf einen Tag, um ihn aufzuklappen.",
+"hist.searchPh": "Spiel oder Belohnung suchen…",
+"hist.count": "{n} Belohnungen",
+"hist.today": "Heute",
+"hist.yesterday": "Gestern",
+"hist.loading": "Lade den Verlauf…",
+"hist.none": "Nichts passt zur Suche.",
+"hist.empty": "Noch keine Drop-Belohnungen auf dem Konto.",
+"hist.site": "Konto: {s}",
+"hist.noGame": "unbekanntes Spiel",
+"hist.other": "Twitch",
+"err.timeout": "keine Antwort rechtzeitig"
 }

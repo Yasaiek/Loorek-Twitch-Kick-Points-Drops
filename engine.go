@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-var version = "0.9.9" // a variable so that test builds can override it
+var version = "0.9.10" // a variable so that test builds can override it
 const appName = "Loorek"
 
 // speed > 1 shortens every waiting time (tests only: DROPOMAT_FAST).
@@ -102,10 +102,11 @@ type chanRT struct {
 }
 
 type Engine struct {
-	mu  sync.Mutex
-	dir string
-	log *Logger
-	c   *Client
+	hist history // what the account received from drops (history.go)
+	mu   sync.Mutex
+	dir  string
+	log  *Logger
+	c    *Client
 
 	set       Settings
 	auth      AuthFile
@@ -153,6 +154,7 @@ func newEngine(dir string) *Engine {
 		chans: map[string]*chanRT{}, wake: make(chan struct{}, 1), quit: make(chan struct{}), started: time.Now(),
 	}
 	e.drops.init()
+	e.hist.dir = dir
 	loadSettings(dir, &e.set)
 	if !e.set.StatsInit {
 		e.set.Stats, e.set.StatsInit = true, true

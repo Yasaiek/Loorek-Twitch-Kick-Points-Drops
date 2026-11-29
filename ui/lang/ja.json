@@ -365,5 +365,18 @@
 "upd.failShort": "失敗しました",
 "upd.checkedAt": "確認: {t}",
 "farm.earning": "獲得中",
-"farm.got": "{b} 個中 {a} 個受け取り済み"
+"farm.got": "{b} 個中 {a} 個受け取り済み",
+"nav.history": "履歴",
+"hist.sub": "アカウントがドロップで受け取ったすべて（Twitch のインベントリから。Loorek を使わずに受け取ったものも含む）。日付をクリックすると開きます。",
+"hist.searchPh": "ゲームや報酬を検索…",
+"hist.count": "{n} 件の報酬",
+"hist.today": "今日",
+"hist.yesterday": "昨日",
+"hist.loading": "履歴を読み込み中…",
+"hist.none": "検索に一致するものはありません。",
+"hist.empty": "アカウントにはまだドロップ報酬がありません。",
+"hist.site": "アカウント: {s}",
+"hist.noGame": "不明なゲーム",
+"hist.other": "Twitch",
+"err.timeout": "時間内に応答なし"
 }

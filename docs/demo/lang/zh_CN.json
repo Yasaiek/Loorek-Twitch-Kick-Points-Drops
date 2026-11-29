@@ -365,5 +365,18 @@
 "upd.failShort": "检查失败",
 "upd.checkedAt": "检查于 {t}",
 "farm.earning": "正在获取",
-"farm.got": "已领取 {a}/{b}"
+"farm.got": "已领取 {a}/{b}",
+"nav.history": "历史",
+"hist.sub": "你的账号从掉宝获得的一切——来自 Twitch 库存，包括不通过 Loorek 领取的。点击某一天展开。",
+"hist.searchPh": "搜索游戏或奖励…",
+"hist.count": "{n} 个奖励",
+"hist.today": "今天",
+"hist.yesterday": "昨天",
+"hist.loading": "正在加载历史…",
+"hist.none": "没有匹配的结果。",
+"hist.empty": "账号上还没有掉宝奖励。",
+"hist.site": "账号：{s}",
+"hist.noGame": "未知游戏",
+"hist.other": "Twitch",
+"err.timeout": "未及时响应"
 }

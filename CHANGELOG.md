@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.10
+- Drops → History: everything your account got from drops, straight from Twitch's inventory (also what was claimed without Loorek) – picture, name, game, time, and whether Loorek claimed it. Grouped by day; a day folds open and shut with an animation, and there is a search.
+- Loorek remembers which game and campaign each reward belongs to, so older rewards keep their game name; for rewards it never saw, the site of the account link is shown.
+- Watching: one slow video chunk from Twitch's servers no longer counts as a failure if the others answered, and watch errors no longer carry the whole long address ("no answer in time").
+
 ## 0.9.9
 - The Discord status test button is gone again (the status works); the status line still says what went wrong, if anything.
 

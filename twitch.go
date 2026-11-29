@@ -425,35 +425,54 @@ func (c *Client) touchStream(playlist string) (gone bool, err error) {
 	req.Close = true
 	res, err := c.http.Do(req)
 	if err != nil {
-		return false, err
+		return false, shortNetErr("playlist", err)
 	}
 	raw, _ := io.ReadAll(io.LimitReader(res.Body, 1<<20))
 	res.Body.Close()
 	if res.StatusCode >= 400 {
 		return true, nil
 	}
-	n := 0
+	n, ok := 0, 0
+	var lastErr error
 	for _, line := range strings.Split(string(raw), "\n") {
 		line = strings.TrimSpace(line)
 		if !strings.HasPrefix(line, "http") {
 			continue
 		}
+		n++
 		hreq, _ := http.NewRequest("HEAD", line, nil)
 		hreq.Header.Set("User-Agent", userAgent)
 		hres, err := c.http.Do(hreq)
 		if err != nil {
-			return false, err
+			lastErr = shortNetErr("chunk", err) // one slow chunk (Twitch's servers) is not a failure if others answered
+			continue
 		}
 		hres.Body.Close()
 		if hres.StatusCode != 200 {
-			return false, fmt.Errorf("chunk: HTTP %d", hres.StatusCode)
+			lastErr = fmt.Errorf("chunk: HTTP %d", hres.StatusCode)
+			continue
 		}
-		n++
+		ok++
 	}
 	if n == 0 {
 		return true, nil
 	}
+	if ok == 0 && lastErr != nil {
+		return false, lastErr
+	}
 	return false, nil
+}
+
+// shortNetErr: a network error without the long address of the request ("chunk: no answer in time").
+func shortNetErr(what string, err error) error {
+	var ue *url.Error
+	if errors.As(err, &ue) {
+		if ue.Timeout() {
+			return fmt.Errorf("%s: %s", what, tr("err.timeout"))
+		}
+		return fmt.Errorf("%s: %v", what, ue.Err)
+	}
+	return fmt.Errorf("%s: %v", what, err)
 }
 
 var (

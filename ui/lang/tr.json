@@ -365,5 +365,18 @@
 "upd.failShort": "Başarısız",
 "upd.checkedAt": "kontrol: {t}",
 "farm.earning": "Şu an kazanılan",
-"farm.got": "{b} içinden {a} alındı"
+"farm.got": "{b} içinden {a} alındı",
+"nav.history": "Geçmiş",
+"hist.sub": "Hesabının droplardan aldığı her şey – Twitch envanterinden, Loorek olmadan alınanlar da. Açmak için bir güne tıkla.",
+"hist.searchPh": "Oyun veya ödül ara…",
+"hist.count": "{n} ödül",
+"hist.today": "Bugün",
+"hist.yesterday": "Dün",
+"hist.loading": "Geçmiş yükleniyor…",
+"hist.none": "Aramayla eşleşen bir şey yok.",
+"hist.empty": "Hesapta henüz drop ödülü yok.",
+"hist.site": "hesap: {s}",
+"hist.noGame": "bilinmeyen oyun",
+"hist.other": "Twitch",
+"err.timeout": "zamanında yanıt yok"
 }
