@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.11
+- Drops → History has a "By game" view: every game with its rewards, the days it was dropped on, the date range and how long Loorek watched for it. Open a game to see each day: what came (picture, name, time) and how long it was watched that day – days that were only watched count too.
+- Loorek now records how long it watches for each game's drops, per day, and how many minutes each drop it claimed needed.
+
 ## 0.9.10
 - Drops → History: everything your account got from drops, straight from Twitch's inventory (also what was claimed without Loorek) – picture, name, game, time, and whether Loorek claimed it. Grouped by day; a day folds open and shut with an animation, and there is a search.
 - Loorek remembers which game and campaign each reward belongs to, so older rewards keep their game name; for rewards it never saw, the site of the account link is shown.

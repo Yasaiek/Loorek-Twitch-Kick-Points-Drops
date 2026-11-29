@@ -378,5 +378,13 @@
 "hist.site": "акаунт: {s}",
 "hist.noGame": "невідома гра",
 "hist.other": "Twitch",
-"err.timeout": "немає відповіді вчасно"
+"err.timeout": "немає відповіді вчасно",
+"hist.byDay": "За днями",
+"hist.byGame": "За іграми",
+"hist.nRewards": "нагород: {n}",
+"hist.nDays": "днів: {n}",
+"hist.watched": "переглянуто {t}",
+"hist.onlyWatched": "лише перегляд",
+"hist.watchedDay": "переглянуто",
+"hist.needed": "потрібно"
 }

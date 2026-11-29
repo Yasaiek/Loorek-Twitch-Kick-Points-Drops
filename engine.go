@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-var version = "0.9.10" // a variable so that test builds can override it
+var version = "0.9.11" // a variable so that test builds can override it
 const appName = "Loorek"
 
 // speed > 1 shortens every waiting time (tests only: DROPOMAT_FAST).
@@ -615,13 +615,20 @@ func (e *Engine) watchOnce(ch *chanRT, now time.Time) {
 		return
 	}
 	e.mu.Lock()
+	var dropGame GameRef
+	var dropSec int64
 	if !ch.lastOK.IsZero() {
 		if d := now.Sub(ch.lastOK); d < iv(90*time.Second) {
-			ch.WatchedSec += int64(d * time.Duration(speed) / time.Second)
+			sec := int64(d * time.Duration(speed) / time.Second)
+			ch.WatchedSec += sec
+			if f := e.drops.cur; f != nil && f.ch == ch { // watching for a game's drops: counts in Drops → History
+				dropGame, dropSec = f.game, sec
+			}
 		}
 	}
 	ch.lastOK, ch.fails, ch.gone, ch.Err = now, 0, 0, ""
 	e.mu.Unlock()
+	e.hist.watched(dropGame, now, dropSec)
 
 	if now.Sub(ch.lastSpade) >= iv(time.Minute) {
 		if ch.spade == "" && now.Sub(ch.spadeTried) > iv(10*time.Minute) {

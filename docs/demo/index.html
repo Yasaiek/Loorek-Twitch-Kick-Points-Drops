@@ -475,6 +475,24 @@ input[type=text], input[type=number], .lang-btn { background: #0e101a; border-ra
 .hitem .tag { font-size: 10.5px; font-weight: 700; letter-spacing: .03em; padding: 2px 7px; border-radius: 6px; color: #dff3ff; background: rgba(54,179,255,.22); }
 .hitem .tag.x { color: var(--sub); background: rgba(255,255,255,.06); }
 .hempty { padding: 40px 16px; text-align: center; color: var(--sub); }
+.hmode { display: inline-flex; padding: 3px; gap: 2px; border-radius: 11px; background: var(--card); border: 1px solid var(--line); }
+.hmode button { all: unset; cursor: pointer; padding: 6px 12px; border-radius: 8px; font: 600 12.5px var(--display); color: var(--sub); transition: all .2s var(--ease); }
+.hmode button.on { color: #fff; background: var(--grad); box-shadow: 0 6px 16px -8px rgba(54,179,255,.8); }
+.hday .gart { width: 38px; height: 50px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: var(--card-3); }
+.hday .gstats { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.hday .gstats em { font-style: normal; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 7px; background: rgba(255,255,255,.06); color: var(--text); }
+.gdays { display: flex; flex-direction: column; gap: 6px; padding: 0 12px 12px; }
+.gday { display: grid; grid-template-columns: 150px 1fr auto; gap: 12px; align-items: center; padding: 9px 12px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--line); opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s var(--ease); }
+.hday.open .gday { opacity: 1; transform: none; }
+.gday .gd b { display: block; font-size: 13.5px; } .gday .gd span { font-size: 11.5px; color: var(--sub); }
+.gday .gr { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.gday .gr i { display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-size: 12px; padding: 3px 8px 3px 3px; border-radius: 8px; background: rgba(255,255,255,.05); max-width: 260px; }
+.gday .gr i img { width: 24px; height: 24px; border-radius: 6px; object-fit: contain; background: var(--card-3); }
+.gday .gr i span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gday .gr .none { color: var(--dim); font-size: 12px; }
+.gday .gw { text-align: right; font: 650 13px var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gday .gw small { display: block; font: 500 11px var(--display); color: var(--sub); }
+@media (max-width: 760px) { .gday { grid-template-columns: 1fr auto; } .gday .gr { grid-column: 1 / -1; } }
 /* update screen while Loorek downloads and restarts, and "what's new" once it is back */
 .updscr { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 40%, rgba(96,205,255,.2), rgba(6,6,8,.93) 60%); backdrop-filter: blur(10px); animation: ufade .3s ease; }
 .updscr[hidden] { display: none; }
@@ -548,7 +566,7 @@ input[type=text], input[type=number], .lang-btn { background: #0e101a; border-ra
     </div>
     <div class="pane" id="sub-history">
       <div class="pane-head"><p data-i="hist.sub"></p></div>
-      <div class="toolbar"><input type="text" id="histSearch" data-ip="hist.searchPh" autocomplete="off" spellcheck="false"><span class="sub" id="histInfo"></span></div>
+      <div class="toolbar"><div class="hmode" id="histMode"><button type="button" class="on" data-m="days" data-i="hist.byDay"></button><button type="button" data-m="games" data-i="hist.byGame"></button></div><input type="text" id="histSearch" data-ip="hist.searchPh" autocomplete="off" spellcheck="false"><span class="sub" id="histInfo"></span></div>
       <div class="hist" id="histList"></div>
     </div>
     <div class="pane" id="sub-queue">
@@ -714,7 +732,7 @@ input[type=text], input[type=number], .lang-btn { background: #0e101a; border-ra
   </div>
 </div>
 
-<script>window.LOOREK_VERSION = "0.9.10";</script>
+<script>window.LOOREK_VERSION = "0.9.11";</script>
 <script src="sim.js"></script>
 <script>
 const KEY = '__KEY__';
@@ -1361,13 +1379,20 @@ async function whatsNew() {
 }
 
 // Drops → History: everything the account got from drops, by day; a day folds open and shut
-let HIST = null, histAt = 0;
+let HIST = null, histAt = 0, HWATCH = {}, histMode = 'days';
+try { histMode = localStorage.getItem('histMode') || 'days'; } catch (e) {}
+document.querySelectorAll('#histMode button').forEach((b) => {
+  b.classList.toggle('on', b.dataset.m === histMode);
+  b.onclick = () => { histMode = b.dataset.m; try { localStorage.setItem('histMode', histMode); } catch (e) {} document.querySelectorAll('#histMode button').forEach((x) => x.classList.toggle('on', x === b)); renderHistory(); };
+});
+const hm = (sec) => { const m = Math.round(sec / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : ''); };
+const dayKey = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const histOpen = new Set(); let histInit = false;
 const SITES = { 'marvelrivals.com': 'Marvel Rivals', 'seaofthieves.com': 'Sea of Thieves', 'cdprojektred.com': 'CD PROJEKT RED', 'ubi.com': 'Ubisoft', 'facepunch.com': 'Rust', 'ea.com': 'EA', 'gaijin.net': 'Gaijin', 'aniimo.com': 'Aniimo', 'epicgames.com': 'Epic Games', 'blizzard.com': 'Blizzard', 'battle.net': 'Blizzard', 'riotgames.com': 'Riot Games', 'rockstargames.com': 'Rockstar', 'bungie.net': 'Bungie', 'embark-studios.com': 'Embark Studios' };
 async function loadHistory(force) {
   if (!force && HIST && Date.now() - histAt < 60000) { renderHistory(); return; }
   const r = await op({ op: 'history' });
-  if (r && r.items) { HIST = r.items; histAt = Date.now(); }
+  if (r && r.items) { HIST = r.items; HWATCH = r.watch || {}; histAt = Date.now(); }
   renderHistory();
 }
 setInterval(() => { if ($('sub-history').classList.contains('on') && !document.hidden) loadHistory(); }, 60000);
@@ -1387,6 +1412,7 @@ function renderHistory() {
   const items = HIST.filter((x) => !qq || [x.name, x.game, x.campaign, x.site, SITES[x.site]].some((v) => v && String(v).toLowerCase().includes(qq)));
   $('histInfo').textContent = tr('hist.count', { n: items.length });
   if (!items.length) { box.append(el('div', 'hempty', tr(HIST.length ? 'hist.none' : 'hist.empty'))); return; }
+  if (histMode === 'games') { renderHistGames(box, items, qq); return; }
   const days = new Map();
   for (const x of items) { const d = new Date(x.at), k = d.toDateString(); if (!days.has(k)) days.set(k, { d, list: [] }); days.get(k).list.push(x); }
   let n = 0;
@@ -1415,6 +1441,54 @@ function renderHistory() {
     });
     inner.append(its); body.append(inner); day.append(head, body); box.append(day); n++;
   }
+  histInit = true;
+}
+// History by game: per game the days it was dropped on – what came that day and how long Loorek watched
+function renderHistGames(box, items, qq) {
+  const games = new Map(), name = (x) => x.game || SITES[x.site] || (x.site ? tr('hist.site', { s: x.site }) : tr('hist.noGame'));
+  const G = (n) => { if (!games.has(n)) games.set(n, { name: n, art: '', items: [], days: new Map(), watch: 0, last: 0 }); return games.get(n); };
+  for (const x of items) {
+    const g = G(name(x)); g.items.push(x); if (x.art) g.art = x.art; g.last = Math.max(g.last, x.at);
+    const k = dayKey(new Date(x.at)); if (!g.days.has(k)) g.days.set(k, { rewards: [], sec: 0 }); g.days.get(k).rewards.push(x);
+  }
+  for (const [n, w] of Object.entries(HWATCH)) { // days only watched (nothing came yet) count too
+    if (qq && !n.toLowerCase().includes(qq) && !games.has(n)) continue;
+    const g = G(n); if (w.art && !g.art) g.art = w.art;
+    for (const [k, sec] of Object.entries(w.days || {})) { if (!g.days.has(k)) g.days.set(k, { rewards: [], sec: 0 }); g.days.get(k).sec += sec; g.watch += sec; const t = new Date(k + 'T12:00').getTime(); g.last = Math.max(g.last, t); }
+  }
+  const list = [...games.values()].sort((a, b) => b.last - a.last);
+  let n = 0;
+  for (const g of list) {
+    const k = 'g:' + g.name;
+    if (!histInit && n < 1) histOpen.add(k);
+    const card = el('div', 'hday' + (histOpen.has(k) || qq ? ' open' : '')); card.style.animationDelay = Math.min(n, 10) * 40 + 'ms';
+    const head = el('button'); head.type = 'button';
+    if (g.art) { const a = el('img', 'gart'); a.src = g.art; a.alt = ''; head.append(a); }
+    const keys = [...g.days.keys()].sort();
+    const hd = el('div', 'hd'), st = el('div', 'gstats');
+    st.append(el('em', '', tr('hist.nRewards', { n: g.items.length })), el('em', '', tr('hist.nDays', { n: keys.length })));
+    if (g.watch) st.append(el('em', '', tr('hist.watched', { t: hm(g.watch) })));
+    if (keys.length) st.append(el('em', '', keys.length > 1 ? new Date(keys[0] + 'T12:00').toLocaleDateString(LOC, { day: 'numeric', month: 'short' }) + ' – ' + new Date(keys[keys.length - 1] + 'T12:00').toLocaleDateString(LOC, { day: 'numeric', month: 'short' }) : new Date(keys[0] + 'T12:00').toLocaleDateString(LOC, { day: 'numeric', month: 'short' })));
+    hd.append(el('b', '', g.name), st);
+    const th = el('div', 'thumbs'); for (const x of g.items.slice(0, 5)) { const i = el('i'); if (x.img) i.style.backgroundImage = `url("${x.img}")`; th.append(i); }
+    const chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); chev.setAttribute('viewBox', '0 0 24 24'); chev.classList.add('chev'); chev.innerHTML = '<path d="m6 9 6 6 6-6"/>';
+    head.append(hd, th, el('span', 'cnt', String(g.items.length)), chev);
+    head.onclick = () => { card.classList.toggle('open'); card.classList.contains('open') ? histOpen.add(k) : histOpen.delete(k); };
+    const body = el('div', 'hbody'), inner = el('div'), ds = el('div', 'gdays');
+    keys.slice().reverse().forEach((dk, i) => {
+      const d = g.days.get(dk), row = el('div', 'gday'); row.style.transitionDelay = Math.min(i, 12) * 25 + 'ms';
+      const dd = el('div', 'gd'), dt = new Date(dk + 'T12:00');
+      dd.append(el('b', '', dayLabel(dt)), el('span', '', d.rewards.length ? tr('hist.nRewards', { n: d.rewards.length }) : tr('hist.onlyWatched')));
+      const gr = el('div', 'gr');
+      if (d.rewards.length) for (const x of d.rewards) { const c = el('i'); if (x.img) { const im = el('img'); im.src = x.img; im.alt = ''; im.loading = 'lazy'; c.append(im); } c.append(el('span', '', x.name + ' · ' + new Date(x.at).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' }))); gr.append(c); }
+      else gr.append(el('span', 'none', '—'));
+      const need = d.rewards.reduce((s, x) => s + (x.req || 0), 0);
+      const gw = el('div', 'gw'); gw.append(document.createTextNode(d.sec ? hm(d.sec) : need ? hm(need * 60) : '–'), el('small', '', d.sec ? tr('hist.watchedDay') : need ? tr('hist.needed') : ''));
+      row.append(dd, gr, gw); ds.append(row);
+    });
+    inner.append(ds); body.append(inner); card.append(head, body); box.append(card); n++;
+  }
+  if (!list.length) box.append(el('div', 'hempty', tr('hist.none')));
   histInit = true;
 }
 // The app restarts itself after an update, so a short break is normal; a longer one gets a hint what to do.

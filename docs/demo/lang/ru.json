@@ -378,5 +378,13 @@
 "hist.site": "аккаунт: {s}",
 "hist.noGame": "неизвестная игра",
 "hist.other": "Twitch",
-"err.timeout": "нет ответа вовремя"
+"err.timeout": "нет ответа вовремя",
+"hist.byDay": "По дням",
+"hist.byGame": "По играм",
+"hist.nRewards": "наград: {n}",
+"hist.nDays": "дней: {n}",
+"hist.watched": "просмотрено {t}",
+"hist.onlyWatched": "только просмотр",
+"hist.watchedDay": "просмотрено",
+"hist.needed": "требовалось"
 }

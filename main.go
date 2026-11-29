@@ -153,6 +153,7 @@ func main() {
 		e.log.OK("L.dataMoved", dir)
 	}
 	e.onQuit = func() {
+		e.hist.save()
 		os.Remove(instPath)
 		time.AfterFunc(300*time.Millisecond, func() { os.Exit(0) })
 	}

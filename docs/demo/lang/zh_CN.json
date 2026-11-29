@@ -378,5 +378,13 @@
 "hist.site": "账号：{s}",
 "hist.noGame": "未知游戏",
 "hist.other": "Twitch",
-"err.timeout": "未及时响应"
+"err.timeout": "未及时响应",
+"hist.byDay": "按日期",
+"hist.byGame": "按游戏",
+"hist.nRewards": "奖励：{n}",
+"hist.nDays": "天数：{n}",
+"hist.watched": "观看 {t}",
+"hist.onlyWatched": "仅观看",
+"hist.watchedDay": "观看",
+"hist.needed": "需要"
 }

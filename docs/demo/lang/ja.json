@@ -378,5 +378,13 @@
 "hist.site": "アカウント: {s}",
 "hist.noGame": "不明なゲーム",
 "hist.other": "Twitch",
-"err.timeout": "時間内に応答なし"
+"err.timeout": "時間内に応答なし",
+"hist.byDay": "日付別",
+"hist.byGame": "ゲーム別",
+"hist.nRewards": "報酬: {n}",
+"hist.nDays": "日数: {n}",
+"hist.watched": "視聴 {t}",
+"hist.onlyWatched": "視聴のみ",
+"hist.watchedDay": "視聴",
+"hist.needed": "必要"
 }

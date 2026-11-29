@@ -378,5 +378,13 @@
 "hist.site": "Konto: {s}",
 "hist.noGame": "unbekanntes Spiel",
 "hist.other": "Twitch",
-"err.timeout": "keine Antwort rechtzeitig"
+"err.timeout": "keine Antwort rechtzeitig",
+"hist.byDay": "Nach Tagen",
+"hist.byGame": "Nach Spielen",
+"hist.nRewards": "Belohnungen: {n}",
+"hist.nDays": "Tage: {n}",
+"hist.watched": "geschaut {t}",
+"hist.onlyWatched": "nur geschaut",
+"hist.watchedDay": "geschaut",
+"hist.needed": "benötigt"
 }

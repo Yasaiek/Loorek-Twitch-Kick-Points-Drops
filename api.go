@@ -506,7 +506,7 @@ func (s *server) handleOp(req opReq) map[string]any {
 			go e.quitApp()
 		}
 	case "history": // the drops history (Drops → History)
-		return map[string]any{"ok": true, "items": e.hist.view()}
+		return map[string]any{"ok": true, "items": e.hist.view(), "watch": e.hist.watchView()}
 	case "dataOpen":
 		openFolder(e.dir)
 	case "dataPick": // the system folder picker; the program's own folder is made inside the one picked
@@ -538,6 +538,7 @@ func (s *server) handleOp(req opReq) map[string]any {
 }
 
 func (e *Engine) shutdown() {
+	e.hist.save() // the last minute of watching time
 	select {
 	case <-e.quit:
 	default:

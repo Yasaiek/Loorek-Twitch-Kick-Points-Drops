@@ -37,6 +37,13 @@ type claimRec struct {
 	Game     GameRef   `json:"game"`
 	Campaign string    `json:"campaign"`
 	Benefits []string  `json:"benefits"`
+	Req      int64     `json:"req"` // minutes of watching the drop needed
+}
+
+// watched: how long Loorek watched for a game's drops, per day ("2026-11-29" -> seconds)
+type watchRec struct {
+	Game GameRef          `json:"game"`
+	Days map[string]int64 `json:"days"`
 }
 
 type history struct {
@@ -45,6 +52,8 @@ type history struct {
 	inv     []histReward          // the last inventory read
 	rewards map[string]rewardInfo // reward id -> its game and campaign
 	claims  []claimRec            // what Loorek claimed
+	watch   map[string]*watchRec  // game name -> time spent watching for its drops
+	savedAt time.Time
 	loaded  bool
 }
 
@@ -56,6 +65,51 @@ func (h *history) load() {
 	h.rewards = map[string]rewardInfo{}
 	readJSON(filepath.Join(h.dir, "rewards.json"), &h.rewards)
 	readJSON(filepath.Join(h.dir, "claims.json"), &h.claims)
+	h.watch = map[string]*watchRec{}
+	readJSON(filepath.Join(h.dir, "watched.json"), &h.watch)
+}
+
+// watched: Loorek watched for this game's drops for a while (saved at most once a minute).
+func (h *history) watched(g GameRef, at time.Time, sec int64) {
+	if g.Name == "" || sec <= 0 {
+		return
+	}
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	h.load()
+	w := h.watch[g.Name]
+	if w == nil {
+		w = &watchRec{Days: map[string]int64{}}
+		h.watch[g.Name] = w
+	}
+	if g.Art != "" || w.Game.Name == "" {
+		w.Game = g
+	}
+	w.Days[at.Format("2006-01-02")] += sec
+	if time.Since(h.savedAt) > time.Minute {
+		h.savedAt = time.Now()
+		writeJSON(filepath.Join(h.dir, "watched.json"), h.watch)
+	}
+}
+
+func (h *history) save() {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	if h.loaded {
+		writeJSON(filepath.Join(h.dir, "watched.json"), h.watch)
+	}
+}
+
+// watchView: the time spent per game and day.
+func (h *history) watchView() map[string]any {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	h.load()
+	out := map[string]any{}
+	for name, w := range h.watch {
+		out[name] = map[string]any{"art": w.Game.Art, "days": w.Days}
+	}
+	return out
 }
 
 // fromInventory: Twitch's list of rewards received, and the open campaigns to learn their games from.
@@ -94,7 +148,7 @@ func (h *history) claimed(c *Campaign, d *Drop, at time.Time) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	h.load()
-	h.claims = append(h.claims, claimRec{At: at, Drop: d.Name, Img: d.Img, Game: c.Game, Campaign: c.Name, Benefits: d.Benefits})
+	h.claims = append(h.claims, claimRec{At: at, Drop: d.Name, Img: d.Img, Game: c.Game, Campaign: c.Name, Benefits: d.Benefits, Req: d.Req})
 	if len(h.claims) > 2000 {
 		h.claims = h.claims[len(h.claims)-2000:]
 	}
@@ -121,7 +175,7 @@ func (h *history) view() []map[string]any {
 			item["game"], item["art"], item["campaign"] = info.Game.Name, info.Game.Art, info.Campaign
 		}
 		if c := byBenefit[r.ID]; c != nil && absDur(c.At.Sub(r.At)) < 30*time.Minute {
-			item["loorek"] = true
+			item["loorek"], item["req"] = true, c.Req
 			used[c] = true
 			if !known {
 				item["game"], item["art"], item["campaign"] = c.Game.Name, c.Game.Art, c.Campaign
@@ -143,7 +197,7 @@ func (h *history) view() []map[string]any {
 			}
 		}
 		if !dup {
-			out = append(out, map[string]any{"name": c.Drop, "img": c.Img, "at": ms(c.At), "count": 1, "game": c.Game.Name, "art": c.Game.Art, "campaign": c.Campaign, "loorek": true})
+			out = append(out, map[string]any{"name": c.Drop, "img": c.Img, "at": ms(c.At), "count": 1, "game": c.Game.Name, "art": c.Game.Art, "campaign": c.Campaign, "loorek": true, "req": c.Req})
 		}
 	}
 	sort.SliceStable(out, func(i, j int) bool { return out[i]["at"].(int64) > out[j]["at"].(int64) })

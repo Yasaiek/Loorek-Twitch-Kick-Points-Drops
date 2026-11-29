@@ -378,5 +378,13 @@
 "hist.site": "hesap: {s}",
 "hist.noGame": "bilinmeyen oyun",
 "hist.other": "Twitch",
-"err.timeout": "zamanında yanıt yok"
+"err.timeout": "zamanında yanıt yok",
+"hist.byDay": "Güne göre",
+"hist.byGame": "Oyuna göre",
+"hist.nRewards": "ödül: {n}",
+"hist.nDays": "gün: {n}",
+"hist.watched": "izlendi {t}",
+"hist.onlyWatched": "yalnızca izlendi",
+"hist.watchedDay": "izlendi",
+"hist.needed": "gereken"
 }

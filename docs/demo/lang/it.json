@@ -378,5 +378,13 @@
 "hist.site": "account: {s}",
 "hist.noGame": "gioco sconosciuto",
 "hist.other": "Twitch",
-"err.timeout": "nessuna risposta in tempo"
+"err.timeout": "nessuna risposta in tempo",
+"hist.byDay": "Per giorno",
+"hist.byGame": "Per gioco",
+"hist.nRewards": "ricompense: {n}",
+"hist.nDays": "giorni: {n}",
+"hist.watched": "guardato {t}",
+"hist.onlyWatched": "solo guardato",
+"hist.watchedDay": "guardato",
+"hist.needed": "richiesto"
 }
