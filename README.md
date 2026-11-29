@@ -29,6 +29,8 @@
 | ![Drop campaigns](docs/img/camps.png) | ![Queue](docs/img/queue.png) |
 | **Twitch points** | **Kick points** |
 | ![Twitch points](docs/img/points.png) | ![Kick points](docs/img/kick.png) |
+| **Drops history** | **Settings** |
+| ![Drops history](docs/img/history.png) | ![Settings](docs/img/settings.png) |
 
 ## Getting started
 

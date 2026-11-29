@@ -29,6 +29,8 @@
 | ![Campanhas de drops](../img/camps.png) | ![Fila](../img/queue.png) |
 | **Pontos da Twitch** | **Pontos do Kick** |
 | ![Pontos da Twitch](../img/points.png) | ![Pontos do Kick](../img/kick.png) |
+| **Histórico de drops** | **Configurações** |
+| ![Histórico de drops](../img/history.png) | ![Configurações](../img/settings.png) |
 
 ## Primeiros passos
 

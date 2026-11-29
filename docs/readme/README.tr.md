@@ -29,6 +29,8 @@
 | ![Drop kampanyaları](../img/camps.png) | ![Sıra](../img/queue.png) |
 | **Twitch puanları** | **Kick puanları** |
 | ![Twitch puanları](../img/points.png) | ![Kick puanları](../img/kick.png) |
+| **Drop geçmişi** | **Ayarlar** |
+| ![Drop geçmişi](../img/history.png) | ![Ayarlar](../img/settings.png) |
 
 ## Başlarken
 

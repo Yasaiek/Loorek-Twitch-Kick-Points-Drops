@@ -29,6 +29,8 @@
 | ![Drop-Kampagnen](../img/camps.png) | ![Warteschlange](../img/queue.png) |
 | **Twitch-Punkte** | **Kick-Punkte** |
 | ![Twitch-Punkte](../img/points.png) | ![Kick-Punkte](../img/kick.png) |
+| **Drop-Verlauf** | **Einstellungen** |
+| ![Drop-Verlauf](../img/history.png) | ![Einstellungen](../img/settings.png) |
 
 ## Erste Schritte
 

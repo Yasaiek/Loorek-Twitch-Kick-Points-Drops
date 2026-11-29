@@ -29,6 +29,8 @@
 | ![Campagne drop](../img/camps.png) | ![Coda](../img/queue.png) |
 | **Punti Twitch** | **Punti Kick** |
 | ![Punti Twitch](../img/points.png) | ![Punti Kick](../img/kick.png) |
+| **Cronologia dei drop** | **Impostazioni** |
+| ![Cronologia dei drop](../img/history.png) | ![Impostazioni](../img/settings.png) |
 
 ## Per iniziare
 

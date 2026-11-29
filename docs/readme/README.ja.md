@@ -29,6 +29,8 @@
 | ![ドロップキャンペーン](../img/camps.png) | ![順番待ち](../img/queue.png) |
 | **Twitch ポイント** | **Kick ポイント** |
 | ![Twitch ポイント](../img/points.png) | ![Kick ポイント](../img/kick.png) |
+| **ドロップ履歴** | **設定** |
+| ![ドロップ履歴](../img/history.png) | ![設定](../img/settings.png) |
 
 ## はじめに
 

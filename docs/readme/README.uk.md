@@ -29,6 +29,8 @@
 | ![Кампанії дропів](../img/camps.png) | ![Черга](../img/queue.png) |
 | **Бали Twitch** | **Бали Kick** |
 | ![Бали Twitch](../img/points.png) | ![Бали Kick](../img/kick.png) |
+| **Історія дропів** | **Налаштування** |
+| ![Історія дропів](../img/history.png) | ![Налаштування](../img/settings.png) |
 
 ## Початок роботи
 

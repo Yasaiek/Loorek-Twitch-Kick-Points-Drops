@@ -29,6 +29,8 @@
 | ![掉宝活动](../img/camps.png) | ![队列](../img/queue.png) |
 | **Twitch 积分** | **Kick 积分** |
 | ![Twitch 积分](../img/points.png) | ![Kick 积分](../img/kick.png) |
+| **掉宝历史** | **设置** |
+| ![掉宝历史](../img/history.png) | ![设置](../img/settings.png) |
 
 ## 开始使用
 

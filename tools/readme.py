@@ -362,6 +362,13 @@ T = {
 }
 
 
+# the third row of screenshots: Drops → History and Settings
+CAPS2 = {"en": ("Drops history", "Settings"), "pl": ("Historia dropów", "Ustawienia"), "de": ("Drop-Verlauf", "Einstellungen"),
+         "fr": ("Historique des drops", "Réglages"), "es": ("Historial de drops", "Ajustes"), "it": ("Cronologia dei drop", "Impostazioni"),
+         "pt": ("Histórico de drops", "Configurações"), "ru": ("История дропов", "Настройки"), "uk": ("Історія дропів", "Налаштування"),
+         "tr": ("Drop geçmişi", "Ayarlar"), "ja": ("ドロップ履歴", "設定"), "zh": ("掉宝历史", "设置")}
+
+
 def render(code):
     t = T[code]
     root = code == "en"
@@ -397,6 +404,8 @@ def render(code):
         "| ![%s](%simg/camps.png) | ![%s](%simg/queue.png) |" % (c[0], docs, c[1], docs),
         "| **%s** | **%s** |" % (c[2], c[3]),
         "| ![%s](%simg/points.png) | ![%s](%simg/kick.png) |" % (c[2], docs, c[3], docs),
+        "| **%s** | **%s** |" % CAPS2[code],
+        "| ![%s](%simg/history.png) | ![%s](%simg/settings.png) |" % (CAPS2[code][0], docs, CAPS2[code][1], docs),
         "",
         "## " + t["startT"],
         "",
