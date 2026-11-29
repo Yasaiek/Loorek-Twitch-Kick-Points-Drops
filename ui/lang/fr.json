@@ -414,5 +414,13 @@
 "perf.tilt": "Effet carte sur les images",
 "perf.tiltHint": "Les images de drops s'inclinent vers le pointeur comme des cartes Steam.",
 "perf.fast": "Rafraîchissement rapide",
-"perf.fastHint": "Le panneau demande l'état toutes les 1,5 s au lieu de 4 s."
+"perf.fastHint": "Le panneau demande l'état toutes les 1,5 s au lieu de 4 s.",
+"look.title": "Apparence de la fenêtre",
+"look.alpha": "Transparence de la fenêtre",
+"look.alphaHint": "Toute la fenêtre devient transparente, texte compris – on voit le bureau ou le jeu derrière.",
+"look.bar": "Couleur de la barre de titre",
+"look.barHint": "La barre du haut et les boutons de la fenêtre sont dessinés par le navigateur – Loorek peut changer leur couleur, pas leur forme.",
+"look.custom": "Couleur perso",
+"look.apply": "Rouvrir la fenêtre",
+"look.applyHint": "La nouvelle couleur apparaît à la réouverture de la fenêtre."
 }

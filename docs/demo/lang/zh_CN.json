@@ -414,5 +414,13 @@
 "perf.tilt": "图片卡片效果",
 "perf.tiltHint": "掉宝图片像 Steam 卡片一样随指针倾斜。",
 "perf.fast": "快速刷新",
-"perf.fastHint": "面板每 1.5 秒（而不是 4 秒）获取一次状态。"
+"perf.fastHint": "面板每 1.5 秒（而不是 4 秒）获取一次状态。",
+"look.title": "窗口外观",
+"look.alpha": "窗口透明度",
+"look.alphaHint": "整个窗口（包括文字）都会变透明，可以看到后面的桌面或游戏。",
+"look.bar": "标题栏颜色",
+"look.barHint": "顶部栏和窗口按钮由浏览器绘制——Loorek 可以改颜色，不能改形状。",
+"look.custom": "自定义颜色",
+"look.apply": "重新打开窗口",
+"look.applyHint": "新颜色会在重新打开窗口后显示。"
 }

@@ -414,5 +414,13 @@
 "perf.tilt": "Efekt kart przy obrazkach",
 "perf.tiltHint": "Obrazki dropów przechylają się za kursorem jak karty ze Steama.",
 "perf.fast": "Szybkie odświeżanie panelu",
-"perf.fastHint": "Panel pyta program o stan co 1,5 s zamiast co 4 s."
+"perf.fastHint": "Panel pyta program o stan co 1,5 s zamiast co 4 s.",
+"look.title": "Wygląd okna",
+"look.alpha": "Przezroczystość okna",
+"look.alphaHint": "Całe okno staje się przezroczyste, razem z napisami – widać przez nie pulpit albo grę.",
+"look.bar": "Kolor paska tytułu",
+"look.barHint": "Pasek u góry i przyciski okna rysuje przeglądarka – Loorek może zmienić ich kolor, ale nie kształt.",
+"look.custom": "Własny kolor",
+"look.apply": "Otwórz okno ponownie",
+"look.applyHint": "Nowy kolor paska pojawi się po ponownym otwarciu okna."
 }

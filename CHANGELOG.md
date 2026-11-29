@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.14
+- Settings → Window look: make the whole panel window see-through (40–100%), and pick the colour of its title bar (presets or your own colour; "Reopen the window" applies it).
+
 ## 0.9.13
 - Overview is editable like a phone's home screen: "Edit" makes the tiles wiggle; drag them to a new place, change their width, remove them, and add them back with "Add a tile" (or restore the default layout). The layout is kept in the settings.
 - Overview shows the streamers' avatars: on the channel tiles (with a live ring) and on the Kick tile.

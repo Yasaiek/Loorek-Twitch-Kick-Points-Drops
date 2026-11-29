@@ -243,7 +243,7 @@ func (e *Engine) view() map[string]any {
 		"lang":   resolveLang(e.set.Lang),
 		"update": map[string]any{"state": e.upd.State, "latest": e.upd.Latest, "checked": ms(e.upd.Checked), "doneAt": ms(e.upd.Done), "from": e.upd.From, "got": updGot.Load(), "size": updSize.Load()},
 		"auth":   map[string]any{"state": e.authState, "login": e.auth.Login, "note": e.authNote, "mode": e.loginMode},
-		"settings": map[string]any{"homeLayout": e.set.HomeLayout, "pointsOn": e.set.PointsOn, "chatOn": e.set.ChatOn, "dropsOn": e.set.DropsOn, "autoClaim": e.set.AutoClaim,
+		"settings": map[string]any{"homeLayout": e.set.HomeLayout, "winAlpha": e.set.WinAlpha, "titleColor": e.set.TitleColor, "pointsOn": e.set.PointsOn, "chatOn": e.set.ChatOn, "dropsOn": e.set.DropsOn, "autoClaim": e.set.AutoClaim,
 			"rotateMin": e.set.RotateMin, "stallMin": e.set.StallMin, "autostart": e.set.Autostart, "openOnStart": e.set.OpenOnStart,
 			"kickOn": e.set.KickOn, "kickMax": e.set.KickMax, "autoUpdate": e.set.AutoUpdate, "stats": e.set.Stats, "lang": e.set.Lang,
 			"rpcOn": e.set.Discord.On, "rpcDrop": e.set.Discord.Drop, "rpcQueue": e.set.Discord.Queue, "rpcTracked": e.set.Discord.Tracked,
@@ -448,6 +448,12 @@ func (s *server) handleOp(req opReq) map[string]any {
 				}
 			case "kickOn":
 				e.set.KickOn = boolean(v)
+			case "winAlpha":
+				e.set.WinAlpha = int(min(max(num(v), 40), 100))
+			case "titleColor":
+				if s, ok := v.(string); ok && reRGB.MatchString(s) {
+					e.set.TitleColor = s
+				}
 			case "kickMax":
 				e.set.KickMax = int(min(max(num(v), 1), 5))
 			case "openOnStart":
@@ -511,6 +517,10 @@ func (s *server) handleOp(req opReq) map[string]any {
 		}
 	case "history": // the drops history (Drops → History)
 		return map[string]any{"ok": true, "items": e.hist.view(), "watch": e.hist.watchView()}
+	case "reopenPanel": // the title bar colour is read when the window opens
+		if e.reopen != nil {
+			go e.reopen()
+		}
 	case "dataOpen":
 		openFolder(e.dir)
 	case "dataPick": // the system folder picker; the program's own folder is made inside the one picked
@@ -679,7 +689,10 @@ func (s *server) show() {
 	s.e.winGen++
 	gen := s.e.winGen
 	s.e.mu.Unlock()
-	if err := openPanel(fmt.Sprintf("http://127.0.0.1:%d/panel?g=%d", s.port, gen), s.e.dir); err != nil {
+	s.e.mu.Lock()
+	theme := s.e.set.TitleColor
+	s.e.mu.Unlock()
+	if err := openPanel(fmt.Sprintf("http://127.0.0.1:%d/panel?g=%d", s.port, gen), s.e.dir, theme); err != nil {
 		s.e.log.Err("L.panelFail", err)
 	}
 }

@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-var version = "0.9.13" // a variable so that test builds can override it
+var version = "0.9.14" // a variable so that test builds can override it
 const appName = "Loorek"
 
 // speed > 1 shortens every waiting time (tests only: DROPOMAT_FAST).
@@ -37,6 +37,8 @@ type ChanCfg struct {
 
 type Settings struct {
 	HomeLayout   string    `json:"homeLayout"` // the overview's tiles: order, width, hidden (JSON, the panel's own)
+	WinAlpha     int       `json:"winAlpha"`   // the panel window's opacity in % (0 = not set: 100)
+	TitleColor   string    `json:"titleColor"` // the colour ("r,g,b") the browser builds the window's title bar from
 	Lang         string    `json:"lang"`
 	PointsOn     bool      `json:"pointsOn"`
 	ChatOn       bool      `json:"chatOn"`
@@ -103,11 +105,12 @@ type chanRT struct {
 }
 
 type Engine struct {
-	hist history // what the account received from drops (history.go)
-	mu   sync.Mutex
-	dir  string
-	log  *Logger
-	c    *Client
+	reopen func()  // closes the panel window and opens it again (a new title bar colour)
+	hist   history // what the account received from drops (history.go)
+	mu     sync.Mutex
+	dir    string
+	log    *Logger
+	c      *Client
 
 	set       Settings
 	auth      AuthFile
@@ -221,6 +224,7 @@ func (e *Engine) run() {
 	go e.kick.run()
 	go e.updateLoop()
 	go usageLoop(e.quit)
+	go e.windowLook()
 	go e.statsLoop("loorek")
 	go e.discordLoop()
 	t := time.NewTicker(iv(time.Second))

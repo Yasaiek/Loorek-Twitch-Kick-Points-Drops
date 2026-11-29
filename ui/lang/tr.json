@@ -414,5 +414,13 @@
 "perf.tilt": "Resimlerde kart efekti",
 "perf.tiltHint": "Drop resimleri imleci takip ederek Steam kartları gibi eğilir.",
 "perf.fast": "Hızlı yenileme",
-"perf.fastHint": "Panel durumu 4 sn yerine 1,5 sn'de bir sorar."
+"perf.fastHint": "Panel durumu 4 sn yerine 1,5 sn'de bir sorar.",
+"look.title": "Pencere görünümü",
+"look.alpha": "Pencere saydamlığı",
+"look.alphaHint": "Tüm pencere yazılarla birlikte saydamlaşır – arkasında masaüstü veya oyun görünür.",
+"look.bar": "Başlık çubuğu rengi",
+"look.barHint": "Üstteki çubuğu ve pencere düğmelerini tarayıcı çizer – Loorek rengini değiştirebilir, şeklini değil.",
+"look.custom": "Özel renk",
+"look.apply": "Pencereyi yeniden aç",
+"look.applyHint": "Yeni renk pencere yeniden açılınca görünür."
 }

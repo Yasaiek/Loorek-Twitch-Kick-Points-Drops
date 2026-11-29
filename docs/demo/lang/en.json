@@ -414,5 +414,13 @@
 "perf.tilt": "Card effect on pictures",
 "perf.tiltHint": "Drop pictures tilt after the pointer like Steam cards.",
 "perf.fast": "Fast panel refresh",
-"perf.fastHint": "The panel asks the program for its state every 1.5 s instead of every 4 s."
+"perf.fastHint": "The panel asks the program for its state every 1.5 s instead of every 4 s.",
+"look.title": "Window look",
+"look.alpha": "Window transparency",
+"look.alphaHint": "The whole window becomes see-through, text included – you see the desktop or the game behind it.",
+"look.bar": "Title bar colour",
+"look.barHint": "The bar at the top and the window buttons are drawn by the browser – Loorek can change their colour, not their shape.",
+"look.custom": "Own colour",
+"look.apply": "Reopen the window",
+"look.applyHint": "The new bar colour shows once the window is opened again."
 }

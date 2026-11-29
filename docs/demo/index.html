@@ -607,6 +607,16 @@ aside.lgwrap .lg { border-radius: 9px; }
 .perf-noglow body { background: var(--bg) !important; }
 .perf-noglow body::before, .perf-noglow .stat::after, .perf-noglow .slot.live::before { display: none !important; }
 .perf-noglow .stat, .perf-noglow .slot { background: var(--card) !important; }
+/* window look */
+.alpha { display: flex; align-items: center; gap: 10px; }
+.alpha input[type=range] { width: 180px; accent-color: #4cc3ff; }
+.alpha b { min-width: 42px; text-align: right; font: 650 13px var(--display); font-variant-numeric: tabular-nums; }
+.sw-colors { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.sw-colors button, .sw-colors label { all: unset; cursor: pointer; width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255,255,255,.18); transition: transform .15s, box-shadow .15s; position: relative; }
+.sw-colors button:hover, .sw-colors label:hover { transform: scale(1.12); }
+.sw-colors .on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px #fff; }
+.sw-colors label { background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red); }
+.sw-colors label input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 /* update screen while Loorek downloads and restarts, and "what's new" once it is back */
 .updscr { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 40%, rgba(96,205,255,.2), rgba(6,6,8,.93) 60%); backdrop-filter: blur(10px); animation: ufade .3s ease; }
 .updscr[hidden] { display: none; }
@@ -779,6 +789,12 @@ aside.lgwrap .lg { border-radius: 9px; }
       <label class="row"><span><span data-i="set.openOnStart"></span><small data-i="set.openHint"></small></span><input type="checkbox" class="sw" data-set="openOnStart"></label>
       <div class="row"><span data-i="set.lang"></span><div class="lang" id="langSet"></div></div>
     </div>
+    <div class="card" id="lookCard">
+      <div class="card-head"><h2 data-i="look.title"></h2></div>
+      <div class="row"><span><span data-i="look.alpha"></span><small data-i="look.alphaHint"></small></span><span class="alpha"><input type="range" id="winAlpha" min="40" max="100" step="5"><b id="winAlphaV"></b></span></div>
+      <div class="row"><span><span data-i="look.bar"></span><small data-i="look.barHint"></small></span><span class="sw-colors" id="barColors"></span></div>
+      <div class="row" id="barApply" hidden><span><small data-i="look.applyHint"></small></span><button type="button" class="btn small primary" id="barReopen" data-i="look.apply"></button></div>
+    </div>
     <div class="card" id="perfCard">
       <div class="card-head"><h2 data-i="perf.title"></h2></div>
       <p class="sub" data-i="perf.sub" style="margin:0 0 6px"></p>
@@ -858,7 +874,7 @@ aside.lgwrap .lg { border-radius: 9px; }
   </div>
 </div>
 
-<script>window.LOOREK_VERSION = "0.9.13";</script>
+<script>window.LOOREK_VERSION = "0.9.14";</script>
 <script src="sim.js"></script>
 <script>
 const KEY = '__KEY__';
@@ -1631,6 +1647,25 @@ $('board').addEventListener('dragover', (e) => {
   if (layout[b - 1] === item) return;
   layout.splice(b, 0, item); applyLayout(true);
 });
+// ---------- the window's look: opacity and the colour of its title bar ----------
+const BARS = ['96,205,255', '138,99,255', '145,70,255', '83,252,24', '255,92,170', '255,150,60', '70,76,92'];
+let alphaT = 0, barSet = '';
+function renderLook() {
+  const st = (S && S.settings) || {}, a = st.winAlpha || 100, ra = $('winAlpha');
+  if (document.activeElement !== ra) ra.value = a;
+  $('winAlphaV').textContent = (document.activeElement === ra ? ra.value : a) + '%';
+  const cur = st.titleColor || BARS[0], box = $('barColors');
+  if (box.dataset.sig !== cur) {
+    box.dataset.sig = cur; box.textContent = '';
+    for (const c of BARS) { const b = el('button'); b.type = 'button'; b.style.background = `rgb(${c})`; b.classList.toggle('on', c === cur); b.onclick = () => pickBar(c); box.append(b); }
+    const l = el('label'); l.title = tr('look.custom'); const inp = el('input'); inp.type = 'color'; inp.value = '#' + cur.split(',').map((x) => (+x).toString(16).padStart(2, '0')).join('');
+    inp.onchange = () => { const h = inp.value; pickBar([1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(',')); };
+    if (!BARS.includes(cur)) l.classList.add('on'); l.append(inp); box.append(l);
+  }
+}
+function pickBar(c) { barSet = c; op({ op: 'settings', patch: { titleColor: c } }); $('barApply').hidden = false; }
+$('winAlpha').oninput = () => { $('winAlphaV').textContent = $('winAlpha').value + '%'; clearTimeout(alphaT); alphaT = setTimeout(() => op({ op: 'settings', patch: { winAlpha: +$('winAlpha').value } }), 150); };
+$('barReopen').onclick = () => op({ op: 'reopenPanel' });
 // ---------- performance: what may cost the PC something can be switched off (kept in this panel) ----------
 const PERF = { anim: true, glass: true, glow: true, chart: true, tilt: true, fast: true };
 try { Object.assign(PERF, JSON.parse(localStorage.getItem('perf') || '{}')); } catch (e) {}
@@ -1801,7 +1836,7 @@ function renderHistGames(box, items, qq) {
 }
 // The app restarts itself after an update, so a short break is normal; a longer one gets a hint what to do.
 async function load() {
-  try { S = await api('/api/state'); if (fails >= 3) $('toast').classList.remove('show'); fails = 0; render(); boardSync(); renderUpdate(); $('splash').classList.add('gone'); }
+  try { S = await api('/api/state'); if (fails >= 3) $('toast').classList.remove('show'); fails = 0; render(); boardSync(); renderLook(); renderUpdate(); $('splash').classList.add('gone'); }
   catch (e) {
     fails++; $('pill').className = 'pill bad'; $('pill').textContent = T['pill.noconn'] || '…';
     renderUpdate(); // during an update the break is expected: the update screen stays instead of the hint

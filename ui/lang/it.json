@@ -414,5 +414,13 @@
 "perf.tilt": "Effetto carta sulle immagini",
 "perf.tiltHint": "Le immagini dei drop si inclinano verso il puntatore come carte Steam.",
 "perf.fast": "Aggiornamento rapido",
-"perf.fastHint": "Il pannello chiede lo stato ogni 1,5 s invece che ogni 4 s."
+"perf.fastHint": "Il pannello chiede lo stato ogni 1,5 s invece che ogni 4 s.",
+"look.title": "Aspetto della finestra",
+"look.alpha": "Trasparenza della finestra",
+"look.alphaHint": "L'intera finestra diventa trasparente, testo compreso: dietro si vede il desktop o il gioco.",
+"look.bar": "Colore della barra del titolo",
+"look.barHint": "La barra in alto e i pulsanti li disegna il browser: Loorek può cambiarne il colore, non la forma.",
+"look.custom": "Colore personale",
+"look.apply": "Riapri la finestra",
+"look.applyHint": "Il nuovo colore appare quando la finestra viene riaperta."
 }

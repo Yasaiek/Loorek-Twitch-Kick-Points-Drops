@@ -158,6 +158,7 @@ func main() {
 		time.AfterFunc(300*time.Millisecond, func() { os.Exit(0) })
 	}
 	go http.Serve(ln, srv.routes())
+	e.reopen = func() { closeOurWindows(); time.Sleep(900 * time.Millisecond); srv.show() }
 	go e.run()
 
 	e.mu.Lock()
