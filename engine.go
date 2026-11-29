@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-var version = "0.9.12" // a variable so that test builds can override it
+var version = "0.9.13" // a variable so that test builds can override it
 const appName = "Loorek"
 
 // speed > 1 shortens every waiting time (tests only: DROPOMAT_FAST).
@@ -36,6 +36,7 @@ type ChanCfg struct {
 }
 
 type Settings struct {
+	HomeLayout   string    `json:"homeLayout"` // the overview's tiles: order, width, hidden (JSON, the panel's own)
 	Lang         string    `json:"lang"`
 	PointsOn     bool      `json:"pointsOn"`
 	ChatOn       bool      `json:"chatOn"`

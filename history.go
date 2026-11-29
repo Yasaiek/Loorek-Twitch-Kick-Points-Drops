@@ -3,6 +3,7 @@ package main
 import (
 	"net/url"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strings"
 	"sync"
@@ -168,6 +169,7 @@ func (h *history) view() []map[string]any {
 		}
 	}
 	used := map[*claimRec]bool{}
+	guess := h.gameGuesser(byBenefit)
 	var out []map[string]any
 	for _, r := range h.inv {
 		info, known := h.rewards[r.ID]
@@ -176,6 +178,12 @@ func (h *history) view() []map[string]any {
 			item["game"], item["art"], item["campaign"] = info.Game.Name, info.Game.Art, info.Campaign
 			if info.Req > 0 {
 				item["req"] = info.Req
+			}
+		} else if c := byBenefit[r.ID]; c == nil {
+			if g, twitch := guess(r); twitch {
+				item["twitch"] = true // Twitch's own rewards (Prime, Audible, badges…)
+			} else if g.Name != "" {
+				item["game"], item["art"] = g.Name, g.Art
 			}
 		}
 		if c := byBenefit[r.ID]; c != nil && absDur(c.At.Sub(r.At)) < 30*time.Minute {
@@ -229,4 +237,115 @@ func siteOf(link string) string {
 		h = strings.Join(p[len(p)-2:], ".")
 	}
 	return h
+}
+
+// Twitch's inventory names no game. For a reward never seen in an open campaign, the game is worked
+// out in this order: the game written in the reward's own id ("…_CUSTOM_ID_cyberpunk_2077.209"); the
+// game of the other rewards from the same publisher (the id starts with the publisher's number) or with
+// the same account site, when they nearly all belong to one; or the usual game of the account site.
+var siteGames = map[string]string{"gaijin.net": "War Thunder", "ubi.com": "Rainbow Six Siege", "marvelrivals.com": "Marvel Rivals",
+	"seaofthieves.com": "Sea of Thieves", "facepunch.com": "Rust", "aniimo.com": "Aniimo", "cdprojektred.com": "Cyberpunk 2077",
+	"embark-studios.com": "ARC Raiders", "rockstargames.com": "GTA Online", "bungie.net": "Destiny 2", "riotgames.com": "VALORANT",
+	"warframe.com": "Warframe", "pubg.com": "PUBG: BATTLEGROUNDS", "deltaforce.com": "Delta Force", "hoyoverse.com": "Genshin Impact"}
+
+// an id naming an item rather than a game ("esportspack_2026_stage2")
+var reNotGame = regexp.MustCompile(`(pack|stage|bundle|esport|skin|charm|drop|reward|week|day|season|_s\d|livery|emote)`)
+
+var reSlug = regexp.MustCompile(`_CUSTOM_ID_([a-z][a-z0-9]*(?:_[a-z0-9]+)*?)\.\d+$`)
+
+func idPrefix(id string) string {
+	if i := strings.Index(id, "_CUSTOM_ID"); i > 0 {
+		return id[:i]
+	}
+	return ""
+}
+
+// the way the games named in reward ids are written properly
+var slugNames = map[string]string{"the_witcher_3_wild_hunt": "The Witcher 3: Wild Hunt", "the_witcher_3_wild_hunt_remastered": "The Witcher 3: Wild Hunt",
+	"cyberpunk_2077": "Cyberpunk 2077", "cyberpunk_2077_phantom_liberty": "Cyberpunk 2077"}
+
+func titleWords(s string) string {
+	if n, ok := slugNames[s]; ok {
+		return n
+	}
+	w := strings.Fields(strings.ReplaceAll(s, "_", " "))
+	for i, x := range w {
+		w[i] = strings.ToUpper(x[:1]) + x[1:]
+	}
+	return strings.Join(w, " ")
+}
+
+func boxArtByName(name string) string {
+	return "https://static-cdn.jtvnw.net/ttv-boxart/" + url.PathEscape(name) + "-144x192.jpg"
+}
+
+// gameGuesser: learns from the rewards whose game is known, then guesses for the rest (lock held).
+func (h *history) gameGuesser(byBenefit map[string]*claimRec) func(r histReward) (GameRef, bool) {
+	type tally map[string]int
+	byPrefix, bySite := map[string]tally{}, map[string]tally{}
+	arts := map[string]string{}
+	add := func(m map[string]tally, k, game string) {
+		if k == "" || game == "" {
+			return
+		}
+		if m[k] == nil {
+			m[k] = tally{}
+		}
+		m[k][game]++
+	}
+	for _, r := range h.inv {
+		var g GameRef
+		if info, ok := h.rewards[r.ID]; ok {
+			g = info.Game
+		} else if c := byBenefit[r.ID]; c != nil {
+			g = c.Game
+		} else if m := reSlug.FindStringSubmatch(r.ID); m != nil && !reNotGame.MatchString(m[1]) {
+			g = GameRef{Name: titleWords(m[1])}
+		}
+		if g.Art != "" {
+			arts[g.Name] = g.Art
+		}
+		add(byPrefix, idPrefix(r.ID), g.Name)
+		add(bySite, siteOf(r.Link), g.Name)
+	}
+	pick := func(t tally) string { // the game when (nearly) all of them are one
+		best, n, all := "", 0, 0
+		for g, c := range t {
+			all += c
+			if c > n {
+				best, n = g, c
+			}
+		}
+		if all > 0 && n*3 >= all*2 {
+			return best
+		}
+		return ""
+	}
+	return func(r histReward) (GameRef, bool) {
+		site := siteOf(r.Link)
+		if site == "twitch.tv" || site == "amazon.com" || site == "audible.com" {
+			return GameRef{}, true
+		}
+		name := ""
+		if m := reSlug.FindStringSubmatch(r.ID); m != nil && !reNotGame.MatchString(m[1]) {
+			name = titleWords(m[1])
+		}
+		if name == "" {
+			name = pick(byPrefix[idPrefix(r.ID)])
+		}
+		if name == "" {
+			name = pick(bySite[site])
+		}
+		if name == "" {
+			name = siteGames[site]
+		}
+		if name == "" {
+			return GameRef{}, false
+		}
+		art := arts[name]
+		if art == "" {
+			art = boxArtByName(name)
+		}
+		return GameRef{Name: name, Art: art}, false
+	}
 }

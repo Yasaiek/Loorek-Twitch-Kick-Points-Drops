@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.13
+- Overview is editable like a phone's home screen: "Edit" makes the tiles wiggle; drag them to a new place, change their width, remove them, and add them back with "Add a tile" (or restore the default layout). The layout is kept in the settings.
+- Overview shows the streamers' avatars: on the channel tiles (with a live ring) and on the Kick tile.
+- Tabs and the side menu: the chosen one sits under a sliding "liquid glass" drop instead of a plain highlight.
+- Settings → Performance: switch off animations, the glass blur, background glows, smooth charts, the card effect on pictures, or the fast panel refresh, if the window is heavy for the PC (the program in the background works the same).
+- History: drop pictures tilt and shine like Steam cards under the pointer; groups get game names instead of publishers where they can be worked out (from the reward ids, other rewards of the same publisher, or the account site), Twitch's own rewards are "Twitch drops".
+- A cheerful loading animation in History, and a start-up splash in the panel.
+
 ## 0.9.12
 - History: bigger drop pictures; click one to see it large, with its name, game, date and the watching it needed under it.
 - Every drop shows how much watching it needed, and each day and each game shows the total needed (next to the time Loorek actually watched). Known for every reward Loorek has seen in an open campaign.

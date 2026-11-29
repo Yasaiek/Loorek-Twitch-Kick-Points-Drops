@@ -219,7 +219,7 @@ func (e *Engine) view() map[string]any {
 				art = c.Game.Art
 			}
 		}
-		cur := map[string]any{"game": f.game.Name, "art": art, "channel": f.ch.Name, "login": f.ch.Login, "since": ms(f.started), "drop": "", "cur": 0, "req": 0, "gameId": f.game.ID, "dropId": f.dropID}
+		cur := map[string]any{"game": f.game.Name, "art": art, "channel": f.ch.Name, "login": f.ch.Login, "chImg": f.ch.Img, "since": ms(f.started), "drop": "", "cur": 0, "req": 0, "gameId": f.game.ID, "dropId": f.dropID}
 		for _, c := range e.drops.camps {
 			if d := c.drop(f.dropID); d != nil && f.dropID != "" {
 				cur["drop"], cur["cur"], cur["req"], cur["img"] = d.Name, d.Cur, d.Req, d.Img
@@ -243,7 +243,7 @@ func (e *Engine) view() map[string]any {
 		"lang":   resolveLang(e.set.Lang),
 		"update": map[string]any{"state": e.upd.State, "latest": e.upd.Latest, "checked": ms(e.upd.Checked), "doneAt": ms(e.upd.Done), "from": e.upd.From, "got": updGot.Load(), "size": updSize.Load()},
 		"auth":   map[string]any{"state": e.authState, "login": e.auth.Login, "note": e.authNote, "mode": e.loginMode},
-		"settings": map[string]any{"pointsOn": e.set.PointsOn, "chatOn": e.set.ChatOn, "dropsOn": e.set.DropsOn, "autoClaim": e.set.AutoClaim,
+		"settings": map[string]any{"homeLayout": e.set.HomeLayout, "pointsOn": e.set.PointsOn, "chatOn": e.set.ChatOn, "dropsOn": e.set.DropsOn, "autoClaim": e.set.AutoClaim,
 			"rotateMin": e.set.RotateMin, "stallMin": e.set.StallMin, "autostart": e.set.Autostart, "openOnStart": e.set.OpenOnStart,
 			"kickOn": e.set.KickOn, "kickMax": e.set.KickMax, "autoUpdate": e.set.AutoUpdate, "stats": e.set.Stats, "lang": e.set.Lang,
 			"rpcOn": e.set.Discord.On, "rpcDrop": e.set.Discord.Drop, "rpcQueue": e.set.Discord.Queue, "rpcTracked": e.set.Discord.Tracked,
@@ -429,6 +429,10 @@ func (s *server) handleOp(req opReq) map[string]any {
 		e.mu.Lock()
 		for k, v := range p {
 			switch k {
+			case "homeLayout":
+				if s, ok := v.(string); ok && len(s) < 4000 {
+					e.set.HomeLayout = s
+				}
 			case "pointsOn":
 				e.set.PointsOn = boolean(v)
 			case "chatOn":
