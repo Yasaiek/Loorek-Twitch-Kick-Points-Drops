@@ -386,5 +386,8 @@
 "hist.watched": "просмотрено {t}",
 "hist.onlyWatched": "только просмотр",
 "hist.watchedDay": "просмотрено",
-"hist.needed": "требовалось"
+"hist.needed": "нужно смотреть",
+"hist.needWatch": "нужно смотреть: {t}",
+"hist.needAll": "нужно всего: {t}",
+"hist.zoom": "Нажмите, чтобы увеличить"
 }

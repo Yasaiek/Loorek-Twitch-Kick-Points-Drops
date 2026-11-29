@@ -386,5 +386,8 @@
 "hist.watched": "переглянуто {t}",
 "hist.onlyWatched": "лише перегляд",
 "hist.watchedDay": "переглянуто",
-"hist.needed": "потрібно"
+"hist.needed": "треба дивитися",
+"hist.needWatch": "треба дивитися: {t}",
+"hist.needAll": "потрібно всього: {t}",
+"hist.zoom": "Натисніть, щоб збільшити"
 }

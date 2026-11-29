@@ -386,5 +386,8 @@
 "hist.watched": "視聴 {t}",
 "hist.onlyWatched": "視聴のみ",
 "hist.watchedDay": "視聴",
-"hist.needed": "必要"
+"hist.needed": "必要な視聴",
+"hist.needWatch": "必要な視聴: {t}",
+"hist.needAll": "必要な合計: {t}",
+"hist.zoom": "クリックで拡大"
 }

@@ -386,5 +386,8 @@
 "hist.watched": "geschaut {t}",
 "hist.onlyWatched": "nur geschaut",
 "hist.watchedDay": "geschaut",
-"hist.needed": "benötigt"
+"hist.needed": "nötiges Zuschauen",
+"hist.needWatch": "nötiges Zuschauen: {t}",
+"hist.needAll": "insgesamt nötig: {t}",
+"hist.zoom": "Zum Vergrößern klicken"
 }

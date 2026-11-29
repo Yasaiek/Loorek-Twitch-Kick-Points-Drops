@@ -191,7 +191,7 @@
         out.items = [it(0.2, 'R4 Operator Card', 'Rainbow Six Siege', true), it(1.1, 'Weekly Crate', 'Apex Legends', true), it(2.4, 'Wraith Charm', 'Apex Legends', true), it(25, 'Dreadnought Banner', 'Sea of Thieves', true), it(26.5, 'Ancient Spark Emote', 'Sea of Thieves', false), it(49, 'Tactical Warning', 'Cyberpunk 2077', true), it(52, 'Neon Jacket', 'Cyberpunk 2077', true), it(98, 'Primogem Pack', 'Genshin Impact', false)].map((x) => ({ ...x, at: Math.min(x.at, now - 60e3) }));
         const dk = (h) => { const d = new Date(d0.getTime() - h * H); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
         out.watch = { 'Apex Legends': { art: g('Apex Legends').art, days: { [dk(0)]: 7800, [dk(72)]: 3600 } }, 'Sea of Thieves': { art: g('Sea of Thieves').art, days: { [dk(25)]: 9000 } }, 'Cyberpunk 2077': { art: g('Cyberpunk 2077').art, days: { [dk(49)]: 14400 } } };
-        out.items.forEach((x, i) => { if (x.loorek) x.req = [60, 120, 30, 240][i % 4]; });
+        out.items.forEach((x, i) => { x.req = [60, 120, 30, 240][i % 4]; });
         break;
       }
       case 'queueToggle': toggle(S.queue, (q.game || {}).id); break;

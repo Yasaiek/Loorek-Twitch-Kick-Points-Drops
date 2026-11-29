@@ -28,6 +28,7 @@ type rewardInfo struct {
 	Game     GameRef `json:"game"`
 	Campaign string  `json:"campaign"`
 	Drop     string  `json:"drop"`
+	Req      int64   `json:"req"` // minutes of watching the drop needed
 }
 
 type claimRec struct {
@@ -130,8 +131,8 @@ func (h *history) fromInventory(items []any, camps map[string]*Campaign) {
 	for _, c := range camps {
 		for _, d := range c.Drops {
 			for _, b := range d.Benefits {
-				info := rewardInfo{Game: c.Game, Campaign: c.Name, Drop: d.Name}
-				if old, ok := h.rewards[b]; !ok || old.Game.Name != info.Game.Name || old.Campaign != info.Campaign {
+				info := rewardInfo{Game: c.Game, Campaign: c.Name, Drop: d.Name, Req: d.Req}
+				if old, ok := h.rewards[b]; !ok || old.Game.Name != info.Game.Name || old.Campaign != info.Campaign || old.Req != info.Req {
 					h.rewards[b] = info
 					changed = true
 				}
@@ -173,9 +174,15 @@ func (h *history) view() []map[string]any {
 		item := map[string]any{"name": r.Name, "img": r.Img, "at": ms(r.At), "count": r.Count, "site": siteOf(r.Link)}
 		if known {
 			item["game"], item["art"], item["campaign"] = info.Game.Name, info.Game.Art, info.Campaign
+			if info.Req > 0 {
+				item["req"] = info.Req
+			}
 		}
 		if c := byBenefit[r.ID]; c != nil && absDur(c.At.Sub(r.At)) < 30*time.Minute {
-			item["loorek"], item["req"] = true, c.Req
+			item["loorek"] = true
+			if c.Req > 0 {
+				item["req"] = c.Req
+			}
 			used[c] = true
 			if !known {
 				item["game"], item["art"], item["campaign"] = c.Game.Name, c.Game.Art, c.Campaign

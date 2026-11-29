@@ -463,7 +463,9 @@ input[type=text], input[type=number], .lang-btn { background: #0e101a; border-ra
 .hday .hitems { display: flex; flex-direction: column; gap: 6px; padding: 0 12px 12px; }
 .hitem { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--line); opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s var(--ease); }
 .hday.open .hitem { opacity: 1; transform: none; }
-.hitem .himg { width: 46px; height: 46px; border-radius: 10px; flex-shrink: 0; display: grid; place-items: center; overflow: hidden; background: var(--card-3); font-size: 20px; }
+.hitem .himg { width: 72px; height: 72px; border-radius: 12px; flex-shrink: 0; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 35%, rgba(76,195,255,.14), transparent 70%), var(--card-3); font-size: 26px; cursor: zoom-in; transition: transform .2s var(--ease), box-shadow .2s; }
+.hitem .himg:hover { transform: scale(1.06); box-shadow: 0 8px 22px -8px rgba(76,195,255,.6); }
+.hitem .need { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 7px; background: rgba(155,107,255,.16); color: #dccfff; }
 .hitem .himg img { width: 100%; height: 100%; object-fit: contain; }
 .hitem .htx { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .hitem .htx b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -486,12 +488,26 @@ input[type=text], input[type=number], .lang-btn { background: #0e101a; border-ra
 .gday .gd b { display: block; font-size: 13.5px; } .gday .gd span { font-size: 11.5px; color: var(--sub); }
 .gday .gr { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
 .gday .gr i { display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-size: 12px; padding: 3px 8px 3px 3px; border-radius: 8px; background: rgba(255,255,255,.05); max-width: 260px; }
-.gday .gr i img { width: 24px; height: 24px; border-radius: 6px; object-fit: contain; background: var(--card-3); }
+.gday .gr i img { width: 42px; height: 42px; border-radius: 9px; object-fit: contain; background: var(--card-3); cursor: zoom-in; transition: transform .2s var(--ease); }
+.gday .gr i img:hover { transform: scale(1.08); }
+.gday .gr i { flex-direction: row; }
+.gday .gr i span small { display: block; color: var(--sub); font-size: 11px; }
 .gday .gr i span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gday .gr .none { color: var(--dim); font-size: 12px; }
 .gday .gw { text-align: right; font: 650 13px var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .gday .gw small { display: block; font: 500 11px var(--display); color: var(--sub); }
 @media (max-width: 760px) { .gday { grid-template-columns: 1fr auto; } .gday .gr { grid-column: 1 / -1; } }
+/* a drop's picture, large */
+.lbox { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; background: rgba(4,5,10,.82); backdrop-filter: blur(10px); animation: ufade .2s ease; cursor: zoom-out; }
+.lbox.out { opacity: 0; transition: opacity .18s; }
+.lbox .lin { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 92vw; animation: lpop .32s cubic-bezier(.2,.9,.3,1.25); }
+@keyframes lpop { from { transform: scale(.85); opacity: 0; } }
+.lbox .limg { width: min(560px, 80vw, 62vh); aspect-ratio: 1; border-radius: 24px; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 40%, rgba(76,195,255,.22), transparent 65%), var(--card); border: 1px solid var(--line-2); box-shadow: 0 30px 80px -20px rgba(40,140,220,.55); font-size: 120px; }
+.lbox .limg img { width: 88%; height: 88%; object-fit: contain; filter: drop-shadow(0 12px 30px rgba(0,0,0,.5)); }
+.lbox h3 { margin: 0; font: 700 24px var(--display); text-align: center; }
+.lbox .lsub { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.lbox .lsub span { font-size: 13px; padding: 5px 12px; border-radius: 9px; background: rgba(255,255,255,.07); color: var(--text); }
+.lbox .lsub span.need { background: rgba(155,107,255,.2); color: #e3d8ff; font-weight: 600; }
 /* update screen while Loorek downloads and restarts, and "what's new" once it is back */
 .updscr { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 40%, rgba(96,205,255,.2), rgba(6,6,8,.93) 60%); backdrop-filter: blur(10px); animation: ufade .3s ease; }
 .updscr[hidden] { display: none; }
@@ -1382,6 +1398,23 @@ document.querySelectorAll('#histMode button').forEach((b) => {
   b.classList.toggle('on', b.dataset.m === histMode);
   b.onclick = () => { histMode = b.dataset.m; try { localStorage.setItem('histMode', histMode); } catch (e) {} document.querySelectorAll('#histMode button').forEach((x) => x.classList.toggle('on', x === b)); renderHistory(); };
 });
+// the picture of a drop, large, with what it is under it
+function lightbox(x) {
+  document.querySelector('.lbox')?.remove();
+  const b = el('div', 'lbox'), inn = el('div', 'lin'), im = el('div', 'limg');
+  if (x.img) { const g = el('img'); g.src = x.img; g.alt = ''; g.onerror = () => { g.remove(); im.textContent = '🎁'; }; im.append(g); } else im.textContent = '🎁';
+  const sub = el('div', 'lsub');
+  const gname = x.game || SITES[x.site] || (x.site ? tr('hist.site', { s: x.site }) : '');
+  if (gname) sub.append(el('span', '', gname));
+  if (x.campaign && x.campaign !== x.game) sub.append(el('span', '', x.campaign));
+  sub.append(el('span', '', new Date(x.at).toLocaleString(LOC, { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })));
+  if (x.req) sub.append(el('span', 'need', tr('hist.needWatch', { t: hm(x.req * 60) })));
+  if (x.count > 1) sub.append(el('span', '', '×' + x.count));
+  inn.append(im, el('h3', '', x.name), sub); b.append(inn);
+  const shut = () => { b.classList.add('out'); setTimeout(() => b.remove(), 180); document.removeEventListener('keydown', key); };
+  const key = (e) => { if (e.key === 'Escape') shut(); };
+  b.onclick = shut; document.addEventListener('keydown', key); document.body.append(b);
+}
 const hm = (sec) => { const m = Math.round(sec / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : ''); };
 const dayKey = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const histOpen = new Set(); let histInit = false;
@@ -1418,7 +1451,8 @@ function renderHistory() {
     const day = el('div', 'hday' + (histOpen.has(k) || qq ? ' open' : '')); day.style.animationDelay = Math.min(n, 10) * 40 + 'ms';
     const head = el('button'); head.type = 'button';
     const hd = el('div', 'hd'); const games = [...new Set(list.map((x) => x.game || SITES[x.site] || x.site).filter(Boolean))];
-    hd.append(el('b', '', dayLabel(d)), el('span', '', games.slice(0, 3).join(' · ') + (games.length > 3 ? ' +' + (games.length - 3) : '')));
+    const dayNeed = list.reduce((s, x) => s + (x.req || 0), 0);
+    hd.append(el('b', '', dayLabel(d)), el('span', '', games.slice(0, 3).join(' · ') + (games.length > 3 ? ' +' + (games.length - 3) : '') + (dayNeed ? ' · ' + tr('hist.needAll', { t: hm(dayNeed * 60) }) : '')));
     const th = el('div', 'thumbs'); for (const x of list.slice(0, 5)) { const i = el('i'); if (x.img) i.style.backgroundImage = `url("${x.img}")`; th.append(i); }
     const chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); chev.setAttribute('viewBox', '0 0 24 24'); chev.classList.add('chev'); chev.innerHTML = '<path d="m6 9 6 6 6-6"/>';
     head.append(hd, th, el('span', 'cnt', String(list.length)), chev);
@@ -1427,12 +1461,14 @@ function renderHistory() {
     list.forEach((x, i) => {
       const it = el('div', 'hitem'); it.style.transitionDelay = Math.min(i, 12) * 25 + 'ms';
       const im = el('div', 'himg'); if (x.img) { const g = el('img'); g.src = x.img; g.alt = ''; g.loading = 'lazy'; g.onerror = () => { g.remove(); im.textContent = '🎁'; }; im.append(g); } else im.textContent = '🎁';
+      im.title = tr('hist.zoom'); im.onclick = (e) => { e.stopPropagation(); lightbox(x); };
       const tx = el('div', 'htx'); tx.append(el('b', '', x.name + (x.count > 1 ? '  ×' + x.count : '')));
       const sub = el('span');
       if (x.art) { const a = el('img'); a.src = x.art; a.alt = ''; sub.append(a); }
       sub.append(document.createTextNode(x.game || SITES[x.site] || (x.site ? tr('hist.site', { s: x.site }) : tr('hist.noGame'))));
       if (x.campaign && x.campaign !== x.game) sub.append(document.createTextNode('· ' + x.campaign));
       tx.append(sub);
+      if (x.req) { const s2 = el('span'); s2.append(el('em', 'need', '⏱ ' + tr('hist.needWatch', { t: hm(x.req * 60) }))); tx.append(s2); }
       const r = el('div', 'hr'); r.append(el('time', '', new Date(x.at).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' })), el('span', 'tag' + (x.loorek ? '' : ' x'), x.loorek ? 'Loorek' : tr('hist.other')));
       it.append(im, tx, r); its.append(it);
     });
@@ -1464,6 +1500,8 @@ function renderHistGames(box, items, qq) {
     const keys = [...g.days.keys()].sort();
     const hd = el('div', 'hd'), st = el('div', 'gstats');
     st.append(el('em', '', tr('hist.nRewards', { n: g.items.length })), el('em', '', tr('hist.nDays', { n: keys.length })));
+    const gNeed = g.items.reduce((s, x) => s + (x.req || 0), 0);
+    if (gNeed) st.append(el('em', '', tr('hist.needAll', { t: hm(gNeed * 60) })));
     if (g.watch) st.append(el('em', '', tr('hist.watched', { t: hm(g.watch) })));
     if (keys.length) st.append(el('em', '', keys.length > 1 ? new Date(keys[0] + 'T12:00').toLocaleDateString(LOC, { day: 'numeric', month: 'short' }) + ' – ' + new Date(keys[keys.length - 1] + 'T12:00').toLocaleDateString(LOC, { day: 'numeric', month: 'short' }) : new Date(keys[0] + 'T12:00').toLocaleDateString(LOC, { day: 'numeric', month: 'short' })));
     hd.append(el('b', '', g.name), st);
@@ -1477,10 +1515,17 @@ function renderHistGames(box, items, qq) {
       const dd = el('div', 'gd'), dt = new Date(dk + 'T12:00');
       dd.append(el('b', '', dayLabel(dt)), el('span', '', d.rewards.length ? tr('hist.nRewards', { n: d.rewards.length }) : tr('hist.onlyWatched')));
       const gr = el('div', 'gr');
-      if (d.rewards.length) for (const x of d.rewards) { const c = el('i'); if (x.img) { const im = el('img'); im.src = x.img; im.alt = ''; im.loading = 'lazy'; c.append(im); } c.append(el('span', '', x.name + ' · ' + new Date(x.at).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' }))); gr.append(c); }
+      if (d.rewards.length) for (const x of d.rewards) {
+        const c = el('i');
+        if (x.img) { const im = el('img'); im.src = x.img; im.alt = ''; im.loading = 'lazy'; im.title = tr('hist.zoom'); im.onclick = (e) => { e.stopPropagation(); lightbox(x); }; c.append(im); }
+        const t = el('span', '', x.name); t.append(el('small', '', new Date(x.at).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' }) + (x.req ? ' · ⏱ ' + hm(x.req * 60) : ''))); c.append(t); gr.append(c);
+      }
       else gr.append(el('span', 'none', '—'));
       const need = d.rewards.reduce((s, x) => s + (x.req || 0), 0);
-      const gw = el('div', 'gw'); gw.append(document.createTextNode(d.sec ? hm(d.sec) : need ? hm(need * 60) : '–'), el('small', '', d.sec ? tr('hist.watchedDay') : need ? tr('hist.needed') : ''));
+      const gw = el('div', 'gw');
+      if (need) gw.append(document.createTextNode(hm(need * 60)), el('small', '', tr('hist.needed')));
+      if (d.sec) { const w = el('div'); w.style.marginTop = need ? '6px' : '0'; w.append(document.createTextNode(hm(d.sec)), el('small', '', tr('hist.watchedDay'))); gw.append(w); }
+      if (!need && !d.sec) gw.append(document.createTextNode('–'));
       row.append(dd, gr, gw); ds.append(row);
     });
     inner.append(ds); body.append(inner); card.append(head, body); box.append(card); n++;

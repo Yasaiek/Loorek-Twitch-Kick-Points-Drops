@@ -386,5 +386,8 @@
 "hist.watched": "观看 {t}",
 "hist.onlyWatched": "仅观看",
 "hist.watchedDay": "观看",
-"hist.needed": "需要"
+"hist.needed": "所需观看",
+"hist.needWatch": "所需观看：{t}",
+"hist.needAll": "共需：{t}",
+"hist.zoom": "点击放大"
 }

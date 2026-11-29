@@ -386,5 +386,8 @@
 "hist.watched": "assistido {t}",
 "hist.onlyWatched": "só assistido",
 "hist.watchedDay": "assistido",
-"hist.needed": "necessário"
+"hist.needed": "tempo assistindo necessário",
+"hist.needWatch": "tempo assistindo necessário: {t}",
+"hist.needAll": "necessário no total: {t}",
+"hist.zoom": "Clique para ampliar"
 }

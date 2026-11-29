@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.12
+- History: bigger drop pictures; click one to see it large, with its name, game, date and the watching it needed under it.
+- Every drop shows how much watching it needed, and each day and each game shows the total needed (next to the time Loorek actually watched). Known for every reward Loorek has seen in an open campaign.
+
 ## 0.9.11
 - Drops → History has a "By game" view: every game with its rewards, the days it was dropped on, the date range and how long Loorek watched for it. Open a game to see each day: what came (picture, name, time) and how long it was watched that day – days that were only watched count too.
 - Loorek now records how long it watches for each game's drops, per day, and how many minutes each drop it claimed needed.

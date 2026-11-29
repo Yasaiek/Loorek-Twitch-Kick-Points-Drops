@@ -386,5 +386,8 @@
 "hist.watched": "izlendi {t}",
 "hist.onlyWatched": "yalnızca izlendi",
 "hist.watchedDay": "izlendi",
-"hist.needed": "gereken"
+"hist.needed": "gereken izleme",
+"hist.needWatch": "gereken izleme: {t}",
+"hist.needAll": "toplam gereken: {t}",
+"hist.zoom": "Büyütmek için tıkla"
 }
