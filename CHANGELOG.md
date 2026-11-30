@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.26
+- Drop pictures in the Drops tab (the campaigns, the game details and the "farming now" tile) tilt and shine under the pointer like Steam cards, as in History (Settings → Performance switches it off).
+
 ## 0.9.25
 - History opens at once: it is fetched quietly soon after the panel opens, the loading animation shows straight away when it is not ready yet, and fetching it no longer waits for a full refresh of the panel.
 

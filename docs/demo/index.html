@@ -512,8 +512,9 @@ input[type=text], input[type=number], .lang-btn { background: #0e101a; border-ra
 /* Steam-card tilt and shine */
 .tilt { position: relative; transition: transform .25s cubic-bezier(.2,.9,.3,1.2), box-shadow .25s; transform-style: preserve-3d; will-change: transform; }
 .tilt.lit { transition: transform .06s linear, box-shadow .25s; box-shadow: 0 16px 34px -10px rgba(var(--acc-rgb),.55), 0 0 0 1px rgba(255,255,255,.12); z-index: 2; }
-.himg.tilt::after, .limg.tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.42), rgba(255,255,255,.08) 28%, transparent 55%), linear-gradient(115deg, transparent 30%, rgba(146,220,255,.16) 45%, rgba(190,140,255,.18) 55%, transparent 70%); mix-blend-mode: screen; }
-.himg.tilt.lit::after, .limg.tilt.lit::after { opacity: 1; }
+.himg.tilt::after, .limg.tilt::after, .dimg.tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.42), rgba(255,255,255,.08) 28%, transparent 55%), linear-gradient(115deg, transparent 30%, rgba(146,220,255,.16) 45%, rgba(190,140,255,.18) 55%, transparent 70%); mix-blend-mode: screen; }
+.himg.tilt.lit::after, .limg.tilt.lit::after, .dimg.tilt.lit::after { opacity: 1; }
+.dimg.tilt { cursor: default; } .dimg.tilt.lit { z-index: 3; }
 .lbox .limg { position: relative; animation: lfloat 4s ease-in-out infinite; }
 .lbox .limg.lit { animation: none; }
 @keyframes lfloat { 50% { transform: perspective(2000px) rotateY(6deg) rotateX(3deg) translateY(-6px); } }
@@ -914,7 +915,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
   </div>
 </div>
 
-<script>window.LOOREK_VERSION = "0.9.24";</script>
+<script>window.LOOREK_VERSION = "0.9.26";</script>
 <script src="sim.js"></script>
 <script>
 const KEY = '__KEY__';
@@ -1189,7 +1190,7 @@ function dailyText(d) {
 function dropCard(d, live) {
   const done = d.claimed, claim = !done && d.cur >= d.req;
   const c = el('div', 'dcard' + (done ? ' done' : claim ? ' claim' : ''));
-  const im = el('div', 'dimg'); if (d.img) { const i = el('img'); i.src = d.img; i.alt = ''; i.draggable = false; i.onerror = () => { i.remove(); im.textContent = '🎁'; }; im.append(i); } else im.textContent = '🎁';
+  const im = el('div', 'dimg'); tilt(im, 30, 1.16); if (d.img) { const i = el('img'); i.src = d.img; i.alt = ''; i.draggable = false; i.onerror = () => { i.remove(); im.textContent = '🎁'; }; im.append(i); } else im.textContent = '🎁';
   const t = el('div', 'txt'); t.append(el('div', 'nm', (d.name || tr('drop.noname')) + (d.day && !isDaily(d) ? ' · ' + tr('drop.day', { n: d.day }) : '')));
   if (isDaily(d)) { // a daily reward: the days, today's state, the next round
     const [a, b] = dailyText(d); t.append(pips(d), el('div', 'sb', a), el('div', 'sb', b));
@@ -1230,7 +1231,7 @@ function farmCard(node, cur) {
   const eq = el('div', 'eq'); eq.append(el('i'), el('i'), el('i'));
   head.append(art(cur.art, true), t);
   if (cur.drop) { // the reward being earned right now, with its picture
-    const nd = el('div', 'nowdrop'), im = el('div', 'dimg');
+    const nd = el('div', 'nowdrop'), im = el('div', 'dimg'); tilt(im, 30, 1.16);
     if (cur.img) { const i = el('img'); i.src = cur.img; i.alt = ''; i.onerror = () => { i.remove(); im.textContent = '🎁'; }; im.append(i); } else im.textContent = '🎁';
     const nt = el('div', 'ntx'); nt.append(el('span', '', tr('farm.earning')), el('b', '', cur.drop)); nd.append(im, nt); head.append(nd);
   }
@@ -1441,7 +1442,7 @@ function render() {
           // Twitch does not say which reward is running in these campaigns: every open, unfinished one is
           const claim = !d.claimed && d.cur >= d.req, live = watching && !d.claimed && !claim && !d.locked;
           const r = el('div', 'rw' + (d.claimed ? ' done' : claim ? ' claim' : d.locked ? ' lock' : live ? ' live' : ''));
-          const im = el('div', 'dimg'); if (d.img) { const p = el('img'); p.src = d.img; p.alt = ''; p.draggable = false; p.onerror = () => { p.remove(); im.textContent = '🎁'; }; im.append(p); } else im.textContent = '🎁';
+          const im = el('div', 'dimg'); tilt(im, 30, 1.16); if (d.img) { const p = el('img'); p.src = d.img; p.alt = ''; p.draggable = false; p.onerror = () => { p.remove(); im.textContent = '🎁'; }; im.append(p); } else im.textContent = '🎁';
           const bar = el('div', 'bar' + (live ? ' live' : '')), fill = el('div'); fill.style.width = (d.claimed ? 100 : d.req ? Math.min(100, d.cur / d.req * 100) : 0) + '%'; bar.append(fill);
           const st = d.claimed ? (d.next ? '✓ · ' + new Date(d.next).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' }) : '✓') : claim ? tr('stt.claim') : Math.floor(Math.min(d.cur, d.req)) + ' / ' + tr('dur.m', { m: d.req });
           if (isDaily(d) && !d.locked) { // a daily reward: which day, done today or how far, and when the next one opens
@@ -1756,12 +1757,12 @@ function loader(text) {
 // the game a reward belongs to, as well as it is known
 const gameOf = (x) => x.game || (x.twitch ? tr('hist.twitchDrops') : SITES[x.site] || (x.site ? tr('hist.site', { s: x.site }) : tr('hist.noGame')));
 // Steam-card feel: a picture tilts toward the pointer and a shine follows it
-function tilt(n, deg) {
+function tilt(n, deg, sc = 1.06) {
   n.classList.add('tilt');
   n.addEventListener('pointermove', (e) => {
     if (!PERF.tilt) return;
     const r = n.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    n.style.transform = `perspective(${r.width * 4}px) rotateY(${(x - .5) * deg}deg) rotateX(${(.5 - y) * deg}deg) scale(1.06)`;
+    n.style.transform = `perspective(${r.width * 4}px) rotateY(${(x - .5) * deg}deg) rotateX(${(.5 - y) * deg}deg) scale(${sc})`;
     n.style.setProperty('--mx', x * 100 + '%'); n.style.setProperty('--my', y * 100 + '%'); n.classList.add('lit');
   });
   n.addEventListener('pointerleave', () => { n.style.transform = ''; n.classList.remove('lit'); });
