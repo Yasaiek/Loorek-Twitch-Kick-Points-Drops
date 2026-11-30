@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.21
+- "Check now" sees a new version right after it is released: Loorek asks GitHub which release is the newest instead of relying on the "latest" link, which GitHub keeps pointing at the previous release for a few minutes.
+
 ## 0.9.20
 - Settings → Window look → "What is see-through": the whole window (everything fades, text too) or only the background – the background disappears completely (you see the desktop or the game) while the tiles, the menu and the text stay solid; then the slider sets how solid the tiles are.
 

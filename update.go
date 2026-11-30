@@ -12,6 +12,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"strconv"
 	"strings"
@@ -130,7 +131,7 @@ func (e *Engine) updateCheck(install bool) {
 	auto := e.set.AutoUpdate
 	e.mu.Unlock()
 	state, info := prev, updInfo{}
-	res, err := updGet(updateBase()+"/releases/latest/download/version.json", 30*time.Second)
+	res, err := updGet(updateBase()+latestPath(), 30*time.Second)
 	switch {
 	case err != nil:
 		e.log.Debug("update check: %v", err)
@@ -288,3 +289,36 @@ func (countWriter) Write(p []byte) (int, error) { updGot.Add(int64(len(p))); ret
 //
 //go:embed CHANGELOG.md
 var changelog []byte
+
+// latestPath: where the newest release's version.json is. GitHub keeps serving the previous release under
+// "latest/download" for a few minutes after a new one, so the release is named by its tag when GitHub's
+// API can say which one is the newest (it answers 60 times an hour per address – plenty for this).
+func latestPath() string {
+	const fallback = "/releases/latest/download/version.json"
+	base := updateBase()
+	if !strings.HasPrefix(base, "https://github.com/") {
+		return fallback
+	}
+	hc := &http.Client{Timeout: 15 * time.Second}
+	req, err := http.NewRequest("GET", "https://api.github.com/repos/"+strings.TrimPrefix(base, "https://github.com/")+"/releases/latest", nil)
+	if err != nil {
+		return fallback
+	}
+	req.Header.Set("User-Agent", appName+"/"+version)
+	req.Header.Set("Accept", "application/vnd.github+json")
+	req.Header.Set("Cache-Control", "no-cache")
+	res, err := hc.Do(req)
+	if err != nil {
+		return fallback
+	}
+	defer res.Body.Close()
+	var r struct {
+		Tag string `json:"tag_name"`
+	}
+	if res.StatusCode != 200 || json.NewDecoder(io.LimitReader(res.Body, 1<<20)).Decode(&r) != nil || !reTag.MatchString(r.Tag) {
+		return fallback
+	}
+	return "/releases/download/" + r.Tag + "/version.json"
+}
+
+var reTag = regexp.MustCompile(`^v?\d+(\.\d+){1,3}$`)
