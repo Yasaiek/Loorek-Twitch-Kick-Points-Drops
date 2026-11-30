@@ -416,13 +416,11 @@
 "perf.fast": "快速刷新",
 "perf.fastHint": "面板每 1.5 秒（而不是 4 秒）获取一次状态。",
 "look.title": "窗口外观",
-"look.alpha": "透明度",
-"look.alphaHint": "整个窗口：全部内容的透明程度。仅背景：卡片的不透明程度。",
 "look.bar": "标题栏颜色",
 "look.barHint": "顶部栏和窗口按钮由浏览器绘制——Loorek 可以改颜色，不能改形状。",
 "look.custom": "自定义颜色",
 "look.apply": "重新打开窗口",
-"look.applyHint": "新的标题栏颜色和透明度会在重新打开窗口后生效。",
+"look.applyHint": "新的标题栏颜色会在重新打开窗口后显示。",
 "amb.title": "主题与氛围",
 "amb.theme": "主题",
 "amb.themeHint": "整个面板的颜色。自动会随季节变化。",
@@ -462,9 +460,5 @@
 "ph.dusk": "黄昏",
 "amb.preview": "播放一整天",
 "amb.deco": "节日装饰",
-"amb.decoHint": "十二月挂彩灯，跨年夜放烟花。",
-"look.mode": "透明的部分",
-"look.modeHint": "整个窗口：所有内容连同文字一起变淡。仅背景：背景完全消失，卡片保留。",
-"look.modeAll": "整个窗口",
-"look.modeBg": "仅背景"
+"amb.decoHint": "十二月挂彩灯，跨年夜放烟花。"
 }

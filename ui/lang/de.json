@@ -416,13 +416,11 @@
 "perf.fast": "Schnelle Aktualisierung",
 "perf.fastHint": "Das Fenster fragt alle 1,5 s statt alle 4 s nach dem Stand.",
 "look.title": "Fensteraussehen",
-"look.alpha": "Transparenz",
-"look.alphaHint": "Ganzes Fenster: wie durchsichtig alles ist. Nur Hintergrund: wie deckend die Kacheln sind.",
 "look.bar": "Farbe der Titelleiste",
 "look.barHint": "Die Leiste oben und die Fensterknöpfe zeichnet der Browser – Loorek kann ihre Farbe ändern, nicht ihre Form.",
 "look.custom": "Eigene Farbe",
 "look.apply": "Fenster neu öffnen",
-"look.applyHint": "Neue Leistenfarbe und Transparenz wirken, sobald das Fenster neu geöffnet wird.",
+"look.applyHint": "Die neue Leistenfarbe erscheint, sobald das Fenster neu geöffnet wird.",
 "amb.title": "Designs und Atmosphäre",
 "amb.theme": "Design",
 "amb.themeHint": "Farben des ganzen Panels. Auto wechselt mit der Jahreszeit.",
@@ -462,9 +460,5 @@
 "ph.dusk": "Abenddämmerung",
 "amb.preview": "Ganzen Tag abspielen",
 "amb.deco": "Festtagsdeko",
-"amb.decoHint": "Lichterkette im Dezember, Feuerwerk an Silvester.",
-"look.mode": "Was durchsichtig ist",
-"look.modeHint": "Ganzes Fenster: alles verblasst, auch der Text. Nur Hintergrund: der Hintergrund verschwindet ganz, die Kacheln bleiben.",
-"look.modeAll": "Ganzes Fenster",
-"look.modeBg": "Nur Hintergrund"
+"amb.decoHint": "Lichterkette im Dezember, Feuerwerk an Silvester."
 }

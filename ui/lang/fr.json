@@ -416,13 +416,11 @@
 "perf.fast": "Rafraîchissement rapide",
 "perf.fastHint": "Le panneau demande l'état toutes les 1,5 s au lieu de 4 s.",
 "look.title": "Apparence de la fenêtre",
-"look.alpha": "Transparence",
-"look.alphaHint": "Toute la fenêtre : à quel point tout est transparent. Fond seul : à quel point les tuiles sont opaques.",
 "look.bar": "Couleur de la barre de titre",
 "look.barHint": "La barre du haut et les boutons de la fenêtre sont dessinés par le navigateur – Loorek peut changer leur couleur, pas leur forme.",
 "look.custom": "Couleur perso",
 "look.apply": "Rouvrir la fenêtre",
-"look.applyHint": "La nouvelle couleur de la barre et la transparence s'appliquent à la réouverture de la fenêtre.",
+"look.applyHint": "La nouvelle couleur de la barre apparaît à la réouverture de la fenêtre.",
 "amb.title": "Thèmes et ambiance",
 "amb.theme": "Thème",
 "amb.themeHint": "Couleurs de tout le panneau. Auto change avec la saison.",
@@ -462,9 +460,5 @@
 "ph.dusk": "crépuscule",
 "amb.preview": "Jouer une journée entière",
 "amb.deco": "Décorations de fête",
-"amb.decoHint": "Guirlandes en décembre, feux d'artifice à la Saint-Sylvestre.",
-"look.mode": "Ce qui est transparent",
-"look.modeHint": "Toute la fenêtre : tout s'estompe, le texte aussi. Fond seul : le fond disparaît complètement et les tuiles restent.",
-"look.modeAll": "Toute la fenêtre",
-"look.modeBg": "Fond seul"
+"amb.decoHint": "Guirlandes en décembre, feux d'artifice à la Saint-Sylvestre."
 }

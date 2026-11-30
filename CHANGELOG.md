@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.22
+- Window transparency is gone (both the whole-window and the background-only kind); a panel window left see-through by an earlier version becomes solid again by itself. The title bar colour stays.
+
 ## 0.9.21
 - "Check now" sees a new version right after it is released: Loorek asks GitHub which release is the newest instead of relying on the "latest" link, which GitHub keeps pointing at the previous release for a few minutes.
 

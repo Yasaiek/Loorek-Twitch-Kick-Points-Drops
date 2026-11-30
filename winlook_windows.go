@@ -11,13 +11,8 @@ import (
 	"golang.org/x/sys/windows"
 )
 
-// The panel window's look: how see-through it is (all of it, or only its background).
-// winKey: the colour the panel paints its background with when only the background is see-through;
-// Windows leaves that colour out completely (keep in step with the panel's html.winbg).
-const winKey = 0x070007 // RGB(7, 0, 7) as a COLORREF (0x00BBGGRR)
-
-// The panel window's opacity. The window belongs to the browser, so Loorek finds it
-// (its own browser process, the page title "Loorek") and makes it a layered window with that opacity.
+// Loorek 0.9.14–0.9.20 could make the panel window see-through (a layered window with an opacity).
+// That option is gone; a panel window still open from those versions is made solid again here.
 var (
 	wlUser32      = windows.NewLazySystemDLL("user32.dll")
 	wlEnumWindows = wlUser32.NewProc("EnumWindows")
@@ -30,7 +25,6 @@ var (
 	wlSetLayered  = wlUser32.NewProc("SetLayeredWindowAttributes")
 	wlFound       []uintptr
 	wlCB          = syscall.NewCallback(wlEnum)
-	wlApplied     = map[uintptr]int{}
 )
 
 func wlEnum(h, _ uintptr) uintptr {
@@ -49,58 +43,27 @@ func wlEnum(h, _ uintptr) uintptr {
 	return 1
 }
 
-// windowLook keeps the opacity chosen in the settings on the panel windows (new ones too).
-func (e *Engine) windowLook() {
+// resetWindowLook: for the first two minutes, any panel window ("Loorek", drawn by a browser) that is
+// still layered gets its full opacity back and stops being layered.
+func resetWindowLook() {
 	const gwlExStyle = ^uintptr(19) // -20
 	const wsExLayered = 0x00080000
-	for {
-		e.mu.Lock()
-		alpha, bg := e.set.WinAlpha, e.set.WinBG
-		e.mu.Unlock()
-		if alpha < 40 || alpha > 100 {
-			alpha = 100
-		}
-		sig := alpha
-		if bg {
-			sig += 1000
-		}
+	for i := 0; i < 40; i++ {
 		wlFound = wlFound[:0]
 		wlEnumWindows.Call(wlCB, 0)
-		// the panel's window: titled "Loorek" and drawn by a browser program (Edge hands its windows between
-		// its own processes, so the process Loorek started is not always the one that owns the window)
-		own := map[uint32]bool{}
-		for _, p := range ourProcesses() {
-			own[p] = true
-		}
-		for p, n := range processNames() {
-			if ownProgs[n] && n != "powershell.exe" {
-				own[p] = true
-			}
-		}
+		names := processNames()
 		for _, h := range wlFound {
 			var pid uint32
 			wlWindowPID.Call(h, uintptr(unsafe.Pointer(&pid)))
-			if !own[pid] || wlApplied[h] == sig {
-				continue // another program's window, or already like that
+			if n := names[pid]; !ownProgs[n] || n == "powershell.exe" {
+				continue // not a browser window
 			}
-			ex, _, _ := wlGetLong.Call(h, gwlExStyle)
-			if alpha >= 100 && !bg {
-				if ex&wsExLayered != 0 && wlApplied[h] != 0 {
-					wlSetLayered.Call(h, 0, 255, 2)
-				}
-			} else {
-				if ex&wsExLayered == 0 {
-					wlSetLong.Call(h, gwlExStyle, ex|wsExLayered)
-				}
-				if bg {
-					wlSetLayered.Call(h, winKey, uintptr(alpha*255/100), 3) // LWA_COLORKEY | LWA_ALPHA
-				} else {
-					wlSetLayered.Call(h, 0, uintptr(alpha*255/100), 2) // LWA_ALPHA
-				}
+			if ex, _, _ := wlGetLong.Call(h, gwlExStyle); ex&wsExLayered != 0 {
+				wlSetLayered.Call(h, 0, 255, 2) // LWA_ALPHA, fully solid
+				wlSetLong.Call(h, gwlExStyle, ex&^wsExLayered)
 			}
-			wlApplied[h] = sig
 		}
-		time.Sleep(1500 * time.Millisecond)
+		time.Sleep(3 * time.Second)
 	}
 }
 

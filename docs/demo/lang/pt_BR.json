@@ -416,13 +416,11 @@
 "perf.fast": "Atualização rápida",
 "perf.fastHint": "O painel pede o estado a cada 1,5 s em vez de 4 s.",
 "look.title": "Aparência da janela",
-"look.alpha": "Transparência",
-"look.alphaHint": "Janela inteira: quanto tudo fica transparente. Só o fundo: quão sólidos ficam os cartões.",
 "look.bar": "Cor da barra de título",
 "look.barHint": "A barra de cima e os botões são desenhados pelo navegador – o Loorek muda a cor, não o formato.",
 "look.custom": "Cor própria",
 "look.apply": "Reabrir a janela",
-"look.applyHint": "A nova cor da barra e a transparência valem ao reabrir a janela.",
+"look.applyHint": "A nova cor da barra aparece ao reabrir a janela.",
 "amb.title": "Temas e clima",
 "amb.theme": "Tema",
 "amb.themeHint": "Cores de todo o painel. Auto muda com a estação.",
@@ -462,9 +460,5 @@
 "ph.dusk": "crepúsculo",
 "amb.preview": "Passar um dia inteiro",
 "amb.deco": "Enfeites de festas",
-"amb.decoHint": "Luzinhas em dezembro, fogos no Réveillon.",
-"look.mode": "O que fica transparente",
-"look.modeHint": "Janela inteira: tudo esmaece, o texto também. Só o fundo: o fundo some por completo e os cartões ficam.",
-"look.modeAll": "Janela inteira",
-"look.modeBg": "Só o fundo"
+"amb.decoHint": "Luzinhas em dezembro, fogos no Réveillon."
 }

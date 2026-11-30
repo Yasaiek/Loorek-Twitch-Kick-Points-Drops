@@ -2,4 +2,4 @@
 
 package main
 
-func (e *Engine) windowLook() {}
+func resetWindowLook() {}

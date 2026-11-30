@@ -416,13 +416,11 @@
 "perf.fast": "Aggiornamento rapido",
 "perf.fastHint": "Il pannello chiede lo stato ogni 1,5 s invece che ogni 4 s.",
 "look.title": "Aspetto della finestra",
-"look.alpha": "Trasparenza",
-"look.alphaHint": "Tutta la finestra: quanto è trasparente tutto. Solo lo sfondo: quanto sono piene le schede.",
 "look.bar": "Colore della barra del titolo",
 "look.barHint": "La barra in alto e i pulsanti li disegna il browser: Loorek può cambiarne il colore, non la forma.",
 "look.custom": "Colore personale",
 "look.apply": "Riapri la finestra",
-"look.applyHint": "Il nuovo colore della barra e la trasparenza si applicano riaprendo la finestra.",
+"look.applyHint": "Il nuovo colore della barra appare riaprendo la finestra.",
 "amb.title": "Temi e atmosfera",
 "amb.theme": "Tema",
 "amb.themeHint": "Colori di tutto il pannello. Auto cambia con la stagione.",
@@ -462,9 +460,5 @@
 "ph.dusk": "crepuscolo",
 "amb.preview": "Riproduci un giorno intero",
 "amb.deco": "Decorazioni delle feste",
-"amb.decoHint": "Luci a dicembre, fuochi d'artificio a Capodanno.",
-"look.mode": "Cosa è trasparente",
-"look.modeHint": "Tutta la finestra: tutto sbiadisce, anche il testo. Solo lo sfondo: lo sfondo sparisce del tutto e le schede restano.",
-"look.modeAll": "Tutta la finestra",
-"look.modeBg": "Solo lo sfondo"
+"amb.decoHint": "Luci a dicembre, fuochi d'artificio a Capodanno."
 }
