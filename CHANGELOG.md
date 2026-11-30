@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.25
+- History opens at once: it is fetched quietly soon after the panel opens, the loading animation shows straight away when it is not ready yet, and fetching it no longer waits for a full refresh of the panel.
+
 ## 0.9.24
 - When the panel window is not in use (another window or a game is active, or it is minimised), every animation stops – the weather, the sky and all moving bits – and carries on when you come back. In the tray there is no window at all, so nothing is drawn.
 
