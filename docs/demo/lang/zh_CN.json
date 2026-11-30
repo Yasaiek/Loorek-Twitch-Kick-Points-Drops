@@ -464,5 +464,10 @@
 "claim.ready": "待领取",
 "claim.title": "有掉宝等待领取",
 "claim.open": "在 Twitch 领取",
-"claim.auto": "自动领取"
+"claim.auto": "自动领取",
+"set.secAccount": "账号",
+"set.secGeneral": "常规",
+"set.secUpdate": "更新",
+"set.secRpc": "Discord 动态",
+"set.secData": "数据与程序"
 }

@@ -464,5 +464,10 @@
 "claim.ready": "受け取り待ち",
 "claim.title": "受け取り待ちのドロップがあります",
 "claim.open": "Twitch で受け取る",
-"claim.auto": "自動で受け取る"
+"claim.auto": "自動で受け取る",
+"set.secAccount": "アカウント",
+"set.secGeneral": "一般",
+"set.secUpdate": "アップデート",
+"set.secRpc": "Discord アクティビティ",
+"set.secData": "データとプログラム"
 }

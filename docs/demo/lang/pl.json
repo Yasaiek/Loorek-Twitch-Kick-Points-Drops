@@ -464,5 +464,10 @@
 "claim.ready": "Do odebrania",
 "claim.title": "Drop czeka na odebranie",
 "claim.open": "Odbierz na Twitchu",
-"claim.auto": "Odbieraj automatycznie"
+"claim.auto": "Odbieraj automatycznie",
+"set.secAccount": "Konto",
+"set.secGeneral": "Ogólne",
+"set.secUpdate": "Aktualizacje",
+"set.secRpc": "Aktywność na Discordzie",
+"set.secData": "Dane i program"
 }

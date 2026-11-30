@@ -464,5 +464,10 @@
 "claim.ready": "To claim",
 "claim.title": "A drop is waiting to be claimed",
 "claim.open": "Claim on Twitch",
-"claim.auto": "Claim automatically"
+"claim.auto": "Claim automatically",
+"set.secAccount": "Account",
+"set.secGeneral": "General",
+"set.secUpdate": "Updates",
+"set.secRpc": "Discord activity",
+"set.secData": "Data and the program"
 }

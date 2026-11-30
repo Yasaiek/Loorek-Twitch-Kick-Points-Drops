@@ -513,8 +513,11 @@ input[type=text], input[type=number], .lang-btn { background: #0e101a; border-ra
 /* Steam-card tilt and shine */
 .tilt { position: relative; transition: transform .25s cubic-bezier(.2,.9,.3,1.2), box-shadow .25s; transform-style: preserve-3d; will-change: transform; }
 .tilt.lit { transition: transform .06s linear, box-shadow .25s; box-shadow: 0 16px 34px -10px rgba(var(--acc-rgb),.55), 0 0 0 1px rgba(255,255,255,.12); z-index: 2; }
-.himg.tilt::after, .limg.tilt::after, .dimg.tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.42), rgba(255,255,255,.08) 28%, transparent 55%), linear-gradient(115deg, transparent 30%, rgba(146,220,255,.16) 45%, rgba(190,140,255,.18) 55%, transparent 70%); mix-blend-mode: screen; }
-.himg.tilt.lit::after, .limg.tilt.lit::after, .dimg.tilt.lit::after { opacity: 1; }
+.himg.tilt::after, .limg.tilt::after, .dimg.tilt::after, .gr i.tilt::after, .hitem.tilt::after, .dcard.tilt::after, .rw.tilt::after, .nowdrop.tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.42), rgba(255,255,255,.08) 28%, transparent 55%), linear-gradient(115deg, transparent 30%, rgba(146,220,255,.16) 45%, rgba(190,140,255,.18) 55%, transparent 70%); mix-blend-mode: screen; }
+.himg.tilt.lit::after, .limg.tilt.lit::after, .dimg.tilt.lit::after, .gr i.tilt.lit::after, .hitem.tilt.lit::after, .dcard.tilt.lit::after, .rw.tilt.lit::after, .nowdrop.tilt.lit::after { opacity: 1; }
+.hitem.tilt, .gday .gr i.tilt { transition: opacity .3s, transform .25s cubic-bezier(.2,.9,.3,1.2), box-shadow .25s; }
+.hitem.tilt.lit::after, .dcard.tilt.lit::after, .nowdrop.tilt.lit::after { opacity: .5; } /* wide tiles: a softer glint */
+.gday .gr i img:hover, .hitem .himg:hover { transform: none; }
 .dimg.tilt { cursor: default; } .dimg.tilt.lit { z-index: 3; }
 .lbox .limg { position: relative; animation: lfloat 4s ease-in-out infinite; }
 .lbox .limg.lit { animation: none; }
@@ -691,6 +694,23 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
 .claimbar .cb-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; } .claimbar .cb-tx b { color: #ffd77a; font: 700 14.5px var(--display); }
 .claimbar .cb-tx span { color: var(--sub); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .claimbar .cb-btns { display: flex; gap: 8px; flex-shrink: 0; }
+/* settings: sections that open and close */
+.card.sec { padding: 0 !important; overflow: visible; transition: border-color .25s, box-shadow .25s; }
+.card.sec.open { border-color: rgba(var(--sc), .35); box-shadow: 0 10px 30px -18px rgba(var(--sc), .7); }
+.sec-h { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 13px; padding: 14px 18px; cursor: pointer; border-radius: inherit; transition: background .2s; }
+.sec-h:hover { background: rgba(255,255,255,.03); }
+.sec-h:focus-visible { outline: 2px solid rgba(var(--sc), .8); outline-offset: -2px; }
+.sec-ic { width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; display: grid; place-items: center; font-style: normal; color: rgb(var(--sc)); background: rgba(var(--sc), .14); box-shadow: inset 0 0 0 1px rgba(var(--sc), .22); }
+.sec-ic svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sec-ic img { width: 18px; height: 18px; }
+.sec-t { font: 650 15px var(--display); flex: 1; min-width: 0; }
+.sec-chev { font-style: normal; color: var(--sub); display: grid; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.sec-chev svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sec.open .sec-chev { transform: rotate(180deg); color: rgb(var(--sc)); }
+.sec-b { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s cubic-bezier(.2,.8,.2,1); }
+.sec.open .sec-b { grid-template-rows: 1fr; }
+.sec-in { min-height: 0; overflow: hidden; padding: 0 18px; opacity: 0; transition: opacity .2s, padding .32s; }
+.sec.open .sec-in { opacity: 1; padding-bottom: 8px; overflow: visible; } /* menus inside (the language list) must not be cut off */
 </style>
 </head>
 <body>
@@ -940,7 +960,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
   </div>
 </div>
 
-<script>window.LOOREK_VERSION = "0.9.27";</script>
+<script>window.LOOREK_VERSION = "0.9.28";</script>
 <script src="sim.js"></script>
 <script>
 const KEY = '__KEY__';
@@ -1216,7 +1236,8 @@ function dropCard(d, live) {
   const done = d.claimed, claim = !done && d.cur >= d.req;
   const c = el('div', 'dcard' + (done ? ' done' : claim ? ' claim' : ''));
   if (claim) { const b = el('i', 'cbang dbang', '!'); b.title = tr('claim.ready'); c.append(b); }
-  const im = el('div', 'dimg'); tilt(im, 30, 1.16); if (d.img) { const i = el('img'); i.src = d.img; i.alt = ''; i.draggable = false; i.onerror = () => { i.remove(); im.textContent = '🎁'; }; im.append(i); } else im.textContent = '🎁';
+  tilt(c, 12, 1.03); // the whole card (picture and name) leans like a Steam card
+  const im = el('div', 'dimg'); if (d.img) { const i = el('img'); i.src = d.img; i.alt = ''; i.draggable = false; i.onerror = () => { i.remove(); im.textContent = '🎁'; }; im.append(i); } else im.textContent = '🎁';
   const t = el('div', 'txt'); t.append(el('div', 'nm', (d.name || tr('drop.noname')) + (d.day && !isDaily(d) ? ' · ' + tr('drop.day', { n: d.day }) : '')));
   if (isDaily(d)) { // a daily reward: the days, today's state, the next round
     const [a, b] = dailyText(d); t.append(pips(d), el('div', 'sb', a), el('div', 'sb', b));
@@ -1257,7 +1278,7 @@ function farmCard(node, cur) {
   const eq = el('div', 'eq'); eq.append(el('i'), el('i'), el('i'));
   head.append(art(cur.art, true), t);
   if (cur.drop) { // the reward being earned right now, with its picture
-    const nd = el('div', 'nowdrop'), im = el('div', 'dimg'); tilt(im, 30, 1.16);
+    const nd = el('div', 'nowdrop'), im = el('div', 'dimg'); tilt(nd, 12, 1.03);
     if (cur.img) { const i = el('img'); i.src = cur.img; i.alt = ''; i.onerror = () => { i.remove(); im.textContent = '🎁'; }; im.append(i); } else im.textContent = '🎁';
     const nt = el('div', 'ntx'); nt.append(el('span', '', tr('farm.earning')), el('b', '', cur.drop)); nd.append(im, nt); head.append(nd);
   }
@@ -1484,7 +1505,8 @@ function render() {
           // Twitch does not say which reward is running in these campaigns: every open, unfinished one is
           const claim = !d.claimed && d.cur >= d.req, live = watching && !d.claimed && !claim && !d.locked;
           const r = el('div', 'rw' + (d.claimed ? ' done' : claim ? ' claim' : d.locked ? ' lock' : live ? ' live' : ''));
-          const im = el('div', 'dimg'); tilt(im, 30, 1.16); if (d.img) { const p = el('img'); p.src = d.img; p.alt = ''; p.draggable = false; p.onerror = () => { p.remove(); im.textContent = '🎁'; }; im.append(p); } else im.textContent = '🎁';
+          tilt(r, 16, 1.05);
+          const im = el('div', 'dimg'); if (d.img) { const p = el('img'); p.src = d.img; p.alt = ''; p.draggable = false; p.onerror = () => { p.remove(); im.textContent = '🎁'; }; im.append(p); } else im.textContent = '🎁';
           const bar = el('div', 'bar' + (live ? ' live' : '')), fill = el('div'); fill.style.width = (d.claimed ? 100 : d.req ? Math.min(100, d.cur / d.req * 100) : 0) + '%'; bar.append(fill);
           const st = d.claimed ? (d.next ? '✓ · ' + new Date(d.next).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' }) : '✓') : claim ? tr('stt.claim') : Math.floor(Math.min(d.cur, d.req)) + ' / ' + tr('dur.m', { m: d.req });
           if (isDaily(d) && !d.locked) { // a daily reward: which day, done today or how far, and when the next one opens
@@ -1862,7 +1884,7 @@ function renderHistory() {
     list.forEach((x, i) => {
       const it = el('div', 'hitem'); it.style.transitionDelay = Math.min(i, 12) * 25 + 'ms';
       const im = el('div', 'himg'); if (x.img) { const g = el('img'); g.src = x.img; g.alt = ''; g.loading = 'lazy'; g.onerror = () => { g.remove(); im.textContent = '🎁'; }; im.append(g); } else im.textContent = '🎁';
-      im.title = tr('hist.zoom'); im.onclick = (e) => { e.stopPropagation(); lightbox(x); }; tilt(im, 22);
+      im.title = tr('hist.zoom'); im.onclick = (e) => { e.stopPropagation(); lightbox(x); }; tilt(it, 6, 1.015);
       const tx = el('div', 'htx'); tx.append(el('b', '', x.name + (x.count > 1 ? '  ×' + x.count : '')));
       const sub = el('span');
       if (x.art) { const a = el('img'); a.src = x.art; a.alt = ''; sub.append(a); }
@@ -1919,7 +1941,8 @@ function renderHistGames(box, items, qq) {
       const gr = el('div', 'gr');
       if (d.rewards.length) for (const x of d.rewards) {
         const c = el('i');
-        if (x.img) { const im = el('img'); im.src = x.img; im.alt = ''; im.loading = 'lazy'; im.title = tr('hist.zoom'); im.onclick = (e) => { e.stopPropagation(); lightbox(x); }; tilt(im, 26); c.append(im); }
+        if (x.img) { const im = el('img'); im.src = x.img; im.alt = ''; im.loading = 'lazy'; im.title = tr('hist.zoom'); im.onclick = (e) => { e.stopPropagation(); lightbox(x); }; c.append(im); }
+        tilt(c, 22, 1.07);
         const t = el('span', '', x.name); t.append(el('small', '', new Date(x.at).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' }) + (x.req ? ' · ⏱ ' + hm(x.req * 60) : ''))); c.append(t); gr.append(c);
       }
       else gr.append(el('span', 'none', '—'));
@@ -2433,6 +2456,41 @@ setInterval(() => { if ($('tab-settings').classList.contains('on')) ambUi(); }, 
 // the season can change while the window is open (and the auto theme with it)
 setInterval(() => { if (AMB.theme === 'auto' && document.documentElement.dataset.theme !== themeKey()) applyTheme(); }, 600000);
 ambUi();
+// ---------- settings in sections that open and close (each with its own icon and colour) ----------
+function settingsSections(root, defs) {
+  if (!root) return;
+  let open; try { open = new Set(JSON.parse(localStorage.getItem('secOpen') || '[]')); } catch (e) { open = new Set(); }
+  const save = () => { try { localStorage.setItem('secOpen', JSON.stringify([...open])); } catch (e) {} };
+  [...root.querySelectorAll(':scope > .card')].forEach((card, i) => {
+    const d = defs[i] || {}, key = d.key || 'sec' + i, old = card.querySelector(':scope > .card-head, :scope > h3');
+    card.classList.add('sec'); card.style.setProperty('--sc', d.c || '120,130,255');
+    const h = document.createElement('button'); h.type = 'button'; h.className = 'sec-h';
+    const ic = document.createElement('i'); ic.className = 'sec-ic';
+    const oldIc = old && old.querySelector('svg, img');
+    if (d.ic) ic.innerHTML = '<svg viewBox="0 0 24 24">' + d.ic + '</svg>'; else if (oldIc) ic.append(oldIc);
+    let title = old && old.querySelector('[data-i]');
+    if (d.t || !title) { title = document.createElement('span'); title.dataset.i = d.t || 'nav.settings'; }
+    title.classList.add('sec-t');
+    const chev = document.createElement('i'); chev.className = 'sec-chev'; chev.innerHTML = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+    h.append(ic, title, chev);
+    if (old) old.remove();
+    const body = document.createElement('div'), inner = document.createElement('div'); body.className = 'sec-b'; inner.className = 'sec-in';
+    inner.append(...card.childNodes); body.append(inner); card.append(h, body);
+    if (open.has(key)) card.classList.add('open');
+    h.onclick = () => { const on = card.classList.toggle('open'); if (on) open.add(key); else open.delete(key); save(); };
+  });
+}
+settingsSections($('tab-settings'), [
+  { key: 'account', t: 'set.secAccount', c: '145,70,255', ic: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>' },
+  { key: 'general', t: 'set.secGeneral', c: '96,165,255', ic: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>' },
+  { key: 'drops', t: 'nav.drops', c: '255,190,60', ic: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8C10 4 6 4 6 6.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/>' },
+  { key: 'amb', t: 'amb.title', c: '255,120,200', ic: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>' },
+  { key: 'look', t: 'look.title', c: '80,220,200', ic: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>' },
+  { key: 'perf', t: 'perf.title', c: '110,210,120', ic: '<path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/>' },
+  { key: 'upd', t: 'set.secUpdate', c: '70,190,255', ic: '<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>' },
+  { key: 'rpc', t: 'set.secRpc', c: '120,130,255', ic: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>' },
+  { key: 'data', t: 'set.secData', c: '170,175,200', ic: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>' },
+]);
 </script>
 </body>
 </html>

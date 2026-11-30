@@ -464,5 +464,10 @@
 "claim.ready": "Alınmayı bekliyor",
 "claim.title": "Bir drop alınmayı bekliyor",
 "claim.open": "Twitch'te al",
-"claim.auto": "Otomatik al"
+"claim.auto": "Otomatik al",
+"set.secAccount": "Hesap",
+"set.secGeneral": "Genel",
+"set.secUpdate": "Güncellemeler",
+"set.secRpc": "Discord etkinliği",
+"set.secData": "Veriler ve program"
 }

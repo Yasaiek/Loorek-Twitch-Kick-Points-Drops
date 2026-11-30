@@ -464,5 +464,10 @@
 "claim.ready": "Можно забрать",
 "claim.title": "Дроп ждёт, когда его заберут",
 "claim.open": "Забрать на Twitch",
-"claim.auto": "Забирать автоматически"
+"claim.auto": "Забирать автоматически",
+"set.secAccount": "Аккаунт",
+"set.secGeneral": "Общие",
+"set.secUpdate": "Обновления",
+"set.secRpc": "Активность в Discord",
+"set.secData": "Данные и программа"
 }

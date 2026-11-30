@@ -464,5 +464,10 @@
 "claim.ready": "Da riscattare",
 "claim.title": "Un drop aspetta di essere riscattato",
 "claim.open": "Riscatta su Twitch",
-"claim.auto": "Riscatta automaticamente"
+"claim.auto": "Riscatta automaticamente",
+"set.secAccount": "Account",
+"set.secGeneral": "Generale",
+"set.secUpdate": "Aggiornamenti",
+"set.secRpc": "Attività su Discord",
+"set.secData": "Dati e programma"
 }

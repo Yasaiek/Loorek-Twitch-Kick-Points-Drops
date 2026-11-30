@@ -464,5 +464,10 @@
 "claim.ready": "À récupérer",
 "claim.title": "Un drop attend d'être récupéré",
 "claim.open": "Récupérer sur Twitch",
-"claim.auto": "Récupérer automatiquement"
+"claim.auto": "Récupérer automatiquement",
+"set.secAccount": "Compte",
+"set.secGeneral": "Général",
+"set.secUpdate": "Mises à jour",
+"set.secRpc": "Activité Discord",
+"set.secData": "Données et programme"
 }

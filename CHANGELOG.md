@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.28
+- Settings are sections that open and close – Account, General, Drops, Themes and atmosphere, Window look, Performance, Updates, Discord activity, Data and the program – each with its own icon and colour; the ones you open stay open.
+- The Steam-card effect leans the whole drop tile (picture and name) instead of the picture alone – in History, the campaigns and the "farming now" tile.
+
 ## 0.9.27
 - A drop waiting to be claimed is hard to miss: a glowing bar on the Overview with the games' pictures, "Claim on Twitch" and (when it is off) "Claim automatically"; a pulsing "!" on the Drops tab; the game's card glows amber with a "!" on its picture and a "To claim" label; the drop itself gets a "!" too.
 - Settings has a Drops card again, with "Farm drops" and the automatic claiming (they are also next to the Queue).

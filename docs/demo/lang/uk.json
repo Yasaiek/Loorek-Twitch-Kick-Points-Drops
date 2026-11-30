@@ -464,5 +464,10 @@
 "claim.ready": "Можна забрати",
 "claim.title": "Дроп чекає, щоб його забрали",
 "claim.open": "Забрати на Twitch",
-"claim.auto": "Забирати автоматично"
+"claim.auto": "Забирати автоматично",
+"set.secAccount": "Обліковий запис",
+"set.secGeneral": "Загальні",
+"set.secUpdate": "Оновлення",
+"set.secRpc": "Активність у Discord",
+"set.secData": "Дані та програма"
 }

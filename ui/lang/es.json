@@ -464,5 +464,10 @@
 "claim.ready": "Para reclamar",
 "claim.title": "Un drop espera a ser reclamado",
 "claim.open": "Reclamar en Twitch",
-"claim.auto": "Reclamar automáticamente"
+"claim.auto": "Reclamar automáticamente",
+"set.secAccount": "Cuenta",
+"set.secGeneral": "General",
+"set.secUpdate": "Actualizaciones",
+"set.secRpc": "Actividad en Discord",
+"set.secData": "Datos y programa"
 }

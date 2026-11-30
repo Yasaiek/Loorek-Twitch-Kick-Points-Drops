@@ -464,5 +464,10 @@
 "claim.ready": "Abholbereit",
 "claim.title": "Ein Drop wartet auf dich",
 "claim.open": "Auf Twitch abholen",
-"claim.auto": "Automatisch abholen"
+"claim.auto": "Automatisch abholen",
+"set.secAccount": "Konto",
+"set.secGeneral": "Allgemein",
+"set.secUpdate": "Updates",
+"set.secRpc": "Discord-Aktivität",
+"set.secData": "Daten und Programm"
 }
