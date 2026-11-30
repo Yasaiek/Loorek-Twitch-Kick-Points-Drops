@@ -460,5 +460,9 @@
 "ph.dusk": "dusk",
 "amb.preview": "Play a whole day",
 "amb.deco": "Holiday decorations",
-"amb.decoHint": "Fairy lights in December, fireworks on New Year's Eve."
+"amb.decoHint": "Fairy lights in December, fireworks on New Year's Eve.",
+"claim.ready": "To claim",
+"claim.title": "A drop is waiting to be claimed",
+"claim.open": "Claim on Twitch",
+"claim.auto": "Claim automatically"
 }

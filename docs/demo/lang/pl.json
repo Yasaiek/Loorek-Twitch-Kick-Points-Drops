@@ -460,5 +460,9 @@
 "ph.dusk": "zmierzch",
 "amb.preview": "Puść całą dobę",
 "amb.deco": "Ozdoby świąteczne",
-"amb.decoHint": "Lampki w grudniu, fajerwerki w Sylwestra."
+"amb.decoHint": "Lampki w grudniu, fajerwerki w Sylwestra.",
+"claim.ready": "Do odebrania",
+"claim.title": "Drop czeka na odebranie",
+"claim.open": "Odbierz na Twitchu",
+"claim.auto": "Odbieraj automatycznie"
 }

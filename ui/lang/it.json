@@ -460,5 +460,9 @@
 "ph.dusk": "crepuscolo",
 "amb.preview": "Riproduci un giorno intero",
 "amb.deco": "Decorazioni delle feste",
-"amb.decoHint": "Luci a dicembre, fuochi d'artificio a Capodanno."
+"amb.decoHint": "Luci a dicembre, fuochi d'artificio a Capodanno.",
+"claim.ready": "Da riscattare",
+"claim.title": "Un drop aspetta di essere riscattato",
+"claim.open": "Riscatta su Twitch",
+"claim.auto": "Riscatta automaticamente"
 }

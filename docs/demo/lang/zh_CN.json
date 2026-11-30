@@ -460,5 +460,9 @@
 "ph.dusk": "黄昏",
 "amb.preview": "播放一整天",
 "amb.deco": "节日装饰",
-"amb.decoHint": "十二月挂彩灯，跨年夜放烟花。"
+"amb.decoHint": "十二月挂彩灯，跨年夜放烟花。",
+"claim.ready": "待领取",
+"claim.title": "有掉宝等待领取",
+"claim.open": "在 Twitch 领取",
+"claim.auto": "自动领取"
 }

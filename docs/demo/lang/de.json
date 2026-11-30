@@ -460,5 +460,9 @@
 "ph.dusk": "Abenddämmerung",
 "amb.preview": "Ganzen Tag abspielen",
 "amb.deco": "Festtagsdeko",
-"amb.decoHint": "Lichterkette im Dezember, Feuerwerk an Silvester."
+"amb.decoHint": "Lichterkette im Dezember, Feuerwerk an Silvester.",
+"claim.ready": "Abholbereit",
+"claim.title": "Ein Drop wartet auf dich",
+"claim.open": "Auf Twitch abholen",
+"claim.auto": "Automatisch abholen"
 }

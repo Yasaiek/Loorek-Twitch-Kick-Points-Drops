@@ -487,13 +487,14 @@ input[type=text], input[type=number], .lang-btn { background: #0e101a; border-ra
 .gday { display: grid; grid-template-columns: 150px 1fr auto; gap: 12px; align-items: center; padding: 9px 12px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--line); opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s var(--ease); }
 .hday.open .gday { opacity: 1; transform: none; }
 .gday .gd b { display: block; font-size: 13.5px; } .gday .gd span { font-size: 11.5px; color: var(--sub); }
-.gday .gr { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-.gday .gr i { display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-size: 12px; padding: 3px 8px 3px 3px; border-radius: 8px; background: rgba(255,255,255,.05); max-width: 260px; }
-.gday .gr i img { width: 42px; height: 42px; border-radius: 9px; object-fit: contain; background: var(--card-3); cursor: zoom-in; transition: transform .2s var(--ease); }
+.gday .gr { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+/* a drop: its picture with its name under it */
+.gday .gr i { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; width: 112px; padding: 8px 6px 7px; font-style: normal; font-size: 12px; text-align: center; border-radius: 12px; background: rgba(255,255,255,.05); }
+.gday .gr i img { width: 76px; height: 76px; border-radius: 11px; object-fit: contain; background: var(--card-3); cursor: zoom-in; transition: transform .2s var(--ease); }
 .gday .gr i img:hover { transform: scale(1.08); }
-.gday .gr i { flex-direction: row; }
 .gday .gr i span small { display: block; color: var(--sub); font-size: 11px; }
-.gday .gr i span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gday .gr i span { width: 100%; font-weight: 600; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-word; }
+.gday .gr i span small { font-weight: 500; margin-top: 2px; }
 .gday .gr .none { color: var(--dim); font-size: 12px; }
 .gday .gw { text-align: right; font: 650 13px var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .gday .gw small { display: block; font: 500 11px var(--display); color: var(--sub); }
@@ -672,6 +673,24 @@ aside.lgwrap .lg { border-radius: 9px; }
 .gart.ph.tw { background: linear-gradient(135deg, #9146ff, #6a2ce0); } .gart.ph svg { width: 26px; height: 26px; }
 /* not in use: all motion waits */
 html.idle *, html.idle *::before, html.idle *::after { animation-play-state: paused !important; }
+/* a drop waiting to be claimed: hard to miss */
+@keyframes cbpulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,190,60,.55); } 50% { box-shadow: 0 0 0 6px rgba(255,190,60,0); } }
+@keyframes cbglow { 0%, 100% { border-color: rgba(255,190,60,.45); } 50% { border-color: rgba(255,190,60,.95); } }
+.cbang { position: absolute; right: -5px; top: -5px; z-index: 2; width: 19px; height: 19px; border-radius: 50%; display: grid; place-items: center; font: 900 12px/1 var(--display); font-style: normal; color: #2b1a00; background: linear-gradient(135deg, #ffd45c, #ff9f2e); box-shadow: 0 0 0 2px var(--card); animation: cbpulse 1.6s ease-in-out infinite; }
+.gcard .art, .qban .who .art { position: relative; overflow: visible; }
+.gcard.toclaim, .qban.toclaim { border-color: rgba(255,190,60,.7) !important; background: linear-gradient(100deg, rgba(255,190,60,.14), var(--card) 62%) !important; animation: cbglow 2s ease-in-out infinite; }
+.pill.claimp { color: #ffcf66; border-color: rgba(255,190,60,.5); background: rgba(255,190,60,.12); font-weight: 700; margin: 2px 0; }
+.dcard.claim { position: relative; border-color: rgba(255,190,60,.75); background: linear-gradient(120deg, rgba(255,190,60,.12), transparent 60%); animation: cbglow 2s ease-in-out infinite; }
+.dcard .dbang { left: 4px; right: auto; top: 4px; }
+.nclaim { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; margin-left: 6px; font: 900 11.5px/1 var(--display); font-style: normal; color: #2b1a00; background: linear-gradient(135deg, #ffd45c, #ff9f2e); animation: cbpulse 1.6s ease-in-out infinite; }
+.nav b[hidden] + .nclaim { margin-left: auto; }
+.claimbar { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 16px; border: 1px solid rgba(255,190,60,.6); background: linear-gradient(100deg, rgba(255,190,60,.18), rgba(255,140,40,.06) 55%, var(--card)); animation: cbglow 2s ease-in-out infinite; }
+.claimbar[hidden] { display: none; }
+.claimbar .cb-bang { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 900 19px/1 var(--display); font-style: normal; color: #2b1a00; background: linear-gradient(135deg, #ffd45c, #ff9f2e); animation: cbpulse 1.6s ease-in-out infinite; }
+.claimbar .cb-arts { display: flex; } .claimbar .cb-arts .art { width: 34px; height: 45px; border-radius: 7px; margin-left: -8px; box-shadow: 0 0 0 2px var(--card); } .claimbar .cb-arts .art:first-child { margin-left: 0; }
+.claimbar .cb-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; } .claimbar .cb-tx b { color: #ffd77a; font: 700 14.5px var(--display); }
+.claimbar .cb-tx span { color: var(--sub); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.claimbar .cb-btns { display: flex; gap: 8px; flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -679,7 +698,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
 <aside>
   <div class="brand"><img src="icon.png" alt=""><div><strong>Loorek</strong><small data-i="brand.sub"></small></div></div>
   <button class="nav on" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-i="nav.home"></span></button>
-  <button class="nav" data-tab="drops"><svg viewBox="0 0 24 24"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM3 7h18v4H3zM12 7v14M12 7c-1.5-4-6-4-6-1.5S9 7 12 7zm0 0c1.5-4 6-4 6-1.5S15 7 12 7z"/></svg><span data-i="nav.drops"></span><b id="nQueue" hidden></b></button>
+  <button class="nav" data-tab="drops"><svg viewBox="0 0 24 24"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM3 7h18v4H3zM12 7v14M12 7c-1.5-4-6-4-6-1.5S9 7 12 7zm0 0c1.5-4 6-4 6-1.5S15 7 12 7z"/></svg><span data-i="nav.drops"></span><b id="nQueue" hidden></b><i class="nclaim" id="nClaim" hidden>!</i></button>
   <button class="nav" data-tab="points"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg><span data-i="nav.points"></span><b id="nPts" hidden></b></button>
   <button class="nav" data-tab="log"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14.5 3v5H19M9 13h7M9 17h7"/></svg><span data-i="nav.log"></span></button>
   <button class="nav" data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span data-i="nav.settings"></span></button>
@@ -689,6 +708,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
   <section class="tab on" id="tab-home">
     <div class="head"><div><h1 data-i="nav.home"></h1><p data-i="home.sub"></p></div><div class="hbtns"><button type="button" class="btn small" id="boardAdd" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-i="board.add"></span></button><button type="button" class="btn small" id="boardEdit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg><span data-i="board.edit"></span></button></div></div>
     <div class="addtray" id="addTray" hidden></div>
+    <div class="claimbar" id="claimBar" hidden></div>
     <div class="stats board" id="board">
       <div class="slots w" id="slots" data-w="slots"></div>
       <div class="card farm w" id="farmHome" data-w="farm" hidden></div>
@@ -818,6 +838,11 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
       <label class="row"><span><span data-i="set.openOnStart"></span><small data-i="set.openHint"></small></span><input type="checkbox" class="sw" data-set="openOnStart"></label>
       <div class="row"><span data-i="set.lang"></span><div class="lang" id="langSet"></div></div>
     </div>
+    <div class="card">
+      <div class="card-head"><h2 data-i="nav.drops"></h2></div>
+      <label class="row"><span><span data-i="set.drops"></span><small data-i="set.dropsHint"></small></span><input type="checkbox" class="sw" data-set="dropsOn"></label>
+      <label class="row"><span><span data-i="set.autoClaim"></span><small data-i="set.autoClaimHint"></small></span><input type="checkbox" class="sw" data-set="autoClaim"></label>
+    </div>
     <div class="card" id="ambCard">
       <div class="card-head"><h2 data-i="amb.title"></h2></div>
       <div class="row th-head"><span><span data-i="amb.theme"></span><small data-i="amb.themeHint"></small></span></div>
@@ -915,7 +940,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
   </div>
 </div>
 
-<script>window.LOOREK_VERSION = "0.9.26";</script>
+<script>window.LOOREK_VERSION = "0.9.27";</script>
 <script src="sim.js"></script>
 <script>
 const KEY = '__KEY__';
@@ -1190,6 +1215,7 @@ function dailyText(d) {
 function dropCard(d, live) {
   const done = d.claimed, claim = !done && d.cur >= d.req;
   const c = el('div', 'dcard' + (done ? ' done' : claim ? ' claim' : ''));
+  if (claim) { const b = el('i', 'cbang dbang', '!'); b.title = tr('claim.ready'); c.append(b); }
   const im = el('div', 'dimg'); tilt(im, 30, 1.16); if (d.img) { const i = el('img'); i.src = d.img; i.alt = ''; i.draggable = false; i.onerror = () => { i.remove(); im.textContent = '🎁'; }; im.append(i); } else im.textContent = '🎁';
   const t = el('div', 'txt'); t.append(el('div', 'nm', (d.name || tr('drop.noname')) + (d.day && !isDaily(d) ? ' · ' + tr('drop.day', { n: d.day }) : '')));
   if (isDaily(d)) { // a daily reward: the days, today's state, the next round
@@ -1379,6 +1405,20 @@ function render() {
     }
   }
   farmCard($('farmHome'), cur); farmCard($('farm'), cur);
+  // drops waiting to be claimed: a bar on the overview, a "!" on the Drops tab
+  const waiting = (s.drops.games || []).filter((g) => g.status === 'claim');
+  $('nClaim').hidden = !waiting.length;
+  if (changed('claimbar', [waiting.map((g) => g.id), s.settings.autoClaim, LANG])) {
+    const bar = $('claimBar'); bar.textContent = ''; bar.hidden = !waiting.length;
+    if (waiting.length) {
+      const arts = el('div', 'cb-arts'); for (const g of waiting.slice(0, 5)) { const a = art(g.art); a.title = g.name; arts.append(a); }
+      const tx = el('div', 'cb-tx'); tx.append(el('b', '', tr('claim.title')), el('span', '', waiting.map((g) => g.name).join(' · ')));
+      const go = el('a', 'btn small primary', tr('claim.open')); go.href = 'https://www.twitch.tv/drops/inventory'; go.target = '_blank';
+      const btns = el('div', 'cb-btns'); btns.append(go);
+      if (!s.settings.autoClaim) { const au = el('button', 'btn small', tr('claim.auto')); au.type = 'button'; au.onclick = () => op({ op: 'settings', patch: { autoClaim: true } }); btns.append(au); }
+      bar.append(el('i', 'cb-bang', '!'), arts, tx, btns);
+    }
+  }
 
   // channel lists (Twitch and Kick look the same)
   chanList($('chanList'), 'chans', chans, seen.chan, 'toggleChannel', 'removeChannel', tr('ch.empty'));
@@ -1430,13 +1470,15 @@ function render() {
       const col = el('div', 'col2'); col.append(info, star); const acts = el('div', 'gacts'); acts.append(col, add);
       const again = g.quest && g.rewards.some((d) => d.next > Date.now()); // a daily reward waits for its next round: not finished
       const until = g.status === 'done' && !again ? tr('camps.allDone') : g.upcoming ? tr('camp.start', { when: when(g.start) }) : tr('camps.until', { when: when(g.end) }) + ' · ' + left(g.end);
-      const it = el('div', (g.quest ? 'qban' : 'gcard') + (g.queued ? ' q' : '') + (g.status === 'done' && !again ? ' done' : '')); enter(it, seen.camp, g.id, i);
+      const toClaim = g.status === 'claim';
+      const it = el('div', (g.quest ? 'qban' : 'gcard') + (g.queued ? ' q' : '') + (g.status === 'done' && !again ? ' done' : '') + (toClaim ? ' toclaim' : '')); enter(it, seen.camp, g.id, i);
       const txt = el('div', 'txt');
       if (g.quest) { // one of Twitch's own reward campaigns: a wide banner of its own, with every reward in it
         const watching = cur && cur.gameId === g.id;
         txt.append(el('span', 'pill' + (watching ? ' run' : ''), watching ? tr('q.watching', { ch: cur.channel }) : tr('camp.quest')), el('div', 'nm', g.title));
         txt.append(el('div', 'sb', [g.title === g.where ? '' : g.where, g.camps > 1 ? tr('det.many', { n: g.camps }) : ''].filter(Boolean).join(' · ')), el('div', 'sb', until));
-        const who = el('div', 'who'); who.append(art(g.art, true), txt);
+        const qa = art(g.art, true); if (toClaim) qa.append(el('i', 'cbang', '!'));
+        const who = el('div', 'who'); who.append(qa, txt);
         const rws = el('div', 'rws'), later = el('div', 'rwl');
         for (const d of [...g.rewards.filter((d) => !d.locked), ...g.rewards.filter((d) => d.locked)]) { // the open ones first; later stages as small locked tiles
           // Twitch does not say which reward is running in these campaigns: every open, unfinished one is
@@ -1457,9 +1499,11 @@ function render() {
         const main = el('div', 'main'); main.append(who, rws); it.append(main, acts);
       } else {
         txt.append(el('div', 'nm', g.name));
+        if (toClaim) txt.append(el('span', 'pill claimp', '! ' + tr('claim.ready')));
         txt.append(el('div', 'sb', g.camps > 1 ? tr('det.many', { n: g.camps }) : g.camp));
         txt.append(el('div', 'sb', until));
-        it.append(art(g.art, true), txt, acts);
+        const ga = art(g.art, true); if (toClaim) ga.append(el('i', 'cbang', '!'));
+        it.append(ga, txt, acts);
       }
       it.onclick = () => op({ op: 'queueToggle', game: ref });
       it.oncontextmenu = (ev) => { ev.preventDefault(); track(); };
@@ -1954,13 +1998,13 @@ $('dataPick').onclick = async () => { const r = await op({ op: 'dataPick' }); if
 $('dataReset').onclick = () => { if (confirm(tr('set.dataMoveQ') + '\n\n' + tr('set.dataMoveT').replace('%s', S.dataDefault))) moveData('', S.dataDefault); };
 $('quit').onclick = async () => { await op({ op: 'quit' }); window.close(); };
 document.addEventListener('contextmenu', (ev) => { if (!ev.target.closest('.gcard, .qban, input, .log')) ev.preventDefault(); });
-// ---------- a window that is not in use: every animation stops (CSS and the weather) until it is used again ----------
+// ---------- a minimised window: every animation stops (CSS and the weather) until it is shown again ----------
 let IDLE = false;
 function setIdle() {
-  const v = document.hidden || (!document.hasFocus() && !window.LOOREK_VERSION && !window.ORBEK_DEMO); // the website's demo sits in a frame without focus
+  const v = document.hidden; // minimised (or covered by the tray): nothing is drawn; a window merely not in focus keeps moving
   if (v === IDLE) return; IDLE = v; document.documentElement.classList.toggle('idle', v);
 }
-addEventListener('blur', setIdle); addEventListener('focus', setIdle); document.addEventListener('visibilitychange', setIdle);
+document.addEventListener('visibilitychange', setIdle);
 setInterval(setIdle, 2000); setIdle();
 // ---------- themes and atmosphere: colours, weather that piles up (rake it with the mouse), the real day and night ----------
 const AMB = { theme: 'loorek', fx: false, weather: 'auto', pile: true, amount: 100, sky: true, deco: true }; // weather is off until the user turns it on
@@ -2348,7 +2392,7 @@ addEventListener('resize', () => { sizeAll(); scanLedges(); });
 sizeAll(); loadPiles(); scanLedges();
 function ambLoop(now) {
   requestAnimationFrame(ambLoop);
-  if (document.hidden || IDLE) return; // a window in the background (or minimised) costs nothing
+  if (IDLE) return; // a minimised window costs nothing
   const fxOn = AMB.fx, skyOn = AMB.sky;
   sky.style.display = skyOn ? '' : 'none'; wx.style.display = rainc.style.display = fxOn ? '' : 'none';
   if (skyOn && (skyDirty || now - skyAt > (warp ? 50 : 125))) { drawSky(now); if (warp && performance.now() - warp.t0 > 24000) { warp = null; ambUi(); } }

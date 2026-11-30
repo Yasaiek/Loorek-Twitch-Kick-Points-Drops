@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.27
+- A drop waiting to be claimed is hard to miss: a glowing bar on the Overview with the games' pictures, "Claim on Twitch" and (when it is off) "Claim automatically"; a pulsing "!" on the Drops tab; the game's card glows amber with a "!" on its picture and a "To claim" label; the drop itself gets a "!" too.
+- Settings has a Drops card again, with "Farm drops" and the automatic claiming (they are also next to the Queue).
+- History by game: every drop is its picture with its name under it.
+- Animations stop only while the window is minimised (or in the tray), not whenever another window is active.
+
 ## 0.9.26
 - Drop pictures in the Drops tab (the campaigns, the game details and the "farming now" tile) tilt and shine under the pointer like Steam cards, as in History (Settings → Performance switches it off).
 

@@ -460,5 +460,9 @@
 "ph.dusk": "anochecer",
 "amb.preview": "Reproducir un día entero",
 "amb.deco": "Adornos festivos",
-"amb.decoHint": "Luces en diciembre, fuegos artificiales en Nochevieja."
+"amb.decoHint": "Luces en diciembre, fuegos artificiales en Nochevieja.",
+"claim.ready": "Para reclamar",
+"claim.title": "Un drop espera a ser reclamado",
+"claim.open": "Reclamar en Twitch",
+"claim.auto": "Reclamar automáticamente"
 }

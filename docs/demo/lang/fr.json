@@ -460,5 +460,9 @@
 "ph.dusk": "crépuscule",
 "amb.preview": "Jouer une journée entière",
 "amb.deco": "Décorations de fête",
-"amb.decoHint": "Guirlandes en décembre, feux d'artifice à la Saint-Sylvestre."
+"amb.decoHint": "Guirlandes en décembre, feux d'artifice à la Saint-Sylvestre.",
+"claim.ready": "À récupérer",
+"claim.title": "Un drop attend d'être récupéré",
+"claim.open": "Récupérer sur Twitch",
+"claim.auto": "Récupérer automatiquement"
 }

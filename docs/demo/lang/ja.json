@@ -460,5 +460,9 @@
 "ph.dusk": "黄昏",
 "amb.preview": "1日を再生",
 "amb.deco": "季節の飾り",
-"amb.decoHint": "12月はイルミネーション、大晦日は花火。"
+"amb.decoHint": "12月はイルミネーション、大晦日は花火。",
+"claim.ready": "受け取り待ち",
+"claim.title": "受け取り待ちのドロップがあります",
+"claim.open": "Twitch で受け取る",
+"claim.auto": "自動で受け取る"
 }

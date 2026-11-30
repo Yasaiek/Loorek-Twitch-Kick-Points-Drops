@@ -460,5 +460,9 @@
 "ph.dusk": "alacakaranlık",
 "amb.preview": "Bütün bir günü oynat",
 "amb.deco": "Bayram süsleri",
-"amb.decoHint": "Aralıkta ışıklar, yılbaşı gecesi havai fişek."
+"amb.decoHint": "Aralıkta ışıklar, yılbaşı gecesi havai fişek.",
+"claim.ready": "Alınmayı bekliyor",
+"claim.title": "Bir drop alınmayı bekliyor",
+"claim.open": "Twitch'te al",
+"claim.auto": "Otomatik al"
 }

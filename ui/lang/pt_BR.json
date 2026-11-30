@@ -460,5 +460,9 @@
 "ph.dusk": "crepúsculo",
 "amb.preview": "Passar um dia inteiro",
 "amb.deco": "Enfeites de festas",
-"amb.decoHint": "Luzinhas em dezembro, fogos no Réveillon."
+"amb.decoHint": "Luzinhas em dezembro, fogos no Réveillon.",
+"claim.ready": "Para resgatar",
+"claim.title": "Um drop está esperando ser resgatado",
+"claim.open": "Resgatar na Twitch",
+"claim.auto": "Resgatar automaticamente"
 }
