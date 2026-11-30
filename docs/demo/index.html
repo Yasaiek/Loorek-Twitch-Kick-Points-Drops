@@ -669,6 +669,10 @@ aside.lgwrap .lg { border-radius: 9px; }
 .row.th-head { border-top: 0; padding-bottom: 6px; }
 .gart.ph { display: grid; place-items: center; font: 800 17px var(--display); color: #fff; letter-spacing: .02em; background: linear-gradient(135deg, rgb(var(--g1-rgb)), rgb(var(--vio-rgb))); }
 .gart.ph.tw { background: linear-gradient(135deg, #9146ff, #6a2ce0); } .gart.ph svg { width: 26px; height: 26px; }
+/* only the background see-through: Windows leaves this exact colour out of the window */
+html.winbg, html.winbg body { background: rgb(7,0,7) !important; }
+html.winbg body::before, html.winbg #skyc { display: none !important; }
+html.winbg main h1, html.winbg .head p, html.winbg .head .sub { text-shadow: 0 1px 2px #000, 0 0 8px rgba(0,0,0,.85); }
 </style>
 </head>
 <body>
@@ -830,6 +834,7 @@ aside.lgwrap .lg { border-radius: 9px; }
     </div>
     <div class="card" id="lookCard">
       <div class="card-head"><h2 data-i="look.title"></h2></div>
+      <div class="row"><span><span data-i="look.mode"></span><small data-i="look.modeHint"></small></span><div class="seg wsel" id="winMode"><button type="button" data-bg="0" data-i="look.modeAll"></button><button type="button" data-bg="1" data-i="look.modeBg"></button></div></div>
       <div class="row"><span><span data-i="look.alpha"></span><small data-i="look.alphaHint"></small></span><span class="alpha"><input type="range" id="winAlpha" min="40" max="100" step="5"><b id="winAlphaV"></b></span></div>
       <div class="row"><span><span data-i="look.bar"></span><small data-i="look.barHint"></small></span><span class="sw-colors" id="barColors"></span></div>
       <div class="row" id="barApply" hidden><span><small data-i="look.applyHint"></small></span><button type="button" class="btn small primary" id="barReopen" data-i="look.apply"></button></div>
@@ -913,7 +918,7 @@ aside.lgwrap .lg { border-radius: 9px; }
   </div>
 </div>
 
-<script>window.LOOREK_VERSION = "0.9.19";</script>
+<script>window.LOOREK_VERSION = "0.9.20";</script>
 <script src="sim.js"></script>
 <script>
 const KEY = '__KEY__';
@@ -1710,6 +1715,13 @@ function renderLook() {
     if (!BARS.includes(cur)) l.classList.add('on'); l.append(inp); box.append(l);
   }
 }
+// only the background see-through: the panel paints it in the colour Windows leaves out (winlook_windows.go)
+function winModeUi() {
+  const bg = !!(S && S.settings && S.settings.winBg);
+  document.documentElement.classList.toggle('winbg', bg);
+  $('winMode').querySelectorAll('button').forEach((b) => b.classList.toggle('on', (b.dataset.bg === '1') === bg));
+}
+$('winMode').querySelectorAll('button').forEach((b) => { b.onclick = () => { const bg = b.dataset.bg === '1'; if (S && S.settings) S.settings.winBg = bg; winModeUi(); op({ op: 'settings', patch: { winBg: bg } }); $('barApply').hidden = false; }; });
 function pickBar(c) { barSet = c; op({ op: 'settings', patch: { titleColor: c } }); $('barApply').hidden = false; }
 $('winAlpha').oninput = () => { $('winAlphaV').textContent = $('winAlpha').value + '%'; $('barApply').hidden = false; clearTimeout(alphaT); alphaT = setTimeout(() => op({ op: 'settings', patch: { winAlpha: +$('winAlpha').value } }), 150); };
 $('barReopen').onclick = () => op({ op: 'reopenPanel' });
@@ -1889,7 +1901,7 @@ function renderHistGames(box, items, qq) {
 }
 // The app restarts itself after an update, so a short break is normal; a longer one gets a hint what to do.
 async function load() {
-  try { S = await api('/api/state'); if (fails >= 3) $('toast').classList.remove('show'); fails = 0; render(); boardSync(); ambSync(); perfSync(); renderLook(); renderUpdate(); $('splash').classList.add('gone'); }
+  try { S = await api('/api/state'); if (fails >= 3) $('toast').classList.remove('show'); fails = 0; render(); boardSync(); ambSync(); perfSync(); renderLook(); winModeUi(); renderUpdate(); $('splash').classList.add('gone'); }
   catch (e) {
     fails++; $('pill').className = 'pill bad'; $('pill').textContent = T['pill.noconn'] || '…';
     renderUpdate(); // during an update the break is expected: the update screen stays instead of the hint

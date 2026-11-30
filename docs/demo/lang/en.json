@@ -416,8 +416,8 @@
 "perf.fast": "Fast panel refresh",
 "perf.fastHint": "The panel asks the program for its state every 1.5 s instead of every 4 s.",
 "look.title": "Window look",
-"look.alpha": "Window transparency",
-"look.alphaHint": "The whole window becomes see-through, text included – you see the desktop or the game behind it.",
+"look.alpha": "Transparency",
+"look.alphaHint": "Whole window: how see-through everything is. Only background: how solid the tiles are.",
 "look.bar": "Title bar colour",
 "look.barHint": "The bar at the top and the window buttons are drawn by the browser – Loorek can change their colour, not their shape.",
 "look.custom": "Own colour",
@@ -462,5 +462,9 @@
 "ph.dusk": "dusk",
 "amb.preview": "Play a whole day",
 "amb.deco": "Holiday decorations",
-"amb.decoHint": "Fairy lights in December, fireworks on New Year's Eve."
+"amb.decoHint": "Fairy lights in December, fireworks on New Year's Eve.",
+"look.mode": "What is see-through",
+"look.modeHint": "The whole window: everything fades, text too. Only the background: the background disappears completely and the tiles stay.",
+"look.modeAll": "Whole window",
+"look.modeBg": "Only background"
 }

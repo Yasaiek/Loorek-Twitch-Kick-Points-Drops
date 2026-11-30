@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-var version = "0.9.19" // a variable so that test builds can override it
+var version = "0.9.20" // a variable so that test builds can override it
 const appName = "Loorek"
 
 // speed > 1 shortens every waiting time (tests only: DROPOMAT_FAST).
@@ -40,6 +40,7 @@ type Settings struct {
 	Ambient      string    `json:"ambient"`    // themes and atmosphere (JSON, the panel's own; kept here because the panel's port changes)
 	Perf         string    `json:"perf"`       // the performance switches (JSON, the panel's own)
 	WinAlpha     int       `json:"winAlpha"`   // the panel window's opacity in % (0 = not set: 100)
+	WinBG        bool      `json:"winBg"`      // only the background is see-through (fully); the tiles keep WinAlpha
 	TitleColor   string    `json:"titleColor"` // the colour ("r,g,b") the browser builds the window's title bar from
 	Lang         string    `json:"lang"`
 	PointsOn     bool      `json:"pointsOn"`

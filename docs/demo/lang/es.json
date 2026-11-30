@@ -416,8 +416,8 @@
 "perf.fast": "Actualización rápida",
 "perf.fastHint": "El panel pide el estado cada 1,5 s en vez de cada 4 s.",
 "look.title": "Aspecto de la ventana",
-"look.alpha": "Transparencia de la ventana",
-"look.alphaHint": "Toda la ventana se vuelve transparente, texto incluido: se ve el escritorio o el juego detrás.",
+"look.alpha": "Transparencia",
+"look.alphaHint": "Toda la ventana: cuánto se transparenta todo. Solo el fondo: qué tan opacas son las tarjetas.",
 "look.bar": "Color de la barra de título",
 "look.barHint": "La barra superior y los botones los dibuja el navegador: Loorek puede cambiar su color, no su forma.",
 "look.custom": "Color propio",
@@ -462,5 +462,9 @@
 "ph.dusk": "anochecer",
 "amb.preview": "Reproducir un día entero",
 "amb.deco": "Adornos festivos",
-"amb.decoHint": "Luces en diciembre, fuegos artificiales en Nochevieja."
+"amb.decoHint": "Luces en diciembre, fuegos artificiales en Nochevieja.",
+"look.mode": "Qué es transparente",
+"look.modeHint": "Toda la ventana: todo se desvanece, también el texto. Solo el fondo: el fondo desaparece por completo y las tarjetas se quedan.",
+"look.modeAll": "Toda la ventana",
+"look.modeBg": "Solo el fondo"
 }

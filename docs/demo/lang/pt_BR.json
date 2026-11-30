@@ -416,8 +416,8 @@
 "perf.fast": "Atualização rápida",
 "perf.fastHint": "O painel pede o estado a cada 1,5 s em vez de 4 s.",
 "look.title": "Aparência da janela",
-"look.alpha": "Transparência da janela",
-"look.alphaHint": "A janela inteira fica transparente, inclusive o texto – dá para ver a área de trabalho ou o jogo atrás.",
+"look.alpha": "Transparência",
+"look.alphaHint": "Janela inteira: quanto tudo fica transparente. Só o fundo: quão sólidos ficam os cartões.",
 "look.bar": "Cor da barra de título",
 "look.barHint": "A barra de cima e os botões são desenhados pelo navegador – o Loorek muda a cor, não o formato.",
 "look.custom": "Cor própria",
@@ -462,5 +462,9 @@
 "ph.dusk": "crepúsculo",
 "amb.preview": "Passar um dia inteiro",
 "amb.deco": "Enfeites de festas",
-"amb.decoHint": "Luzinhas em dezembro, fogos no Réveillon."
+"amb.decoHint": "Luzinhas em dezembro, fogos no Réveillon.",
+"look.mode": "O que fica transparente",
+"look.modeHint": "Janela inteira: tudo esmaece, o texto também. Só o fundo: o fundo some por completo e os cartões ficam.",
+"look.modeAll": "Janela inteira",
+"look.modeBg": "Só o fundo"
 }

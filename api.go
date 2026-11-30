@@ -243,7 +243,7 @@ func (e *Engine) view() map[string]any {
 		"lang":   resolveLang(e.set.Lang),
 		"update": map[string]any{"state": e.upd.State, "latest": e.upd.Latest, "checked": ms(e.upd.Checked), "doneAt": ms(e.upd.Done), "from": e.upd.From, "got": updGot.Load(), "size": updSize.Load()},
 		"auth":   map[string]any{"state": e.authState, "login": e.auth.Login, "note": e.authNote, "mode": e.loginMode},
-		"settings": map[string]any{"homeLayout": e.set.HomeLayout, "ambient": e.set.Ambient, "perf": e.set.Perf, "winAlpha": e.set.WinAlpha, "titleColor": e.set.TitleColor, "pointsOn": e.set.PointsOn, "chatOn": e.set.ChatOn, "dropsOn": e.set.DropsOn, "autoClaim": e.set.AutoClaim,
+		"settings": map[string]any{"homeLayout": e.set.HomeLayout, "ambient": e.set.Ambient, "perf": e.set.Perf, "winAlpha": e.set.WinAlpha, "winBg": e.set.WinBG, "titleColor": e.set.TitleColor, "pointsOn": e.set.PointsOn, "chatOn": e.set.ChatOn, "dropsOn": e.set.DropsOn, "autoClaim": e.set.AutoClaim,
 			"rotateMin": e.set.RotateMin, "stallMin": e.set.StallMin, "autostart": e.set.Autostart, "openOnStart": e.set.OpenOnStart,
 			"kickOn": e.set.KickOn, "kickMax": e.set.KickMax, "autoUpdate": e.set.AutoUpdate, "stats": e.set.Stats, "lang": e.set.Lang,
 			"rpcOn": e.set.Discord.On, "rpcDrop": e.set.Discord.Drop, "rpcQueue": e.set.Discord.Queue, "rpcTracked": e.set.Discord.Tracked,
@@ -456,6 +456,8 @@ func (s *server) handleOp(req opReq) map[string]any {
 				}
 			case "kickOn":
 				e.set.KickOn = boolean(v)
+			case "winBg":
+				e.set.WinBG = boolean(v)
 			case "winAlpha":
 				e.set.WinAlpha = int(min(max(num(v), 40), 100))
 			case "titleColor":
@@ -698,9 +700,9 @@ func (s *server) show() {
 	gen := s.e.winGen
 	s.e.mu.Unlock()
 	s.e.mu.Lock()
-	theme, alpha := s.e.set.TitleColor, s.e.set.WinAlpha
+	theme, alpha, bg := s.e.set.TitleColor, s.e.set.WinAlpha, s.e.set.WinBG
 	s.e.mu.Unlock()
-	if err := openPanel(fmt.Sprintf("http://127.0.0.1:%d/panel?g=%d", s.port, gen), s.e.dir, theme, alpha > 0 && alpha < 100); err != nil {
+	if err := openPanel(fmt.Sprintf("http://127.0.0.1:%d/panel?g=%d", s.port, gen), s.e.dir, theme, bg || (alpha > 0 && alpha < 100)); err != nil {
 		s.e.log.Err("L.panelFail", err)
 	}
 }

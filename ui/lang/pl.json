@@ -416,8 +416,8 @@
 "perf.fast": "Szybkie odświeżanie panelu",
 "perf.fastHint": "Panel pyta program o stan co 1,5 s zamiast co 4 s.",
 "look.title": "Wygląd okna",
-"look.alpha": "Przezroczystość okna",
-"look.alphaHint": "Całe okno staje się przezroczyste, razem z napisami – widać przez nie pulpit albo grę.",
+"look.alpha": "Przezroczystość",
+"look.alphaHint": "Całe okno: jak bardzo prześwituje wszystko. Tylko tło: jak pełne są kafelki.",
 "look.bar": "Kolor paska tytułu",
 "look.barHint": "Pasek u góry i przyciski okna rysuje przeglądarka – Loorek może zmienić ich kolor, ale nie kształt.",
 "look.custom": "Własny kolor",
@@ -462,5 +462,9 @@
 "ph.dusk": "zmierzch",
 "amb.preview": "Puść całą dobę",
 "amb.deco": "Ozdoby świąteczne",
-"amb.decoHint": "Lampki w grudniu, fajerwerki w Sylwestra."
+"amb.decoHint": "Lampki w grudniu, fajerwerki w Sylwestra.",
+"look.mode": "Co jest przezroczyste",
+"look.modeHint": "Całe okno: blednie wszystko, razem z tekstem. Tylko tło: tło znika całkiem, a kafelki zostają.",
+"look.modeAll": "Całe okno",
+"look.modeBg": "Tylko tło"
 }

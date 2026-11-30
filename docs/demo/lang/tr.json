@@ -416,8 +416,8 @@
 "perf.fast": "Hızlı yenileme",
 "perf.fastHint": "Panel durumu 4 sn yerine 1,5 sn'de bir sorar.",
 "look.title": "Pencere görünümü",
-"look.alpha": "Pencere saydamlığı",
-"look.alphaHint": "Tüm pencere yazılarla birlikte saydamlaşır – arkasında masaüstü veya oyun görünür.",
+"look.alpha": "Saydamlık",
+"look.alphaHint": "Tüm pencere: her şeyin ne kadar saydam olduğu. Yalnızca arka plan: kartların ne kadar dolu olduğu.",
 "look.bar": "Başlık çubuğu rengi",
 "look.barHint": "Üstteki çubuğu ve pencere düğmelerini tarayıcı çizer – Loorek rengini değiştirebilir, şeklini değil.",
 "look.custom": "Özel renk",
@@ -462,5 +462,9 @@
 "ph.dusk": "alacakaranlık",
 "amb.preview": "Bütün bir günü oynat",
 "amb.deco": "Bayram süsleri",
-"amb.decoHint": "Aralıkta ışıklar, yılbaşı gecesi havai fişek."
+"amb.decoHint": "Aralıkta ışıklar, yılbaşı gecesi havai fişek.",
+"look.mode": "Ne saydam olsun",
+"look.modeHint": "Tüm pencere: her şey solar, yazılar da. Yalnızca arka plan: arka plan tamamen kaybolur, kartlar kalır.",
+"look.modeAll": "Tüm pencere",
+"look.modeBg": "Yalnızca arka plan"
 }

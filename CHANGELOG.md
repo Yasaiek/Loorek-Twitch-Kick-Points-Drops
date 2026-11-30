@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.20
+- Settings → Window look → "What is see-through": the whole window (everything fades, text too) or only the background – the background disappears completely (you see the desktop or the game) while the tiles, the menu and the text stay solid; then the slider sets how solid the tiles are.
+
 ## 0.9.19
 - Themes and atmosphere and the Performance switches are kept in Loorek's settings, so they survive a restart (they were lost before, because the panel's address changes with every start).
 - Leaves lying at the bottom stay on the bottom when the window changes size (they could hang in the middle of the window).

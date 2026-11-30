@@ -11,7 +11,12 @@ import (
 	"golang.org/x/sys/windows"
 )
 
-// The panel window's look: how see-through it is. The window belongs to the browser, so Loorek finds it
+// The panel window's look: how see-through it is (all of it, or only its background).
+// winKey: the colour the panel paints its background with when only the background is see-through;
+// Windows leaves that colour out completely (keep in step with the panel's html.winbg).
+const winKey = 0x070007 // RGB(7, 0, 7) as a COLORREF (0x00BBGGRR)
+
+// The panel window's opacity. The window belongs to the browser, so Loorek finds it
 // (its own browser process, the page title "Loorek") and makes it a layered window with that opacity.
 var (
 	wlUser32      = windows.NewLazySystemDLL("user32.dll")
@@ -50,10 +55,14 @@ func (e *Engine) windowLook() {
 	const wsExLayered = 0x00080000
 	for {
 		e.mu.Lock()
-		alpha := e.set.WinAlpha
+		alpha, bg := e.set.WinAlpha, e.set.WinBG
 		e.mu.Unlock()
 		if alpha < 40 || alpha > 100 {
 			alpha = 100
+		}
+		sig := alpha
+		if bg {
+			sig += 1000
 		}
 		wlFound = wlFound[:0]
 		wlEnumWindows.Call(wlCB, 0)
@@ -71,11 +80,11 @@ func (e *Engine) windowLook() {
 		for _, h := range wlFound {
 			var pid uint32
 			wlWindowPID.Call(h, uintptr(unsafe.Pointer(&pid)))
-			if !own[pid] || wlApplied[h] == alpha {
+			if !own[pid] || wlApplied[h] == sig {
 				continue // another program's window, or already like that
 			}
 			ex, _, _ := wlGetLong.Call(h, gwlExStyle)
-			if alpha >= 100 {
+			if alpha >= 100 && !bg {
 				if ex&wsExLayered != 0 && wlApplied[h] != 0 {
 					wlSetLayered.Call(h, 0, 255, 2)
 				}
@@ -83,9 +92,13 @@ func (e *Engine) windowLook() {
 				if ex&wsExLayered == 0 {
 					wlSetLong.Call(h, gwlExStyle, ex|wsExLayered)
 				}
-				wlSetLayered.Call(h, 0, uintptr(alpha*255/100), 2) // LWA_ALPHA
+				if bg {
+					wlSetLayered.Call(h, winKey, uintptr(alpha*255/100), 3) // LWA_COLORKEY | LWA_ALPHA
+				} else {
+					wlSetLayered.Call(h, 0, uintptr(alpha*255/100), 2) // LWA_ALPHA
+				}
 			}
-			wlApplied[h] = alpha
+			wlApplied[h] = sig
 		}
 		time.Sleep(1500 * time.Millisecond)
 	}
