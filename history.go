@@ -334,7 +334,17 @@ func boxArtByName(name string) string {
 func (h *history) gameGuesser(byBenefit map[string]*claimRec) func(r histReward) (GameRef, bool) {
 	type tally map[string]int
 	byPrefix, bySite := map[string]tally{}, map[string]tally{}
-	arts := map[string]string{}
+	arts := map[string]string{} // every game's box art known from the campaigns and claims seen so far
+	for _, r := range h.rewards {
+		if r.Game.Art != "" && r.Game.Name != "" {
+			arts[r.Game.Name] = r.Game.Art
+		}
+	}
+	for _, c := range h.claims {
+		if c.Game.Art != "" && c.Game.Name != "" && arts[c.Game.Name] == "" {
+			arts[c.Game.Name] = c.Game.Art
+		}
+	}
 	add := func(m map[string]tally, k, game string) {
 		if k == "" || game == "" {
 			return

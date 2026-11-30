@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.18
+- History: games whose picture is known from any campaign seen before (e.g. Marvel Rivals) show it even when none of their rewards in the inventory came from such a campaign.
+
 ## 0.9.17
 - Rain (and the sparks and confetti) move at the full frame rate of the screen, so the drops no longer stutter or seem to lag; the slow weather stays at an even 30 frames.
 
