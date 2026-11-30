@@ -422,7 +422,7 @@
 "look.barHint": "La barra superior y los botones los dibuja el navegador: Loorek puede cambiar su color, no su forma.",
 "look.custom": "Color propio",
 "look.apply": "Volver a abrir la ventana",
-"look.applyHint": "El nuevo color aparece al volver a abrir la ventana.",
+"look.applyHint": "El nuevo color de la barra y la transparencia se aplican al volver a abrir la ventana.",
 "amb.title": "Temas y ambiente",
 "amb.theme": "Tema",
 "amb.themeHint": "Colores de todo el panel. Auto cambia con la estación.",

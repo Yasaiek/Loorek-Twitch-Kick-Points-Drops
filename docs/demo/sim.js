@@ -200,7 +200,7 @@
       case 'settings':
         for (const k in q.patch || {}) {
           const v = q.patch[k];
-          if (k === 'homeLayout' || k === 'titleColor' || k === 'winAlpha') S.set[k] = v;
+          if (k === 'homeLayout' || k === 'titleColor' || k === 'winAlpha' || k === 'ambient' || k === 'perf') S.set[k] = v;
           else if (k === 'lang') S.set.lang = LANGS.includes(v) ? v : 'auto';
           else if (k === 'kickMax') S.set.kickMax = Math.min(5, Math.max(1, Number(v) || 1));
           else if (k === 'rotateMin') S.set.rotateMin = Math.min(720, Math.max(0, Number(v) || 0));

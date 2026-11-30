@@ -422,7 +422,7 @@
 "look.barHint": "A barra de cima e os botões são desenhados pelo navegador – o Loorek muda a cor, não o formato.",
 "look.custom": "Cor própria",
 "look.apply": "Reabrir a janela",
-"look.applyHint": "A nova cor aparece quando a janela for reaberta.",
+"look.applyHint": "A nova cor da barra e a transparência valem ao reabrir a janela.",
 "amb.title": "Temas e clima",
 "amb.theme": "Tema",
 "amb.themeHint": "Cores de todo o painel. Auto muda com a estação.",

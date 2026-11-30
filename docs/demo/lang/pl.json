@@ -422,7 +422,7 @@
 "look.barHint": "Pasek u góry i przyciski okna rysuje przeglądarka – Loorek może zmienić ich kolor, ale nie kształt.",
 "look.custom": "Własny kolor",
 "look.apply": "Otwórz okno ponownie",
-"look.applyHint": "Nowy kolor paska pojawi się po ponownym otwarciu okna.",
+"look.applyHint": "Nowy kolor paska i przezroczystość zadziałają po ponownym otwarciu okna.",
 "amb.title": "Motywy i klimat",
 "amb.theme": "Motyw",
 "amb.themeHint": "Kolory całego panelu. Auto zmienia się z porą roku.",

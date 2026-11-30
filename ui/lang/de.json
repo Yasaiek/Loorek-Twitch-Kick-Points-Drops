@@ -422,7 +422,7 @@
 "look.barHint": "Die Leiste oben und die Fensterknöpfe zeichnet der Browser – Loorek kann ihre Farbe ändern, nicht ihre Form.",
 "look.custom": "Eigene Farbe",
 "look.apply": "Fenster neu öffnen",
-"look.applyHint": "Die neue Farbe erscheint, sobald das Fenster neu geöffnet wird.",
+"look.applyHint": "Neue Leistenfarbe und Transparenz wirken, sobald das Fenster neu geöffnet wird.",
 "amb.title": "Designs und Atmosphäre",
 "amb.theme": "Design",
 "amb.themeHint": "Farben des ganzen Panels. Auto wechselt mit der Jahreszeit.",

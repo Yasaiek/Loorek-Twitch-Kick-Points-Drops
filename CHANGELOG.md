@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.19
+- Themes and atmosphere and the Performance switches are kept in Loorek's settings, so they survive a restart (they were lost before, because the panel's address changes with every start).
+- Leaves lying at the bottom stay on the bottom when the window changes size (they could hang in the middle of the window).
+- Window transparency works with Edge: Loorek now finds its panel window even when Edge hands it to another of its processes, and a see-through panel is opened in a mode Windows can fade. Changing the transparency shows "Reopen the window".
+
 ## 0.9.18
 - History: games whose picture is known from any campaign seen before (e.g. Marvel Rivals) show it even when none of their rewards in the inventory came from such a campaign.
 

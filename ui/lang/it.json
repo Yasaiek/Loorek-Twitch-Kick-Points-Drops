@@ -422,7 +422,7 @@
 "look.barHint": "La barra in alto e i pulsanti li disegna il browser: Loorek può cambiarne il colore, non la forma.",
 "look.custom": "Colore personale",
 "look.apply": "Riapri la finestra",
-"look.applyHint": "Il nuovo colore appare quando la finestra viene riaperta.",
+"look.applyHint": "Il nuovo colore della barra e la trasparenza si applicano riaprendo la finestra.",
 "amb.title": "Temi e atmosfera",
 "amb.theme": "Tema",
 "amb.themeHint": "Colori di tutto il pannello. Auto cambia con la stagione.",

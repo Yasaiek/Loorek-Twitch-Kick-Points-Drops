@@ -422,7 +422,7 @@
 "look.barHint": "顶部栏和窗口按钮由浏览器绘制——Loorek 可以改颜色，不能改形状。",
 "look.custom": "自定义颜色",
 "look.apply": "重新打开窗口",
-"look.applyHint": "新颜色会在重新打开窗口后显示。",
+"look.applyHint": "新的标题栏颜色和透明度会在重新打开窗口后生效。",
 "amb.title": "主题与氛围",
 "amb.theme": "主题",
 "amb.themeHint": "整个面板的颜色。自动会随季节变化。",

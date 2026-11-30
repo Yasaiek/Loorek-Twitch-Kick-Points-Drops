@@ -422,7 +422,7 @@
 "look.barHint": "The bar at the top and the window buttons are drawn by the browser – Loorek can change their colour, not their shape.",
 "look.custom": "Own colour",
 "look.apply": "Reopen the window",
-"look.applyHint": "The new bar colour shows once the window is opened again.",
+"look.applyHint": "The new bar colour and transparency show once the window is opened again.",
 "amb.title": "Themes and atmosphere",
 "amb.theme": "Theme",
 "amb.themeHint": "Colours of the whole panel. Auto changes with the season.",

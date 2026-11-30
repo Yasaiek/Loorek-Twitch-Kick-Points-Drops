@@ -1708,7 +1708,7 @@ function renderLook() {
   }
 }
 function pickBar(c) { barSet = c; op({ op: 'settings', patch: { titleColor: c } }); $('barApply').hidden = false; }
-$('winAlpha').oninput = () => { $('winAlphaV').textContent = $('winAlpha').value + '%'; clearTimeout(alphaT); alphaT = setTimeout(() => op({ op: 'settings', patch: { winAlpha: +$('winAlpha').value } }), 150); };
+$('winAlpha').oninput = () => { $('winAlphaV').textContent = $('winAlpha').value + '%'; $('barApply').hidden = false; clearTimeout(alphaT); alphaT = setTimeout(() => op({ op: 'settings', patch: { winAlpha: +$('winAlpha').value } }), 150); };
 $('barReopen').onclick = () => op({ op: 'reopenPanel' });
 // ---------- performance: what may cost the PC something can be switched off (kept in this panel) ----------
 const PERF = { anim: true, glass: true, glow: true, chart: true, tilt: true, fast: true };
@@ -1718,7 +1718,12 @@ function applyPerf() {
   for (const k of ['anim', 'glass', 'glow', 'chart', 'tilt']) h.classList.toggle('perf-no' + k, !PERF[k]);
   document.querySelectorAll('[data-perf]').forEach((i) => { i.checked = !!PERF[i.dataset.perf]; });
 }
-document.querySelectorAll('[data-perf]').forEach((i) => { i.onchange = () => { PERF[i.dataset.perf] = i.checked; try { localStorage.setItem('perf', JSON.stringify(PERF)); } catch (e) {} applyPerf(); }; });
+let perfSavedAt = 0, perfSig = '';
+document.querySelectorAll('[data-perf]').forEach((i) => { i.onchange = () => { PERF[i.dataset.perf] = i.checked; const v = JSON.stringify(PERF); perfSig = v; perfSavedAt = Date.now(); try { localStorage.setItem('perf', v); } catch (e) {} op({ op: 'settings', patch: { perf: v } }); applyPerf(); }; });
+function perfSync() { // the switches are kept in the program's settings too (see ambSync)
+  const v = S && S.settings ? S.settings.perf || '' : null; if (!v || v === perfSig || Date.now() - perfSavedAt < 4000) return; perfSig = v;
+  try { Object.assign(PERF, { anim: true, glass: true, glow: true, chart: true, tilt: true, fast: true }, JSON.parse(v)); localStorage.setItem('perf', v); } catch (e) {} applyPerf();
+}
 applyPerf();
 // ---------- liquid glass: a glass drop slides under the chosen tab ----------
 function glass(box, sel) {
@@ -1881,7 +1886,7 @@ function renderHistGames(box, items, qq) {
 }
 // The app restarts itself after an update, so a short break is normal; a longer one gets a hint what to do.
 async function load() {
-  try { S = await api('/api/state'); if (fails >= 3) $('toast').classList.remove('show'); fails = 0; render(); boardSync(); renderLook(); renderUpdate(); $('splash').classList.add('gone'); }
+  try { S = await api('/api/state'); if (fails >= 3) $('toast').classList.remove('show'); fails = 0; render(); boardSync(); ambSync(); perfSync(); renderLook(); renderUpdate(); $('splash').classList.add('gone'); }
   catch (e) {
     fails++; $('pill').className = 'pill bad'; $('pill').textContent = T['pill.noconn'] || '…';
     renderUpdate(); // during an update the break is expected: the update screen stays instead of the hint
@@ -1945,7 +1950,18 @@ document.addEventListener('contextmenu', (ev) => { if (!ev.target.closest('.gcar
 // ---------- themes and atmosphere: colours, weather that piles up (rake it with the mouse), the real day and night ----------
 const AMB = { theme: 'loorek', fx: false, weather: 'auto', pile: true, amount: 100, sky: true, deco: true }; // weather is off until the user turns it on
 try { Object.assign(AMB, JSON.parse(localStorage.getItem('amb') || '{}')); } catch (e) {}
-const saveAmb = () => { try { localStorage.setItem('amb', JSON.stringify(AMB)); } catch (e) {} };
+// kept in the program's settings (the panel's address changes with every start, and the browser keeps
+// its storage per address), with a copy here for the first moment before the program answers
+let ambSavedAt = 0, ambSig = '';
+const saveAmb = () => { const v = JSON.stringify(AMB); ambSig = v; ambSavedAt = Date.now(); try { localStorage.setItem('amb', v); } catch (e) {} if (typeof op === 'function') op({ op: 'settings', patch: { ambient: v } }); };
+function ambSync() {
+  const v = S && S.settings ? S.settings.ambient || '' : null; if (v == null || Date.now() - ambSavedAt < 4000) return;
+  if (!v) { if (localStorage.getItem('amb') && !ambSig) saveAmb(); return; } // first run of this version: hand the copy over
+  if (v === ambSig) return; ambSig = v;
+  try { for (const k in AMB) delete AMB[k]; Object.assign(AMB, { theme: 'loorek', fx: false, weather: 'auto', pile: true, amount: 100, sky: true, deco: true }, JSON.parse(v)); } catch (e) { return; }
+  try { localStorage.setItem('amb', v); } catch (e) {}
+  applyTheme(); WANT = wantNow(); skyDirty = true; ambUi();
+}
 // acc = accent, g1/vio = the two ends of the gradient, bg/card = surfaces (rgb)
 const THEMES = {
   loorek: { acc: '76,195,255', g1: '54,179,255', vio: '138,99,255', on: '#00232f', bg: [10, 11, 18], card: [19, 22, 34] },
@@ -2034,7 +2050,9 @@ function sizeAll() {
   DPR = Math.min(window.devicePixelRatio || 1, 1.5); const w = innerWidth, h = innerHeight;
   for (const c of [sky, rainc, wx]) { c.width = Math.round(w * DPR); c.height = Math.round(h * DPR); }
   sctx.setTransform(DPR, 0, 0, DPR, 0, 0); rctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  if (w !== W) resample(w); W = w; H = h;
+  if (w !== W) resample(w);
+  if (H && h !== H) for (const l of settled) l.y += h - H; // lying leaves stay on the bottom when the window changes height
+  W = w; H = h;
   stars = []; for (let i = 0; i < 130; i++) stars.push({ x: Math.random() * w, y: Math.random() * h * .72, r: Math.random() < .12 ? 1.4 : Math.random() * .8 + .35, p: Math.random() * 6.3, s: .6 + Math.random() * 1.8 });
   skyDirty = true;
 }

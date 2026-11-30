@@ -104,6 +104,7 @@
     sctx.setTransform(DPR, 0, 0, DPR, 0, 0); rctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     var n = Math.ceil(w / COL) + 2;
     if (n !== ground.length) { var re = function (a) { var b = new Float32Array(n); for (var i = 0; i < n; i++) b[i] = a[Math.min(a.length - 1, Math.floor(i * a.length / n))] || 0; return b; }; ground = re(ground); leafH = re(leafH); wave = new Float32Array(n); wvel = new Float32Array(n); }
+    if (H && h !== H) settled.forEach(function (l) { l.y += h - H; }); // lying leaves stay on the bottom
     W = w; H = h; stars = []; for (var i = 0; i < 120; i++) stars.push({ x: Math.random() * w, y: Math.random() * h * .7, r: Math.random() < .12 ? 1.4 : rnd(.35, 1.1), p: rnd(0, 6.3), s: rnd(.6, 2.2) });
     skyAt = 0;
   }

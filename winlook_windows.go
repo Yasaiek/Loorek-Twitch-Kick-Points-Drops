@@ -3,6 +3,7 @@
 package main
 
 import (
+	"strings"
 	"syscall"
 	"time"
 	"unsafe"
@@ -56,9 +57,16 @@ func (e *Engine) windowLook() {
 		}
 		wlFound = wlFound[:0]
 		wlEnumWindows.Call(wlCB, 0)
+		// the panel's window: titled "Loorek" and drawn by a browser program (Edge hands its windows between
+		// its own processes, so the process Loorek started is not always the one that owns the window)
 		own := map[uint32]bool{}
 		for _, p := range ourProcesses() {
 			own[p] = true
+		}
+		for p, n := range processNames() {
+			if ownProgs[n] && n != "powershell.exe" {
+				own[p] = true
+			}
 		}
 		for _, h := range wlFound {
 			var pid uint32
@@ -81,4 +89,20 @@ func (e *Engine) windowLook() {
 		}
 		time.Sleep(1500 * time.Millisecond)
 	}
+}
+
+// processNames: every running process's program name (lower case).
+func processNames() map[uint32]string {
+	out := map[uint32]string{}
+	snap, err := windows.CreateToolhelp32Snapshot(windows.TH32CS_SNAPPROCESS, 0)
+	if err != nil {
+		return out
+	}
+	defer windows.CloseHandle(snap)
+	var pe windows.ProcessEntry32
+	pe.Size = uint32(unsafe.Sizeof(pe))
+	for err = windows.Process32First(snap, &pe); err == nil; err = windows.Process32Next(snap, &pe) {
+		out[pe.ProcessID] = strings.ToLower(windows.UTF16ToString(pe.ExeFile[:]))
+	}
+	return out
 }
