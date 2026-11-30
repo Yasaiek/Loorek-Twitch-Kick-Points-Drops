@@ -668,6 +668,8 @@ aside.lgwrap .lg { border-radius: 9px; }
 .row.th-head { border-top: 0; padding-bottom: 6px; }
 .gart.ph { display: grid; place-items: center; font: 800 17px var(--display); color: #fff; letter-spacing: .02em; background: linear-gradient(135deg, rgb(var(--g1-rgb)), rgb(var(--vio-rgb))); }
 .gart.ph.tw { background: linear-gradient(135deg, #9146ff, #6a2ce0); } .gart.ph svg { width: 26px; height: 26px; }
+/* not in use: all motion waits */
+html.idle *, html.idle *::before, html.idle *::after { animation-play-state: paused !important; }
 </style>
 </head>
 <body>
@@ -1943,6 +1945,14 @@ $('dataPick').onclick = async () => { const r = await op({ op: 'dataPick' }); if
 $('dataReset').onclick = () => { if (confirm(tr('set.dataMoveQ') + '\n\n' + tr('set.dataMoveT').replace('%s', S.dataDefault))) moveData('', S.dataDefault); };
 $('quit').onclick = async () => { await op({ op: 'quit' }); window.close(); };
 document.addEventListener('contextmenu', (ev) => { if (!ev.target.closest('.gcard, .qban, input, .log')) ev.preventDefault(); });
+// ---------- a window that is not in use: every animation stops (CSS and the weather) until it is used again ----------
+let IDLE = false;
+function setIdle() {
+  const v = document.hidden || (!document.hasFocus() && !window.LOOREK_VERSION && !window.ORBEK_DEMO); // the website's demo sits in a frame without focus
+  if (v === IDLE) return; IDLE = v; document.documentElement.classList.toggle('idle', v);
+}
+addEventListener('blur', setIdle); addEventListener('focus', setIdle); document.addEventListener('visibilitychange', setIdle);
+setInterval(setIdle, 2000); setIdle();
 // ---------- themes and atmosphere: colours, weather that piles up (rake it with the mouse), the real day and night ----------
 const AMB = { theme: 'loorek', fx: false, weather: 'auto', pile: true, amount: 100, sky: true, deco: true }; // weather is off until the user turns it on
 try { Object.assign(AMB, JSON.parse(localStorage.getItem('amb') || '{}')); } catch (e) {}
@@ -2329,7 +2339,7 @@ addEventListener('resize', () => { sizeAll(); scanLedges(); });
 sizeAll(); loadPiles(); scanLedges();
 function ambLoop(now) {
   requestAnimationFrame(ambLoop);
-  if (document.hidden) return;
+  if (document.hidden || IDLE) return; // a window in the background (or minimised) costs nothing
   const fxOn = AMB.fx, skyOn = AMB.sky;
   sky.style.display = skyOn ? '' : 'none'; wx.style.display = rainc.style.display = fxOn ? '' : 'none';
   if (skyOn && (skyDirty || now - skyAt > (warp ? 50 : 125))) { drawSky(now); if (warp && performance.now() - warp.t0 > 24000) { warp = null; ambUi(); } }

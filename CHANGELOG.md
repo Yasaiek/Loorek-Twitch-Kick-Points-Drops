@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.24
+- When the panel window is not in use (another window or a game is active, or it is minimised), every animation stops – the weather, the sky and all moving bits – and carries on when you come back. In the tray there is no window at all, so nothing is drawn.
+
 ## 0.9.23
 - The title bar colour changes again: "Reopen the window" now closes the panel window whichever of Edge's processes owns it and waits until Edge has really let go of the panel's profile, and the theme the profile kept is forgotten before the panel starts, so the chosen colour is the one used.
 
