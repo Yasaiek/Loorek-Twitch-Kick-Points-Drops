@@ -55,6 +55,7 @@ type history struct {
 	rewards map[string]rewardInfo // reward id -> its game and campaign
 	claims  []claimRec            // what Loorek claimed
 	watch   map[string]*watchRec  // game name -> time spent watching for its drops
+	arts    map[string]artRec     // game name -> its box art, found with Twitch's category search
 	savedAt time.Time
 	loaded  bool
 }
@@ -69,6 +70,56 @@ func (h *history) load() {
 	readJSON(filepath.Join(h.dir, "claims.json"), &h.claims)
 	h.watch = map[string]*watchRec{}
 	readJSON(filepath.Join(h.dir, "watched.json"), &h.watch)
+	h.arts = map[string]artRec{}
+	readJSON(filepath.Join(h.dir, "arts.json"), &h.arts)
+}
+
+// artRec: a game's box art as Twitch's category search gave it ("" = not found; tried again after a few days).
+type artRec struct {
+	Art string    `json:"art"`
+	At  time.Time `json:"at"`
+}
+
+// needArts: the guessed games whose box art is not known yet (lock taken here).
+func (h *history) needArts() []string {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	h.load()
+	known := map[string]bool{}
+	for _, r := range h.rewards {
+		if r.Game.Art != "" {
+			known[r.Game.Name] = true
+		}
+	}
+	for _, c := range h.claims {
+		if c.Game.Art != "" {
+			known[c.Game.Name] = true
+		}
+	}
+	guess, seen, out := h.gameGuesser(map[string]*claimRec{}), map[string]bool{}, []string{}
+	for _, r := range h.inv {
+		if _, ok := h.rewards[r.ID]; ok {
+			continue
+		}
+		g, tw := guess(r)
+		if tw || g.Name == "" || known[g.Name] || seen[g.Name] {
+			continue
+		}
+		seen[g.Name] = true
+		if a, ok := h.arts[g.Name]; ok && (a.Art != "" || time.Since(a.At) < 72*time.Hour) {
+			continue
+		}
+		out = append(out, g.Name)
+	}
+	return out
+}
+
+func (h *history) setArt(name, art string) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	h.load()
+	h.arts[name] = artRec{Art: art, At: time.Now()}
+	writeJSON(filepath.Join(h.dir, "arts.json"), h.arts)
 }
 
 // watched: Loorek watched for this game's drops for a while (saved at most once a minute).
@@ -245,7 +296,7 @@ func siteOf(link string) string {
 // the same account site, when they nearly all belong to one; or the usual game of the account site.
 var siteGames = map[string]string{"gaijin.net": "War Thunder", "ubi.com": "Rainbow Six Siege", "marvelrivals.com": "Marvel Rivals",
 	"seaofthieves.com": "Sea of Thieves", "facepunch.com": "Rust", "aniimo.com": "Aniimo", "cdprojektred.com": "Cyberpunk 2077",
-	"embark-studios.com": "ARC Raiders", "rockstargames.com": "GTA Online", "bungie.net": "Destiny 2", "riotgames.com": "VALORANT",
+	"embark-studios.com": "ARC Raiders", "ea.com": "Battlefield 6", "wardogs.com": "WARDOGS", "rockstargames.com": "GTA Online", "bungie.net": "Destiny 2", "riotgames.com": "VALORANT",
 	"warframe.com": "Warframe", "pubg.com": "PUBG: BATTLEGROUNDS", "deltaforce.com": "Delta Force", "hoyoverse.com": "Genshin Impact"}
 
 // an id naming an item rather than a game ("esportspack_2026_stage2")
@@ -344,7 +395,11 @@ func (h *history) gameGuesser(byBenefit map[string]*claimRec) func(r histReward)
 		}
 		art := arts[name]
 		if art == "" {
-			art = boxArtByName(name)
+			if a, ok := h.arts[name]; ok && a.Art != "" {
+				art = a.Art
+			} else if !ok {
+				art = boxArtByName(name) // until the search answers (a name Twitch does not know gets its "no art" picture)
+			}
 		}
 		return GameRef{Name: name, Art: art}, false
 	}

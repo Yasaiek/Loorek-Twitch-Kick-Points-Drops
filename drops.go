@@ -274,7 +274,7 @@ func (e *Engine) fetchDrops(now time.Time) bool {
 	}
 	inventory := dig(inv, "currentUser", "inventory")
 	e.dumpInventory(inventory)
-	defer func() { e.hist.fromInventory(list(dig(inventory, "gameEventDrops")), e.campsCopy()) }()
+	defer func() { e.hist.fromInventory(list(dig(inventory, "gameEventDrops")), e.campsCopy()); go e.fillArts() }()
 	claimed := map[string]time.Time{}
 	for _, b := range list(dig(inventory, "gameEventDrops")) {
 		claimed[str(dig(b, "id"))] = parseTime(dig(b, "lastAwardedAt"))

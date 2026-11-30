@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.16
+- Weather and themes are off on a fresh install (classic Loorek look); turn them on in Settings → Themes and atmosphere. The colour themes now keep night-blue surfaces instead of brown ones.
+- Rain redone: it falls behind the tiles, in three depths that fade towards their tails, and leaves small rings where it lands.
+- The side menu's glass highlight glides without bouncing.
+- Editing the Overview no longer lags: a carried tile moves the others at most a few times a second (it used to re-lay the whole board on every mouse move and could flip between two places), and the tiles stop wiggling while one is carried.
+- Overview: the streamers' avatars get a clean spinning ring and a small Twitch badge.
+- History: Battlefield 6 (EA) and WARDOGS rewards are named after their games; box art for guessed games is looked up with Twitch's own category search (e.g. Rainbow Six Siege), and a game without a picture gets a neat placeholder.
+
 ## 0.9.15
 - Settings → Themes and atmosphere: 11 colour themes for the whole panel (Aurora, Sunset, Sakura, Ocean, Forest, Twitch, Kick, Autumn, Winter, Graphite and the classic Loorek), or Auto, which changes with the season.
 - Weather in the window: snow, rain, falling leaves, cherry petals or fireflies over the panel (Auto picks by the season and the day). Clicks go through it as usual; it can be switched off.

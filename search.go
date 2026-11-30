@@ -5,6 +5,7 @@ import (
 	"net/url"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 )
 
@@ -153,4 +154,53 @@ func (e *Engine) searchKick(q string) ([]map[string]any, error) {
 		}
 	}
 	return out, nil
+}
+
+// fillArts: looks up the box art of the games History guessed from the reward sites and ids, with
+// Twitch's category search ("Rainbow Six Siege" is "Tom Clancy's Rainbow Six Siege" there). Runs after
+// an inventory read, a few names at a time; what is found is kept in arts.json.
+var artsBusy int32
+
+func (e *Engine) fillArts() {
+	if !atomic.CompareAndSwapInt32(&artsBusy, 0, 1) {
+		return
+	}
+	defer atomic.StoreInt32(&artsBusy, 0)
+	names := e.hist.needArts()
+	if len(names) > 12 {
+		names = names[:12]
+	}
+	for _, n := range names {
+		data, err := e.c.gqlQuery(qSearchGames, map[string]any{"q": n})
+		if err != nil {
+			e.log.Debug("box art %q: %v", n, err)
+			return
+		}
+		norm := func(s string) string {
+			s = strings.ToLower(s)
+			for _, p := range []string{"tom clancy's ", "tom clancy’s "} {
+				s = strings.TrimPrefix(s, p)
+			}
+			return strings.Join(strings.FieldsFunc(s, func(r rune) bool { return !(r >= 'a' && r <= 'z' || r >= '0' && r <= '9') }), " ")
+		}
+		art, first := "", ""
+		for _, ed := range list(dig(data, "searchCategories", "edges")) {
+			g := gameRef(dig(ed, "node"))
+			if g.Art == "" {
+				continue
+			}
+			if first == "" {
+				first = g.Art
+			}
+			if norm(g.Name) == norm(n) || strings.HasPrefix(norm(g.Name), norm(n)+" ") || strings.HasPrefix(norm(str(dig(ed, "node", "name"))), norm(n)) {
+				art = g.Art
+				break
+			}
+		}
+		if art == "" && len(strings.Fields(n)) > 1 {
+			art = first // a several-word name: the first answer is nearly always it
+		}
+		e.hist.setArt(n, art)
+		time.Sleep(400 * time.Millisecond)
+	}
 }

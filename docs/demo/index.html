@@ -557,6 +557,8 @@ input[type=text], input[type=number], .lang-btn { background: #0e101a; border-ra
 .board.editing > .w[hidden]::before { content: attr(data-name); color: var(--sub); font-weight: 600; }
 .board.editing > .w[hidden] > .wx, .board.editing > .w[hidden] > .wz { display: grid; }
 .board > .w.dragging { opacity: .35; animation: none !important; transform: scale(.97); }
+.board.editing > .w { will-change: transform; }
+.board.dragmode > .w { animation: none !important; } /* no wiggling while a tile is carried: it only costs */
 .board > .w.bye { animation: bye .22s ease-in forwards !important; }
 @keyframes bye { to { transform: scale(.4); opacity: 0; } }
 .w .wx, .w .wz { all: unset; position: absolute; z-index: 5; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; font: 800 18px/1 var(--display); box-shadow: 0 4px 12px rgba(0,0,0,.5); animation: pop .25s cubic-bezier(.3,1.6,.5,1); }
@@ -576,7 +578,12 @@ input[type=text], input[type=number], .lang-btn { background: #0e101a; border-ra
 .sav { position: relative; flex-shrink: 0; display: inline-grid; }
 .sav .ava { width: 46px; height: 46px; border-radius: 50%; font-size: 18px; }
 .sav .ava img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-.slot.live .sav::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid #a970ff; box-shadow: 0 0 12px rgba(169,112,255,.55); animation: livering 2s ease-in-out infinite; }
+.slot.live .sav::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; padding: 2px; background: conic-gradient(from var(--ra, 0deg), #a970ff, #ff6ec7, #6aa8ff, #a970ff); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: ringspin 5s linear infinite; }
+@property --ra { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes ringspin { to { --ra: 360deg; } }
+.sav .sbadge { position: absolute; right: -4px; bottom: -4px; z-index: 1; width: 19px; height: 19px; border-radius: 50%; display: grid; place-items: center; background: #9146ff; box-shadow: 0 0 0 2px #1a1628; }
+.sav .sbadge svg { width: 11px; height: 11px; }
+.perf-noanim .slot.live .sav::after { animation: none; }
 @keyframes livering { 50% { box-shadow: 0 0 20px rgba(169,112,255,.85); transform: scale(1.04); } }
 .kavs { display: flex; flex-shrink: 0; padding-left: 6px; }
 .kavs .sav { margin-left: -10px; }
@@ -586,15 +593,17 @@ input[type=text], input[type=number], .lang-btn { background: #0e101a; border-ra
 .lgwrap { position: relative; }
 .lgwrap > button, .lgwrap > .nav { position: relative; z-index: 1; }
 .lg { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; border-radius: 10px;
-  transition: transform .55s cubic-bezier(.3,1.35,.45,1), width .55s cubic-bezier(.3,1.35,.45,1), height .55s cubic-bezier(.3,1.35,.45,1), opacity .2s;
+  transition: transform .45s cubic-bezier(.3,1.12,.45,1), width .45s cubic-bezier(.3,1.12,.45,1), height .45s cubic-bezier(.3,1.12,.45,1), opacity .2s;
   background: linear-gradient(180deg, rgba(255,255,255,.17), rgba(255,255,255,.04) 55%, rgba(255,255,255,.09));
   border: 1px solid rgba(255,255,255,.24);
   box-shadow: inset 0 1px 1px rgba(255,255,255,.55), inset 0 -1px 2px rgba(255,255,255,.1), inset 0 0 14px rgba(120,200,255,.2), 0 8px 22px -8px rgba(40,140,255,.55), 0 1px 0 rgba(0,0,0,.3);
   backdrop-filter: blur(12px) saturate(180%) brightness(1.15); -webkit-backdrop-filter: blur(12px) saturate(180%) brightness(1.15); }
 .lg::before { content: ""; position: absolute; left: 8%; right: 8%; top: 1px; height: 46%; border-radius: 10px 10px 40% 40%; background: linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,0)); opacity: .75; }
 .lg::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(120% 140% at 50% 125%, rgba(var(--acc-rgb),.3), transparent 60%), radial-gradient(70% 90% at 0% 0%, rgba(var(--vio-rgb),.22), transparent 60%); }
-.lg.moving { animation: lgstretch .55s ease; }
-@keyframes lgstretch { 25% { scale: 1.14 .84; } 60% { scale: .96 1.05; } 100% { scale: 1 1; } }
+.lg.moving { animation: lgstretch .45s ease; }
+@keyframes lgstretch { 35% { scale: 1.04 .96; } 100% { scale: 1 1; } }
+aside .lg { transition: transform .38s cubic-bezier(.25,.8,.25,1), width .38s cubic-bezier(.25,.8,.25,1), height .38s cubic-bezier(.25,.8,.25,1), opacity .2s; }
+aside .lg.moving { animation: none; }
 .seg.lgwrap button.on, .hmode.lgwrap button.on { background: none !important; box-shadow: none !important; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
 .seg.lgwrap { background: rgba(255,255,255,.03); }
 aside.lgwrap .nav.on { background: none; }
@@ -647,6 +656,7 @@ aside.lgwrap .lg { border-radius: 9px; }
 /* themes and atmosphere: the sky behind everything, the weather over it (clicks go through) */
 #skyc { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
 #wxc { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 12; pointer-events: none; }
+#rainc { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
 .themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; padding: 2px 0 12px; }
 .thm { appearance: none; font: inherit; color: var(--sub); display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 11px; border: 1px solid var(--line); background: var(--card-2); cursor: pointer; text-align: left; transition: border-color .2s, color .2s, transform .15s, background .2s; }
 .thm:hover { color: var(--text); transform: translateY(-1px); background: var(--card-3); }
@@ -657,6 +667,8 @@ aside.lgwrap .lg { border-radius: 9px; }
 .wsel button.on { background: var(--grad); color: #fff; box-shadow: 0 6px 16px -8px rgba(var(--g1-rgb), .8); }
 #ambMore { transition: opacity .25s; } #ambMore.off { opacity: .4; pointer-events: none; }
 .row.th-head { border-top: 0; padding-bottom: 6px; }
+.gart.ph { display: grid; place-items: center; font: 800 17px var(--display); color: #fff; letter-spacing: .02em; background: linear-gradient(135deg, rgb(var(--g1-rgb)), rgb(var(--vio-rgb))); }
+.gart.ph.tw { background: linear-gradient(135deg, #9146ff, #6a2ce0); } .gart.ph svg { width: 26px; height: 26px; }
 </style>
 </head>
 <body>
@@ -901,7 +913,7 @@ aside.lgwrap .lg { border-radius: 9px; }
   </div>
 </div>
 
-<script>window.LOOREK_VERSION = "0.9.14";</script>
+<script>window.LOOREK_VERSION = "0.9.16";</script>
 <script src="sim.js"></script>
 <script>
 const KEY = '__KEY__';
@@ -1355,10 +1367,10 @@ function render() {
     const box = $('slots'); box.textContent = '';
     for (let i = 0; i < 2; i++) {
       const x = slots[i]; const d = el('div', 'slot ' + (x ? 'live' : 'empty'));
-      const lb = el('div', 'lbl', x ? x.lbl : tr('slot.free', { n: i + 1 })); if (x) lb.prepend(svcEl('twitch'));
+      const lb = el('div', 'lbl', x ? x.lbl : tr('slot.free', { n: i + 1 }));
       const who = el('div', 'who'), wt = el('div', 'wt');
       wt.append(el('div', 'name', x ? x.name : tr('slot.nothing')), el('div', 'meta', x ? x.meta : (a.state === 'ok' ? tr('slot.waitLive') : '')));
-      if (x) { const av = el('span', 'sav'); av.append(avatar(x.img, x.name)); who.append(av); }
+      if (x) { const av = el('span', 'sav'), bd = el('i', 'sbadge'); bd.innerHTML = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M4.3 3 3 6.4V19h4.3v2.3h2.4l2.3-2.3h3.5l4.5-4.6V3zm14.5 10.6-2.7 2.7h-4.3l-2.3 2.3v-2.3H5.8V4.6h13zM15.6 7.2H14v4.6h1.6zm-4.3 0H9.7v4.6h1.6z"/></svg>'; av.append(avatar(x.img, x.name), bd); who.append(av); }
       who.append(wt); d.append(lb, who);
       if (x) { const eq = el('div', 'eq'); eq.append(el('i'), el('i'), el('i')); d.append(eq); }
       box.append(d);
@@ -1595,24 +1607,29 @@ function saveLayout() {
   const v = JSON.stringify(layout.map((x) => ({ id: x.id, span: x.span, off: x.off })));
   layoutSig = v; savedAt = Date.now(); op({ op: 'settings', patch: { homeLayout: v } });
 }
-function applyLayout(animate) {
+function applyLayout(animate, quick) {
   const board = $('board'), first = animate ? flipFirst(board) : null;
   for (const x of layout) {
     const n = board.querySelector(`[data-w="${x.id}"]`); if (!n) continue;
-    n.style.setProperty('--span', x.span); n.dataset.span = x.span; n.classList.toggle('off', x.off);
-    n.dataset.name = bname(x.id); board.append(n);
+    if (n.dataset.span !== String(x.span)) { n.style.setProperty('--span', x.span); n.dataset.span = x.span; }
+    n.classList.toggle('off', x.off); n.dataset.name = bname(x.id);
   }
+  // move tiles in the page only when the order really changed (moving them costs a full re-layout)
+  const dom = [...board.querySelectorAll(':scope > .w')].map((n) => n.dataset.w).join(), want = layout.map((x) => x.id).join();
+  if (dom !== want) for (const x of layout) { const n = board.querySelector(`[data-w="${x.id}"]`); if (n) board.append(n); }
   if (first) flipPlay(board, first);
-  renderTray();
+  if (!quick) renderTray();
 }
 // FLIP: tiles glide from where they were to where they land
 function flipFirst(board) { const m = new Map(); board.querySelectorAll(':scope > .w').forEach((n) => m.set(n, n.getBoundingClientRect())); return m; }
 function flipPlay(board, first) {
+  board.querySelectorAll(':scope > .w').forEach((n) => { if (n._flip) { n._flip.cancel(); n._flip = null; } });
   board.querySelectorAll(':scope > .w').forEach((n) => {
     const a = first.get(n), b = n.getBoundingClientRect(); if (!a || n.classList.contains('dragging')) return;
     const dx = a.left - b.left, dy = a.top - b.top, sx = a.width / (b.width || 1), sy = a.height / (b.height || 1);
     if (!dx && !dy && sx === 1 && sy === 1) return;
-    n.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, transformOrigin: 'top left' }, { transform: 'none', transformOrigin: 'top left' }], { duration: 380, easing: 'cubic-bezier(.2,.9,.3,1.15)' });
+    n._flip = n.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, transformOrigin: 'top left' }, { transform: 'none', transformOrigin: 'top left' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.3,1)' });
+    n._flip.onfinish = () => { n._flip = null; };
   });
 }
 function boardSync() { // after every state update: the saved layout may have changed elsewhere
@@ -1658,22 +1675,24 @@ $('boardEdit').onclick = () => setEditing(!editing);
 $('boardAdd').onclick = () => { $('addTray').hidden = !$('addTray').hidden; };
 document.addEventListener('keydown', (e) => { if (editing && e.key === 'Escape') setEditing(false); });
 // dragging a tile: the others make room as it passes over them
-let dragW = null;
+let dragW = null, dragAt = 0;
 $('board').addEventListener('dragstart', (e) => {
   const n = e.target.closest && e.target.closest('.w'); if (!editing || !n) return;
   dragW = n; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', n.dataset.w); } catch (x) {}
-  setTimeout(() => n.classList.add('dragging'), 0);
+  setTimeout(() => { n.classList.add('dragging'); $('board').classList.add('dragmode'); }, 0);
 });
-$('board').addEventListener('dragend', () => { if (dragW) dragW.classList.remove('dragging'); dragW = null; });
+$('board').addEventListener('dragend', () => { if (dragW) dragW.classList.remove('dragging'); dragW = null; $('board').classList.remove('dragmode'); renderTray(); });
 $('board').addEventListener('dragover', (e) => {
   if (!dragW) return; e.preventDefault();
-  const over = e.target.closest && e.target.closest('.w'); if (!over || over === dragW) return;
+  // at most one move per 180 ms, and only when the place really changes (no flip-flopping between two tiles)
+  const now = performance.now(); if (now - dragAt < 180) return;
+  const over = e.target.closest && e.target.closest('.w'); if (!over || over === dragW || over._flip) return;
   const r = over.getBoundingClientRect(), sameRow = Math.abs(r.top - dragW.getBoundingClientRect().top) < 20;
   const after = sameRow ? e.clientX > r.left + r.width / 2 : e.clientY > r.top + r.height / 2;
-  const a = layout.findIndex((x) => x.id === dragW.dataset.w), item = layout.splice(a, 1)[0];
-  let b = layout.findIndex((x) => x.id === over.dataset.w); if (after) b++;
-  if (layout[b - 1] === item) return;
-  layout.splice(b, 0, item); applyLayout(true);
+  const a = layout.findIndex((x) => x.id === dragW.dataset.w);
+  let b = layout.findIndex((x) => x.id === over.dataset.w) + (after ? 1 : 0); if (b > a) b--;
+  if (b === a || a < 0) return;
+  const item = layout.splice(a, 1)[0]; layout.splice(b, 0, item); dragAt = now; applyLayout(true, true);
 });
 // ---------- the window's look: opacity and the colour of its title bar ----------
 const BARS = ['96,205,255', '138,99,255', '145,70,255', '83,252,24', '255,92,170', '255,150,60', '70,76,92'];
@@ -1825,7 +1844,8 @@ function renderHistGames(box, items, qq) {
     if (!histInit && n < 1) histOpen.add(k);
     const card = el('div', 'hday' + (histOpen.has(k) || qq ? ' open' : '')); card.style.animationDelay = Math.min(n, 10) * 40 + 'ms';
     const head = el('button'); head.type = 'button';
-    if (g.art) { const a = el('img', 'gart'); a.src = g.art; a.alt = ''; head.append(a); }
+    const twG = g.name === tr('hist.twitchDrops'), ph = () => { const d = el('div', 'gart ph' + (twG ? ' tw' : '')); if (twG) d.innerHTML = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M4.3 3 3 6.4V19h4.3v2.3h2.4l2.3-2.3h3.5l4.5-4.6V3zm14.5 10.6-2.7 2.7h-4.3l-2.3 2.3v-2.3H5.8V4.6h13zM15.6 7.2H14v4.6h1.6zm-4.3 0H9.7v4.6h1.6z"/></svg>'; else d.textContent = g.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase(); return d; };
+    if (g.art) { const a = el('img', 'gart'); a.src = g.art; a.alt = ''; a.onerror = () => a.replaceWith(ph()); head.append(a); } else head.append(ph());
     const keys = [...g.days.keys()].sort();
     const hd = el('div', 'hd'), st = el('div', 'gstats');
     st.append(el('em', '', tr('hist.nRewards', { n: g.items.length })), el('em', '', tr('hist.nDays', { n: keys.length })));
@@ -1926,20 +1946,20 @@ $('dataReset').onclick = () => { if (confirm(tr('set.dataMoveQ') + '\n\n' + tr('
 $('quit').onclick = async () => { await op({ op: 'quit' }); window.close(); };
 document.addEventListener('contextmenu', (ev) => { if (!ev.target.closest('.gcard, .qban, input, .log')) ev.preventDefault(); });
 // ---------- themes and atmosphere: colours, weather that piles up (rake it with the mouse), the real day and night ----------
-const AMB = { theme: 'auto', fx: true, weather: 'auto', pile: true, amount: 100, sky: true, deco: true };
+const AMB = { theme: 'loorek', fx: false, weather: 'auto', pile: true, amount: 100, sky: true, deco: true }; // weather is off until the user turns it on
 try { Object.assign(AMB, JSON.parse(localStorage.getItem('amb') || '{}')); } catch (e) {}
 const saveAmb = () => { try { localStorage.setItem('amb', JSON.stringify(AMB)); } catch (e) {} };
 // acc = accent, g1/vio = the two ends of the gradient, bg/card = surfaces (rgb)
 const THEMES = {
   loorek: { acc: '76,195,255', g1: '54,179,255', vio: '138,99,255', on: '#00232f', bg: [10, 11, 18], card: [19, 22, 34] },
-  aurora: { acc: '80,232,180', g1: '40,206,168', vio: '92,140,255', on: '#002a1e', bg: [7, 13, 14], card: [15, 27, 28] },
-  sunset: { acc: '255,154,98', g1: '255,118,86', vio: '226,78,160', on: '#2e1200', bg: [15, 10, 12], card: [30, 20, 24] },
-  sakura: { acc: '255,150,196', g1: '255,118,176', vio: '178,140,255', on: '#33061a', bg: [15, 10, 14], card: [29, 20, 28] },
+  aurora: { acc: '80,232,180', g1: '40,206,168', vio: '92,140,255', on: '#002a1e', bg: [7, 11, 16], card: [15, 24, 32] },
+  sunset: { acc: '255,154,98', g1: '255,118,86', vio: '226,78,160', on: '#2e1200', bg: [10, 10, 18], card: [24, 20, 34] },
+  sakura: { acc: '255,150,196', g1: '255,118,176', vio: '178,140,255', on: '#33061a', bg: [11, 10, 18], card: [25, 20, 34] },
   ocean: { acc: '70,170,255', g1: '32,138,255', vio: '40,212,212', on: '#001833', bg: [6, 11, 18], card: [14, 24, 38] },
-  forest: { acc: '140,215,100', g1: '86,186,92', vio: '222,188,80', on: '#0f2600', bg: [9, 13, 10], card: [18, 27, 20] },
+  forest: { acc: '140,215,100', g1: '86,186,92', vio: '222,188,80', on: '#0f2600', bg: [8, 11, 15], card: [16, 24, 30] },
   twitch: { acc: '178,128,255', g1: '145,70,255', vio: '255,110,200', on: '#1c0040', bg: [12, 10, 18], card: [25, 20, 36] },
-  kick: { acc: '83,252,24', g1: '40,214,64', vio: '20,196,150', on: '#0b2b00', bg: [8, 12, 9], card: [17, 26, 18] },
-  autumn: { acc: '255,176,72', g1: '240,128,48', vio: '208,78,60', on: '#2e1800', bg: [15, 11, 8], card: [30, 22, 16] },
+  kick: { acc: '83,252,24', g1: '40,214,64', vio: '20,196,150', on: '#0b2b00', bg: [8, 11, 14], card: [16, 23, 28] },
+  autumn: { acc: '255,176,72', g1: '240,128,48', vio: '208,78,60', on: '#2e1800', bg: [10, 10, 17], card: [23, 21, 33] },
   winter: { acc: '170,218,255', g1: '118,188,255', vio: '188,168,255', on: '#0a2236', bg: [9, 12, 18], card: [19, 25, 36] },
   graphite: { acc: '222,226,236', g1: '150,160,188', vio: '108,118,158', on: '#10131c', bg: [8, 8, 10], card: [20, 20, 24] },
 };
@@ -1951,7 +1971,7 @@ function applyTheme() {
   s.setProperty('--acc-rgb', t.acc); s.setProperty('--g1-rgb', t.g1); s.setProperty('--vio-rgb', t.vio);
   s.setProperty('--accent', `rgb(${t.acc})`); s.setProperty('--violet', `rgb(${t.vio})`); s.setProperty('--on-accent', t.on);
   s.setProperty('--bg', `rgb(${t.bg})`); s.setProperty('--card', `rgb(${c})`); s.setProperty('--card-2', `rgb(${f(1.3)})`); s.setProperty('--card-3', `rgb(${f(1.65)})`);
-  s.setProperty('--side-rgb', f(.8)); document.documentElement.dataset.theme = k;
+  s.setProperty('--side-rgb', t.bg.map((x, i) => Math.round(x * .55 + [12, 14, 26][i] * .45)).join(',')); document.documentElement.dataset.theme = k;
 }
 applyTheme();
 
@@ -2008,14 +2028,15 @@ function skyCols(s) {
   if (s.ha > 0 && s.alt < 8 && s.alt > -12) bot = mixc(bot, [222, 90, 140], .25); // evenings go pink, mornings stay gold
   return { top, bot, a: A[3] + (B[3] - A[3]) * k };
 }
-const sky = el('canvas'); sky.id = 'skyc'; const wx = el('canvas'); wx.id = 'wxc';
-document.body.append(sky, wx);
-const sctx = sky.getContext('2d'), ctx = wx.getContext('2d');
+// the sky and the rain go behind the tiles; the rest of the weather goes over them
+const sky = el('canvas'); sky.id = 'skyc'; const rainc = el('canvas'); rainc.id = 'rainc'; const wx = el('canvas'); wx.id = 'wxc';
+document.body.append(sky, rainc, wx);
+const sctx = sky.getContext('2d'), rctx = rainc.getContext('2d'), ctx = wx.getContext('2d');
 let W = 0, H = 0, DPR = 1, stars = [];
 function sizeAll() {
   DPR = Math.min(window.devicePixelRatio || 1, 1.5); const w = innerWidth, h = innerHeight;
-  for (const c of [sky, wx]) { c.width = Math.round(w * DPR); c.height = Math.round(h * DPR); }
-  sctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  for (const c of [sky, rainc, wx]) { c.width = Math.round(w * DPR); c.height = Math.round(h * DPR); }
+  sctx.setTransform(DPR, 0, 0, DPR, 0, 0); rctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   if (w !== W) resample(w); W = w; H = h;
   stars = []; for (let i = 0; i < 130; i++) stars.push({ x: Math.random() * w, y: Math.random() * h * .72, r: Math.random() < .12 ? 1.4 : Math.random() * .8 + .35, p: Math.random() * 6.3, s: .6 + Math.random() * 1.8 });
   skyDirty = true;
@@ -2067,7 +2088,7 @@ function resample(w) {
   ground = re(ground); leafH = re(leafH); wave = new Float32Array(n); wvel = new Float32Array(n);
   if (W) for (const l of settled) l.x *= w / W;
 }
-let flakes = [], drops = [], leaves = [], settled = [], bits = [], bugs = [], rockets = [];
+let flakes = [], drops = [], leaves = [], settled = [], bits = [], bugs = [], rockets = [], ripples = [];
 const ledges = new Map(); // a tile's place → the snow lying on its top edge
 const mouse = { x: -999, y: -999, vx: 0, vy: 0, t: 0 };
 addEventListener('pointermove', (e) => { const now = performance.now(), dt = Math.max(8, now - mouse.t); if (now - mouse.t < 120) { mouse.vx = mouse.vx * .4 + (e.clientX - mouse.x) / dt * 1000 * .6; mouse.vy = mouse.vy * .4 + (e.clientY - mouse.y) / dt * 1000 * .6; } else { mouse.vx = mouse.vy = 0; } mouse.x = e.clientX; mouse.y = e.clientY; mouse.t = now; }, { passive: true });
@@ -2090,7 +2111,7 @@ function wantNow() {
 let WANT = wantNow(); setInterval(() => { WANT = wantNow(); }, 60000);
 const wantN = (k, base) => Math.round((WANT[k] || 0) * base * Math.min(1.4, Math.max(.5, W / 1100)));
 const newFlake = (top) => ({ x: rnd(-20, W + 20), y: top ? rnd(-20, H) : -8, r: Math.random() < .2 ? rnd(2.2, 3.4) : rnd(.9, 2.1), vy: 0, p: rnd(0, 6.3), s: rnd(.6, 1.6) });
-const newDrop = (top) => ({ x: rnd(-40, W + 40), y: top ? rnd(-H, 0) : rnd(-60, -10), l: rnd(9, 17), v: rnd(620, 900) });
+const newDrop = (top) => { const z = Math.random(); return { x: rnd(-40, W + 40), y: top ? rnd(-H, H) : rnd(-60, -10), z, l: 7 + z * 15, v: 420 + z * 520 }; };
 const newLeaf = (top, petal) => ({ x: rnd(-30, W + 30), y: top ? rnd(-H, 0) : -16, vx: rnd(-20, 20), vy: rnd(28, 55), a: rnd(0, 6.3), va: rnd(-2.4, 2.4), p: rnd(0, 6.3), s: petal ? rnd(3.2, 4.8) : rnd(5, 8), c: (petal ? PETAL_COLS : LEAF_COLS)[Math.floor(Math.random() * (petal ? 5 : 7))], petal, air: true });
 const windNow = (t) => Math.sin(t / 9000) * 18 + Math.sin(t / 3100) * 7;
 const gIdx = (x) => Math.max(0, Math.min(ground.length - 1, Math.round(x / COL)));
@@ -2145,7 +2166,7 @@ function step(now) {
   const dt = Math.min(.05, (now - lastT) / 1000 || .016); lastT = now;
   const wind = windNow(now), snowing = WANT.snow > 0, raining = WANT.rain > 0;
   // keep the number of particles at what the weather wants
-  const nf = wantN('snow', 95), nd = wantN('rain', 120), nl = wantN('leaves', 26), np = wantN('petals', 30), nb = WANT.summer ? Math.round(18 * WANT.summer) : 0;
+  const nf = wantN('snow', 95), nd = wantN('rain', 95), nl = wantN('leaves', 26), np = wantN('petals', 30), nb = WANT.summer ? Math.round(18 * WANT.summer) : 0;
   { const fill = !flakes.length; while (flakes.length < nf) flakes.push(newFlake(fill)); } if (flakes.length > nf) flakes.length = Math.max(nf, flakes.length - 2);
   { const fill = !drops.length; while (drops.length < nd) drops.push(newDrop(fill)); } if (drops.length > nd) drops.length = Math.max(nd, drops.length - 3);
   const airL = leaves.filter((l) => !l.petal).length, airP = leaves.length - airL;
@@ -2165,10 +2186,11 @@ function step(now) {
   // rain: drops splash on the cards and fill a puddle at the bottom
   for (let i = drops.length - 1; i >= 0; i--) {
     const d = drops[i], py = d.y; d.y += d.v * dt; d.x += wind * 2.2 * dt; let hit = false;
-    for (const L of ledges.values()) if (L.x != null && d.x > L.x && d.x < L.x + L.w && d.y >= L.y && py < L.y) { if (Math.random() < .5) powder(d.x, L.y - 1, rnd(-30, 30), -rnd(40, 110), 1, '170,205,255'); hit = true; break; }
-    if (!hit && d.y >= H - water) { hit = true; if (AMB.pile) { water = Math.min(MAXW, water + .0011); const c = gIdx(d.x); if (water > .5) wvel[c] -= .9; } if (Math.random() < .6) powder(d.x, H - water - 1, rnd(-40, 40), -rnd(60, 150), 2, '170,205,255'); }
+    if (d.z > .45) for (const L of ledges.values()) if (L.x != null && d.x > L.x && d.x < L.x + L.w && d.y >= L.y && py < L.y) { if (Math.random() < .3) powder(d.x, L.y - 1, rnd(-25, 25), -rnd(30, 80), 1, '190,215,255'); hit = true; break; }
+    if (!hit && d.y >= H - water - (1 - d.z) * 26) { hit = true; const sy = H - water - (1 - d.z) * 26; if (d.z > .55) { if (AMB.pile) { water = Math.min(MAXW, water + .0013); if (water > .5) wvel[gIdx(d.x)] -= .7; } if (ripples.length < 60) ripples.push({ x: d.x, y: sy, r: 1, m: 6 + d.z * 8, life: 1 }); if (Math.random() < .25) powder(d.x, sy - 1, rnd(-25, 25), -rnd(40, 90), 1, '190,215,255'); } }
     if (hit) { if (drops.length > nd) drops.splice(i, 1); else drops[i] = newDrop(false); }
   }
+  for (let i = ripples.length - 1; i >= 0; i--) { const r = ripples[i]; r.r += (r.m - r.r) * dt * 6; r.life -= dt * 2.2; if (r.life <= 0) ripples.splice(i, 1); }
   // the puddle's waves
   if (water > .3) { for (let i = 1; i < wave.length - 1; i++) wvel[i] += (wave[i - 1] + wave[i + 1] - 2 * wave[i]) * .45 - wave[i] * .03; for (let i = 0; i < wave.length; i++) { wvel[i] *= .975; wave[i] = Math.max(-water, Math.min(6, wave[i] + wvel[i] * dt * 30)); } }
   if (!raining && water > 0) water = Math.max(0, water - dt * .02); // it dries out slowly
@@ -2210,8 +2232,18 @@ function drawWx(now) {
     if (night > .2) { const a = (.45 + .55 * Math.sin(b.p * 3)) * night; const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, 9); g.addColorStop(0, `rgba(220,255,120,${a})`); g.addColorStop(1, 'rgba(220,255,120,0)'); ctx.fillStyle = g; ctx.fillRect(b.x - 9, b.y - 9, 18, 18); }
     else { ctx.fillStyle = `rgba(255,236,170,${.35 + .2 * Math.sin(b.p * 2)})`; ctx.fillRect(b.x, b.y, 1.6, 1.6); }
   }
-  // rain
-  if (drops.length) { ctx.strokeStyle = 'rgba(170,205,255,.42)'; ctx.lineWidth = 1; ctx.beginPath(); const sl = windNow(now) * 2.2 / 800; for (const r of drops) { ctx.moveTo(r.x, r.y); ctx.lineTo(r.x - sl * r.l * 40, r.y - r.l); } ctx.stroke(); }
+  // rain, behind the tiles, in three depths: far drops are short, thin and faint; each streak fades towards its tail
+  rctx.clearRect(0, 0, W, H);
+  if (drops.length) {
+    const sl = windNow(now) * 2.2 / 700;
+    for (const [lo, hi, a, w] of [[0, .35, .16, .7], [.35, .7, .26, .9], [.7, 1.01, .38, 1.2]]) {
+      rctx.lineWidth = w; rctx.lineCap = 'round';
+      rctx.strokeStyle = `rgba(185,212,255,${a * .45})`; rctx.beginPath(); for (const r of drops) if (r.z >= lo && r.z < hi) { rctx.moveTo(r.x - sl * r.l, r.y - r.l); rctx.lineTo(r.x - sl * r.l * .45, r.y - r.l * .45); } rctx.stroke();
+      rctx.strokeStyle = `rgba(205,226,255,${a})`; rctx.beginPath(); for (const r of drops) if (r.z >= lo && r.z < hi) { rctx.moveTo(r.x - sl * r.l * .45, r.y - r.l * .45); rctx.lineTo(r.x, r.y); } rctx.stroke();
+    }
+  }
+  // rings where drops hit the ground or the puddle
+  if (ripples.length) { ctx.lineWidth = 1; for (const r of ripples) { ctx.strokeStyle = `rgba(200,225,255,${r.life * .45})`; ctx.beginPath(); ctx.ellipse(r.x, r.y, r.r, r.r * .28, 0, 0, 6.29); ctx.stroke(); } }
   // snowflakes
   if (flakes.length) { ctx.fillStyle = 'rgba(240,246,255,.9)'; ctx.beginPath(); for (const f of flakes) { ctx.moveTo(f.x + f.r, f.y); ctx.arc(f.x, f.y, f.r, 0, 6.29); } ctx.fill(); }
   // snow on the cards
@@ -2288,7 +2320,7 @@ function ambLoop(now) {
   requestAnimationFrame(ambLoop);
   if (document.hidden) return;
   const fxOn = AMB.fx, skyOn = AMB.sky;
-  sky.style.display = skyOn ? '' : 'none'; wx.style.display = fxOn ? '' : 'none';
+  sky.style.display = skyOn ? '' : 'none'; wx.style.display = rainc.style.display = fxOn ? '' : 'none';
   if (skyOn && (skyDirty || now - skyAt > (warp ? 50 : 125))) { drawSky(now); if (warp && performance.now() - warp.t0 > 24000) { warp = null; ambUi(); } }
   if (fxOn && now - wxAt >= 1000 / 31) { wxAt = now; step(now); drawWx(now); }
 }
