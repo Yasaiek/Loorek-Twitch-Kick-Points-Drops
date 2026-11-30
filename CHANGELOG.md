@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.23
+- The title bar colour changes again: "Reopen the window" now closes the panel window whichever of Edge's processes owns it and waits until Edge has really let go of the panel's profile, and the theme the profile kept is forgotten before the panel starts, so the chosen colour is the one used.
+
 ## 0.9.22
 - Window transparency is gone (both the whole-window and the background-only kind); a panel window left see-through by an earlier version becomes solid again by itself. The title bar colour stays.
 

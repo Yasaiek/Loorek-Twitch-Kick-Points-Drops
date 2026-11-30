@@ -698,6 +698,9 @@ func (s *server) show() {
 	s.e.mu.Lock()
 	theme := s.e.set.TitleColor
 	s.e.mu.Unlock()
+	if waitProfileFree(s.e.dir, 0) { // no panel open: the colour from the settings wins over the one the profile kept
+		resetPanelTheme(s.e.dir)
+	}
 	if err := openPanel(fmt.Sprintf("http://127.0.0.1:%d/panel?g=%d", s.port, gen), s.e.dir, theme); err != nil {
 		s.e.log.Err("L.panelFail", err)
 	}

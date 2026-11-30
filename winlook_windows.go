@@ -23,6 +23,7 @@ var (
 	wlGetLong     = wlUser32.NewProc("GetWindowLongPtrW")
 	wlSetLong     = wlUser32.NewProc("SetWindowLongPtrW")
 	wlSetLayered  = wlUser32.NewProc("SetLayeredWindowAttributes")
+	wlPostMessage = wlUser32.NewProc("PostMessageW")
 	wlFound       []uintptr
 	wlCB          = syscall.NewCallback(wlEnum)
 )
@@ -81,4 +82,20 @@ func processNames() map[uint32]string {
 		out[pe.ProcessID] = strings.ToLower(windows.UTF16ToString(pe.ExeFile[:]))
 	}
 	return out
+}
+
+// closePanelWindows asks every panel window ("Loorek", drawn by a browser) to close, whichever of the
+// browser's processes owns it (Edge hands windows between its processes, so killing the one Loorek
+// started is not always enough).
+func closePanelWindows() {
+	wlFound = wlFound[:0]
+	wlEnumWindows.Call(wlCB, 0)
+	names := processNames()
+	for _, h := range wlFound {
+		var pid uint32
+		wlWindowPID.Call(h, uintptr(unsafe.Pointer(&pid)))
+		if n := names[pid]; ownProgs[n] && n != "powershell.exe" {
+			wlPostMessage.Call(h, 0x0010, 0, 0) // WM_CLOSE
+		}
+	}
 }
