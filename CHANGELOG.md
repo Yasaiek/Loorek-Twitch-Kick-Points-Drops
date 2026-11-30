@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.17
+- Rain (and the sparks and confetti) move at the full frame rate of the screen, so the drops no longer stutter or seem to lag; the slow weather stays at an even 30 frames.
+
 ## 0.9.16
 - Weather and themes are off on a fresh install (classic Loorek look); turn them on in Settings → Themes and atmosphere. The colour themes now keep night-blue surfaces instead of brown ones.
 - Rain redone: it falls behind the tiles, in three depths that fade towards their tails, and leaves small rings where it lands.

@@ -270,7 +270,8 @@
     requestAnimationFrame(loop);
     if (off || document.hidden) return;
     if (now - skyAt > 125) drawSky(now);
-    if (now - wxAt >= 1000 / 31) { wxAt = now; step(now); draw(now); }
+    var gap = drops.length || bits.length || rockets.length ? 1000 / 70 : 1000 / 34; // rain: every frame, or it stutters
+    if (now - wxAt >= gap - 2) { wxAt = now; step(now); draw(now); }
   }
   setInterval(function () { WANT = want(); }, 600000);
   ready(function () {

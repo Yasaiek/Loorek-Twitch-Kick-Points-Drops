@@ -2319,7 +2319,9 @@ function ambLoop(now) {
   const fxOn = AMB.fx, skyOn = AMB.sky;
   sky.style.display = skyOn ? '' : 'none'; wx.style.display = rainc.style.display = fxOn ? '' : 'none';
   if (skyOn && (skyDirty || now - skyAt > (warp ? 50 : 125))) { drawSky(now); if (warp && performance.now() - warp.t0 > 24000) { warp = null; ambUi(); } }
-  if (fxOn && now - wxAt >= 1000 / 31) { wxAt = now; step(now); drawWx(now); }
+  // rain needs every frame of the screen to look smooth (fast drops jump otherwise); the rest is fine at an even ~30
+  const gap = drops.length || bits.length || rockets.length ? 1000 / 70 : 1000 / 34;
+  if (fxOn && now - wxAt >= gap - 2) { wxAt = now; step(now); drawWx(now); }
 }
 requestAnimationFrame(ambLoop);
 
