@@ -6,7 +6,8 @@
   <a href="https://github.com/Yasaiek/Loorek-Twitch-Kick-Points-Drops/releases/latest/download/Loorek.exe"><b>⬇ Pobierz Loorek.exe</b></a> &nbsp;·&nbsp;
   <a href="https://yasaiek.github.io/Loorek-Twitch-Kick-Points-Drops/"><b>🌐 Strona</b></a> &nbsp;·&nbsp;
   <a href="../../CHANGELOG.md">Lista zmian</a> &nbsp;·&nbsp;
-  <a href="https://github.com/Yasaiek/Loorek-Twitch-Kick-Points-Drops/issues/new">Zgłoś błąd</a>
+  <a href="https://github.com/Yasaiek/Loorek-Twitch-Kick-Points-Drops/issues/new">Zgłoś błąd</a> &nbsp;·&nbsp;
+  <a href="#support">☕ Wesprzyj</a>
 </p>
 <p align="center"><img src="../img/demo.gif" alt="Loorek" width="860"></p>
 
@@ -74,6 +75,16 @@ Wiedza o protokołach pochodzi z tych projektów – dziękuję:
 - [fyne.io/systray](https://github.com/fyne-io/systray), [bogdanfinn/tls-client](https://github.com/bogdanfinn/tls-client)
 
 Wolisz rozszerzenie do przeglądarki? Zobacz [Dropomat](https://github.com/Yasaiek/Dropomat-Auto-Twitch-Drops).
+
+<h2 id="support">☕ Wesprzyj autora</h2>
+
+Ta aplikacja jest darmowa i robię ją sam po godzinach. Jeśli oszczędza Ci czas, kawa pomaga ją dalej rozwijać. Dzięki! ♥
+
+<p align="center">
+  <a href="https://buycoffee.to/yasai"><img src="https://buycoffee.to/btn/buycoffeeto-btn-primary.svg" alt="buycoffee.to" height="40"></a>&nbsp;
+  <a href="https://ko-fi.com/E1E411UW1V"><img src="https://storage.ko-fi.com/cdn/brandasset/v2/support_me_on_kofi_blue.png" alt="Ko-fi" height="40"></a>&nbsp;
+  <a href="https://buymeacoffee.com/qvhowcvxc3"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="40"></a>
+</p>
 
 ## Zastrzeżenie
 

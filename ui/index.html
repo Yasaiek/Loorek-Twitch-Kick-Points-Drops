@@ -710,6 +710,34 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
 .sec.open .sec-b { grid-template-rows: 1fr; }
 .sec-in { min-height: 0; overflow: hidden; padding: 0 18px; opacity: 0; transition: opacity .2s, padding .32s; }
 .sec.open .sec-in { opacity: 1; padding-bottom: 8px; overflow: visible; } /* menus inside (the language list) must not be cut off */
+
+/* ---- support the author ---- */
+.supnav { margin: 10px 2px 8px; display: flex; align-items: center; gap: 9px; width: auto; padding: 9px 12px; border-radius: 12px; border: 1px solid rgba(255,170,90,.28); background: linear-gradient(135deg, rgba(255,140,60,.16), rgba(255,90,140,.12)); color: #ffd9b8; font: inherit; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; position: relative; overflow: hidden; transition: transform .2s, border-color .2s, background .2s; }
+.supnav:hover { transform: translateY(-1px); border-color: rgba(255,170,90,.55); background: linear-gradient(135deg, rgba(255,140,60,.26), rgba(255,90,140,.2)); }
+.supnav::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.16) 50%, transparent 65%); transform: translateX(-120%); animation: supShine 7s ease-in-out infinite; }
+.supnav .supcup { font-size: 15px; line-height: 1; }
+.supnav .suphrt { margin-left: auto; color: #ff6b8a; font-style: normal; animation: supBeat 2.6s ease-in-out infinite; }
+@keyframes supShine { 0%, 74% { transform: translateX(-120%); } 88%, 100% { transform: translateX(120%); } }
+@keyframes supBeat { 0%, 60%, 100% { transform: scale(1); } 66% { transform: scale(1.28); } 72% { transform: scale(1); } 78% { transform: scale(1.18); } }
+.supcard { position: relative; border-radius: 18px; padding: 18px 20px; margin: 0 0 14px; background: linear-gradient(135deg, rgba(255,140,60,.14), rgba(255,80,140,.10) 55%, rgba(120,110,255,.10)), rgba(20,20,30,.9); border: 1px solid rgba(255,170,110,.26); overflow: hidden; display: flex; gap: 14px 16px; align-items: center; flex-wrap: wrap; }
+.supcard::before { content: ''; position: absolute; right: -40px; top: -60px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(255,150,80,.22), transparent 70%); pointer-events: none; }
+.supcard .supart { font-size: 34px; line-height: 1; filter: drop-shadow(0 4px 12px rgba(255,140,60,.45)); animation: supFloat 4s ease-in-out infinite; }
+@keyframes supFloat { 50% { transform: translateY(-4px) rotate(-5deg); } }
+.supcard .suptx { flex: 1 1 240px; min-width: 200px; position: relative; }
+.supcard h3 { margin: 0 0 4px; font-size: 16px; display: block; }
+.supcard p { margin: 0; font-size: 12.5px; color: var(--sub); line-height: 1.5; }
+.supbtns { display: flex; gap: 10px; flex-wrap: wrap; flex: 1 1 100%; position: relative; }
+.supb { flex: 0 0 auto; width: auto; display: inline-flex; align-items: center; height: 40px; border-radius: 10px; text-decoration: none; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); transition: transform .18s, filter .18s, box-shadow .18s; }
+.supb:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.07); box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+.supb img { height: 40px; width: auto; display: block; border-radius: 10px; }
+.supb.txt { padding: 0 14px; font-weight: 700; font-size: 13px; }
+.supmod { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: rgba(5,6,12,.55); backdrop-filter: blur(6px); animation: supIn .2s ease; }
+.supmod .supbox { width: min(560px, calc(100vw - 40px)); position: relative; animation: supPop .28s cubic-bezier(.2,1.2,.4,1); }
+.supmod .supcard { margin: 0; background-color: #191a24; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+.supmod .supx { position: absolute; top: 10px; right: 10px; z-index: 2; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: var(--sub); font-size: 16px; cursor: pointer; }
+.supmod .supx:hover { background: rgba(255,255,255,.16); color: #fff; }
+@keyframes supIn { from { opacity: 0; } }
+@keyframes supPop { from { opacity: 0; transform: translateY(10px) scale(.96); } }
 </style>
 </head>
 <body>
@@ -721,6 +749,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
   <button class="nav" data-tab="points"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg><span data-i="nav.points"></span><b id="nPts" hidden></b></button>
   <button class="nav" data-tab="log"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14.5 3v5H19M9 13h7M9 17h7"/></svg><span data-i="nav.log"></span></button>
   <button class="nav" data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span data-i="nav.settings"></span></button>
+  <button type="button" class="supnav" id="supNav"><span class="supcup">☕</span><span data-i="sup.nav"></span><i class="suphrt">♥</i></button>
   <div class="rail-foot"><span id="pill" class="pill">…</span><div class="who" id="who"></div></div>
 </aside>
 <main>
@@ -2485,6 +2514,45 @@ function settingsSections(root, defs) {
     h.onclick = () => { const on = card.classList.toggle('open'); if (on) open.add(key); else open.delete(key); save(); };
   });
 }
+
+// ---- support the author: the donation pages, opened in the user's own browser ----
+const SUP = [
+  { k: 'bc', u: 'https://buycoffee.to/yasai', img: 'https://buycoffee.to/btn/buycoffeeto-btn-primary.svg', n: 'buycoffee.to', bg: '#0a8f4f', fg: '#fff' },
+  { k: 'kofi', u: 'https://ko-fi.com/E1E411UW1V', img: 'https://storage.ko-fi.com/cdn/brandasset/v2/support_me_on_kofi_blue.png', n: 'Ko-fi', bg: '#72a4f2', fg: '#fff' },
+  { k: 'bmc', u: 'https://buymeacoffee.com/qvhowcvxc3', img: 'https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png', n: 'Buy Me a Coffee', bg: '#ffdd00', fg: '#000' },
+];
+function supOpen(s) {
+  const web = () => window.open(s.u, '_blank', 'noopener');
+  api('/api/op', { op: 'openLink', id: s.k, name: s.k }).then((r) => { if (!r || !r.opened) web(); }).catch(web);
+}
+function supBanner() {
+  const c = document.createElement('div'); c.className = 'supcard';
+  c.innerHTML = '<div class="supart">☕</div><div class="suptx"><h3 data-i="sup.t"></h3><p data-i="sup.d"></p></div><div class="supbtns"></div>';
+  const row = c.querySelector('.supbtns');
+  for (const s of SUP) {
+    const b = document.createElement('a'); b.className = 'supb'; b.href = s.u; b.title = s.n; b.rel = 'noopener';
+    const im = new Image(); im.alt = s.n; im.referrerPolicy = 'no-referrer'; im.draggable = false;
+    im.onerror = () => { b.classList.add('txt'); b.style.background = s.bg; b.style.color = s.fg; b.textContent = '☕ ' + s.n; };
+    im.src = s.img; b.append(im);
+    b.onclick = (e) => { e.preventDefault(); supOpen(s); };
+    row.append(b);
+  }
+  c.querySelectorAll('[data-i]').forEach((n) => { n.textContent = tr(n.dataset.i); });
+  return c;
+}
+function supModal() {
+  if (document.querySelector('.supmod')) return;
+  const m = document.createElement('div'); m.className = 'supmod';
+  const box = document.createElement('div'); box.className = 'supbox';
+  const x = document.createElement('button'); x.type = 'button'; x.className = 'supx'; x.textContent = '✕';
+  box.append(supBanner(), x); m.append(box); document.body.append(m);
+  const key = (e) => { if (e.key === 'Escape') shut(); };
+  const shut = () => { m.remove(); document.removeEventListener('keydown', key); };
+  x.onclick = shut; m.onclick = (e) => { if (e.target === m) shut(); };
+  document.addEventListener('keydown', key);
+}
+if ($('supNav')) $('supNav').onclick = supModal;
+$('tab-settings').querySelector('.head').after(supBanner());
 settingsSections($('tab-settings'), [
   { key: 'account', t: 'set.secAccount', c: '145,70,255', ic: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>' },
   { key: 'general', t: 'set.secGeneral', c: '96,165,255', ic: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>' },

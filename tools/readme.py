@@ -3,6 +3,7 @@
 
 Run from the repository root:  python3 tools/readme.py
 """
+import json
 import os
 
 REPO = "Yasaiek/Loorek-Twitch-Kick-Points-Drops"
@@ -369,8 +370,19 @@ CAPS2 = {"en": ("Drops history", "Settings"), "pl": ("Historia dropów", "Ustawi
          "tr": ("Drop geçmişi", "Ayarlar"), "ja": ("ドロップ履歴", "設定"), "zh": ("掉宝历史", "设置")}
 
 
+LANGFILE = {"pt": "pt_BR", "zh": "zh_CN"}
+SUPPORT = '<p align="center">\n  <a href="https://buycoffee.to/yasai"><img src="https://buycoffee.to/btn/buycoffeeto-btn-primary.svg" alt="buycoffee.to" height="40"></a>&nbsp;\n  <a href="https://ko-fi.com/E1E411UW1V"><img src="https://storage.ko-fi.com/cdn/brandasset/v2/support_me_on_kofi_blue.png" alt="Ko-fi" height="40"></a>&nbsp;\n  <a href="https://buymeacoffee.com/qvhowcvxc3"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="40"></a>\n</p>'
+
+
+def sup(code):
+    """The app's own "Support the author" texts (ui/lang sup.*)."""
+    d = json.load(open("ui/lang/%s.json" % LANGFILE.get(code, code), encoding="utf-8"))
+    return d["sup.nav"], d["sup.t"], d["sup.d"]
+
+
 def render(code):
     t = T[code]
+    supN, supT, supD = sup(code)
     root = code == "en"
     docs = "docs/" if root else "../"          # docs/ as seen from the file
     top = "" if root else "../../"             # repository root as seen from the file
@@ -387,7 +399,8 @@ def render(code):
         '  <a href="https://github.com/%s/releases/latest/download/Loorek.exe"><b>⬇ %s</b></a> &nbsp;·&nbsp;' % (REPO, t["download"]),
         '  <a href="%s"><b>🌐 %s</b></a> &nbsp;·&nbsp;' % (SITE, t["website"]),
         '  <a href="%sCHANGELOG.md">%s</a> &nbsp;·&nbsp;' % (top, t["changelog"]),
-        '  <a href="https://github.com/%s/issues/new">%s</a>' % (REPO, t["bug"]),
+        '  <a href="https://github.com/%s/issues/new">%s</a> &nbsp;·&nbsp;' % (REPO, t["bug"]),
+        '  <a href="#support">☕ %s</a>' % supN,
         '</p>',
         '<p align="center"><img src="%simg/demo.gif" alt="Loorek" width="860"></p>' % docs,
         "",
@@ -446,6 +459,12 @@ def render(code):
         "- [fyne.io/systray](https://github.com/fyne-io/systray), [bogdanfinn/tls-client](https://github.com/bogdanfinn/tls-client)",
         "",
         "%s [Dropomat](https://github.com/Yasaiek/Dropomat-Auto-Twitch-Drops)." % t["ext"],
+        "",
+        '<h2 id="support">☕ %s</h2>' % supT,
+        "",
+        supD,
+        "",
+        SUPPORT,
         "",
         "## " + t["disclaimerT"],
         "",

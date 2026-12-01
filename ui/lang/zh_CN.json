@@ -469,5 +469,8 @@
 "set.secGeneral": "常规",
 "set.secUpdate": "更新",
 "set.secRpc": "Discord 动态",
-"set.secData": "数据与程序"
+"set.secData": "数据与程序",
+"sup.nav": "支持",
+"sup.t": "支持作者",
+"sup.d": "这个应用是免费的，由一个人利用业余时间开发。如果它为你节省了时间，请我喝杯咖啡就能帮助它继续发展。谢谢！♥"
 }

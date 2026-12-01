@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.30
+- Support the author: a ☕ Support button in the sidebar and a banner at the top of Settings with buycoffee.to, Ko-fi and Buy Me a Coffee – the link opens in your own browser. The same section is on the website and in the README, and GitHub shows a Sponsor button.
+
 ## 0.9.29
 - The snow lying on a tile moves with the tile at once – opening and closing the settings sections no longer leaves it hanging in the air or jumping.
 

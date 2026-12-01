@@ -469,5 +469,8 @@
 "set.secGeneral": "Allgemein",
 "set.secUpdate": "Updates",
 "set.secRpc": "Discord-Aktivität",
-"set.secData": "Daten und Programm"
+"set.secData": "Daten und Programm",
+"sup.nav": "Unterstützen",
+"sup.t": "Unterstütze den Entwickler",
+"sup.d": "Diese App ist kostenlos und wird von einer Person in der Freizeit entwickelt. Wenn sie dir Zeit spart, hilft ein Kaffee, sie weiterzuentwickeln. Danke! ♥"
 }

@@ -314,3 +314,68 @@ zh_CN: {
   foot: 'Loorek 与 Twitch 和 Kick 没有任何关联。MIT 许可证。',
 },
 };
+
+// The "Support the author" section: the same texts as the app (ui/lang sup.*).
+const SITE_SUP = {
+ "en": {
+  "supN": "Support",
+  "supT": "Support the author",
+  "supD": "This app is free and made by one person after hours. If it saves you time, a coffee helps keep it going. Thank you! ♥"
+ },
+ "pl": {
+  "supN": "Wesprzyj",
+  "supT": "Wesprzyj autora",
+  "supD": "Ta aplikacja jest darmowa i robię ją sam po godzinach. Jeśli oszczędza Ci czas, kawa pomaga ją dalej rozwijać. Dzięki! ♥"
+ },
+ "de": {
+  "supN": "Unterstützen",
+  "supT": "Unterstütze den Entwickler",
+  "supD": "Diese App ist kostenlos und wird von einer Person in der Freizeit entwickelt. Wenn sie dir Zeit spart, hilft ein Kaffee, sie weiterzuentwickeln. Danke! ♥"
+ },
+ "fr": {
+  "supN": "Soutenir",
+  "supT": "Soutenir l'auteur",
+  "supD": "Cette appli est gratuite et faite par une seule personne sur son temps libre. Si elle vous fait gagner du temps, un café aide à la faire vivre. Merci ! ♥"
+ },
+ "es": {
+  "supN": "Apoyar",
+  "supT": "Apoya al autor",
+  "supD": "Esta app es gratis y la hace una sola persona en su tiempo libre. Si te ahorra tiempo, un café ayuda a seguir desarrollándola. ¡Gracias! ♥"
+ },
+ "it": {
+  "supN": "Supporta",
+  "supT": "Supporta l'autore",
+  "supD": "Questa app è gratuita e la sviluppa una sola persona nel tempo libero. Se ti fa risparmiare tempo, un caffè aiuta a portarla avanti. Grazie! ♥"
+ },
+ "pt_BR": {
+  "supN": "Apoiar",
+  "supT": "Apoie o autor",
+  "supD": "Este app é gratuito e feito por uma pessoa só, nas horas vagas. Se ele te poupa tempo, um café ajuda a mantê-lo vivo. Obrigado! ♥"
+ },
+ "ru": {
+  "supN": "Поддержать",
+  "supT": "Поддержать автора",
+  "supD": "Это приложение бесплатное, его в свободное время делает один человек. Если оно экономит вам время, чашка кофе помогает развивать его дальше. Спасибо! ♥"
+ },
+ "uk": {
+  "supN": "Підтримати",
+  "supT": "Підтримати автора",
+  "supD": "Цей застосунок безкоштовний, його у вільний час робить одна людина. Якщо він заощаджує вам час, кава допомагає розвивати його далі. Дякую! ♥"
+ },
+ "tr": {
+  "supN": "Destekle",
+  "supT": "Geliştiriciyi destekle",
+  "supD": "Bu uygulama ücretsiz ve tek bir kişi tarafından boş zamanlarında yapılıyor. Sana zaman kazandırıyorsa, bir kahve geliştirmeye devam etmesine yardımcı olur. Teşekkürler! ♥"
+ },
+ "ja": {
+  "supN": "支援する",
+  "supT": "作者を支援",
+  "supD": "このアプリは無料で、ひとりが空き時間に作っています。役に立ったら、コーヒー1杯が開発を続ける力になります。ありがとう！♥"
+ },
+ "zh_CN": {
+  "supN": "支持",
+  "supT": "支持作者",
+  "supD": "这个应用是免费的，由一个人利用业余时间开发。如果它为你节省了时间，请我喝杯咖啡就能帮助它继续发展。谢谢！♥"
+ }
+};
+for (const c in SITE_SUP) Object.assign(SITE[c] || (SITE[c] = {}), SITE_SUP[c]);

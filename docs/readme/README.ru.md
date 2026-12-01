@@ -6,7 +6,8 @@
   <a href="https://github.com/Yasaiek/Loorek-Twitch-Kick-Points-Drops/releases/latest/download/Loorek.exe"><b>⬇ Скачать Loorek.exe</b></a> &nbsp;·&nbsp;
   <a href="https://yasaiek.github.io/Loorek-Twitch-Kick-Points-Drops/"><b>🌐 Сайт</b></a> &nbsp;·&nbsp;
   <a href="../../CHANGELOG.md">Список изменений</a> &nbsp;·&nbsp;
-  <a href="https://github.com/Yasaiek/Loorek-Twitch-Kick-Points-Drops/issues/new">Сообщить об ошибке</a>
+  <a href="https://github.com/Yasaiek/Loorek-Twitch-Kick-Points-Drops/issues/new">Сообщить об ошибке</a> &nbsp;·&nbsp;
+  <a href="#support">☕ Поддержать</a>
 </p>
 <p align="center"><img src="../img/demo.gif" alt="Loorek" width="860"></p>
 
@@ -74,6 +75,16 @@ GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H=windowsg
 - [fyne.io/systray](https://github.com/fyne-io/systray), [bogdanfinn/tls-client](https://github.com/bogdanfinn/tls-client)
 
 Нужно расширение для браузера? Смотрите [Dropomat](https://github.com/Yasaiek/Dropomat-Auto-Twitch-Drops).
+
+<h2 id="support">☕ Поддержать автора</h2>
+
+Это приложение бесплатное, его в свободное время делает один человек. Если оно экономит вам время, чашка кофе помогает развивать его дальше. Спасибо! ♥
+
+<p align="center">
+  <a href="https://buycoffee.to/yasai"><img src="https://buycoffee.to/btn/buycoffeeto-btn-primary.svg" alt="buycoffee.to" height="40"></a>&nbsp;
+  <a href="https://ko-fi.com/E1E411UW1V"><img src="https://storage.ko-fi.com/cdn/brandasset/v2/support_me_on_kofi_blue.png" alt="Ko-fi" height="40"></a>&nbsp;
+  <a href="https://buymeacoffee.com/qvhowcvxc3"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="40"></a>
+</p>
 
 ## Отказ от ответственности
 

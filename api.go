@@ -527,6 +527,13 @@ func (s *server) handleOp(req opReq) map[string]any {
 		if e.reopen != nil {
 			go e.reopen()
 		}
+	case "openLink": // a donation page from the Support banner
+		if u, ok := supportLinks[req.Name]; ok {
+			go openURL(u)
+			out["opened"] = true
+		} else {
+			out["ok"] = false
+		}
 	case "dataOpen":
 		openFolder(e.dir)
 	case "dataPick": // the system folder picker; the program's own folder is made inside the one picked

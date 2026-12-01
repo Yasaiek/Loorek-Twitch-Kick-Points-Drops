@@ -469,5 +469,8 @@
 "set.secGeneral": "General",
 "set.secUpdate": "Updates",
 "set.secRpc": "Discord activity",
-"set.secData": "Data and the program"
+"set.secData": "Data and the program",
+"sup.nav": "Support",
+"sup.t": "Support the author",
+"sup.d": "This app is free and made by one person after hours. If it saves you time, a coffee helps keep it going. Thank you! ♥"
 }
