@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.29
+- The snow lying on a tile moves with the tile at once – opening and closing the settings sections no longer leaves it hanging in the air or jumping.
+
 ## 0.9.28
 - Settings are sections that open and close – Account, General, Drops, Themes and atmosphere, Window look, Performance, Updates, Discord activity, Data and the program – each with its own icon and colour; the ones you open stay open.
 - The Steam-card effect leans the whole drop tile (picture and name) instead of the picture alone – in History, the campaigns and the "farming now" tile.

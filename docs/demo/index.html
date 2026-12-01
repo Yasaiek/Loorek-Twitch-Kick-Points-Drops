@@ -960,7 +960,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
   </div>
 </div>
 
-<script>window.LOOREK_VERSION = "0.9.28";</script>
+<script>window.LOOREK_VERSION = "0.9.29";</script>
 <script src="sim.js"></script>
 <script>
 const KEY = '__KEY__';
@@ -2220,11 +2220,12 @@ function scanLedges() {
     const r = n.getBoundingClientRect(); if (r.width < 60 || r.height < 20 || r.bottom < 0 || r.top > H || !n.offsetParent) continue;
     // keyed by where the tile sits (not the element: tiles are redrawn on every refresh)
     const tab = n.closest('.tab'), key = (tab ? tab.id : 'x') + ':' + Math.round(r.left / 4) + ':' + Math.round(r.width / 4) + ':' + Math.round((r.top + (mainEl && mainEl.contains(n) ? sc : 0)) / 6);
-    if (seen.has(key)) continue; seen.add(key);
-    let L = ledges.get(key); const cols = Math.max(2, Math.floor((r.width - 16) / COL));
-    if (!L) { L = { h: new Float32Array(cols) }; ledges.set(key, L); }
+    const k2 = n.__lk || (n.__lk = key); // a tile that moves (a section opening above it) keeps its snow
+    if (seen.has(k2)) continue; seen.add(k2);
+    let L = ledges.get(k2); const cols = Math.max(2, Math.floor((r.width - 16) / COL));
+    if (!L) { L = { h: new Float32Array(cols) }; ledges.set(k2, L); }
     if (L.h.length !== cols) { const o = L.h, h = new Float32Array(cols); for (let i = 0; i < cols; i++) h[i] = o[Math.floor(i * o.length / cols)]; L.h = h; }
-    L.x = r.left + 8; L.y = r.top; L.w = r.width - 16; L.seen = now;
+    L.x = r.left + 8; L.y = r.top; L.w = r.width - 16; L.seen = now; L.el = n;
   }
   for (const [k, L] of ledges) if (!seen.has(k)) { L.x = null; if (now - (L.seen || 0) > 120000) ledges.delete(k); }
 }
@@ -2262,6 +2263,13 @@ let lastT = 0, wxAt = 0, saveAt = 0;
 function step(now) {
   const dt = Math.min(.05, (now - lastT) / 1000 || .016); lastT = now;
   const wind = windNow(now), snowing = WANT.snow > 0, raining = WANT.rain > 0;
+  // the snow lies on its tile wherever the tile is now (sections open and close, lists move)
+  for (const L of ledges.values()) {
+    if (L.x == null || !L.el) continue;
+    if (!L.el.isConnected) { L.x = null; continue; }
+    const r = L.el.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > H) { L.x = null; continue; }
+    L.x = r.left + 8; L.y = r.top; L.w = r.width - 16;
+  }
   // keep the number of particles at what the weather wants
   const nf = wantN('snow', 95), nd = wantN('rain', 95), nl = wantN('leaves', 26), np = wantN('petals', 30), nb = WANT.summer ? Math.round(18 * WANT.summer) : 0;
   { const fill = !flakes.length; while (flakes.length < nf) flakes.push(newFlake(fill)); } if (flakes.length > nf) flakes.length = Math.max(nf, flakes.length - 2);
