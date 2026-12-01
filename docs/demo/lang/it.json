@@ -472,5 +472,7 @@
 "set.secData": "Dati e programma",
 "sup.nav": "Supporta",
 "sup.t": "Supporta l'autore",
-"sup.d": "Questa app è gratuita e la sviluppa una sola persona nel tempo libero. Se ti fa risparmiare tempo, un caffè aiuta a portarla avanti. Grazie! ♥"
+"sup.d": "Questa app è gratuita e la sviluppa una sola persona nel tempo libero. Se ti fa risparmiare tempo, un caffè aiuta a portarla avanti. Grazie! ♥",
+"perf.cof": "Animazione del caffè",
+"perf.cofHint": "Il caffè versato nel banner Supporta."
 }

@@ -472,5 +472,7 @@
 "set.secData": "Dane i program",
 "sup.nav": "Wesprzyj",
 "sup.t": "Wesprzyj autora",
-"sup.d": "Ta aplikacja jest darmowa i robię ją sam po godzinach. Jeśli oszczędza Ci czas, kawa pomaga ją dalej rozwijać. Dzięki! ♥"
+"sup.d": "Ta aplikacja jest darmowa i robię ją sam po godzinach. Jeśli oszczędza Ci czas, kawa pomaga ją dalej rozwijać. Dzięki! ♥",
+"perf.cof": "Animacja kawy",
+"perf.cofHint": "Nalewanie kawy w bannerze Wesprzyj."
 }

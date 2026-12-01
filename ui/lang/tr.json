@@ -472,5 +472,7 @@
 "set.secData": "Veriler ve program",
 "sup.nav": "Destekle",
 "sup.t": "Geliştiriciyi destekle",
-"sup.d": "Bu uygulama ücretsiz ve tek bir kişi tarafından boş zamanlarında yapılıyor. Sana zaman kazandırıyorsa, bir kahve geliştirmeye devam etmesine yardımcı olur. Teşekkürler! ♥"
+"sup.d": "Bu uygulama ücretsiz ve tek bir kişi tarafından boş zamanlarında yapılıyor. Sana zaman kazandırıyorsa, bir kahve geliştirmeye devam etmesine yardımcı olur. Teşekkürler! ♥",
+"perf.cof": "Kahve animasyonu",
+"perf.cofHint": "Destekle afişinde dökülen kahve."
 }

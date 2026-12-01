@@ -163,8 +163,33 @@ header a.supl { color: #ffc993; text-decoration: none; font-size: 14px; font-wei
 header a.supl:hover { transform: translateY(-1px); border-color: rgba(255,170,90,.6); background: linear-gradient(135deg, rgba(255,140,60,.26), rgba(255,90,140,.18)); }
 .support .supwrap { position: relative; overflow: hidden; text-align: center; padding: 42px 28px 38px; border-radius: 26px; border: 1px solid rgba(255,170,110,.26); background: linear-gradient(135deg, rgba(255,140,60,.13), rgba(255,80,140,.09) 55%, rgba(120,110,255,.09)), rgba(16,16,24,.6); }
 .support .supwrap::before { content: ""; position: absolute; left: 50%; top: -120px; width: 420px; height: 260px; transform: translateX(-50%); background: radial-gradient(ellipse, rgba(255,150,80,.25), transparent 70%); pointer-events: none; }
-.support .supcup { font-size: 46px; line-height: 1; display: inline-block; filter: drop-shadow(0 6px 16px rgba(255,140,60,.5)); animation: supFloat 4s ease-in-out infinite; }
-@keyframes supFloat { 50% { transform: translateY(-5px) rotate(-6deg); } }
+.support .supcup { width: 124px; height: 124px; display: block; margin: -14px auto -6px; filter: drop-shadow(0 8px 18px rgba(255,140,60,.4)); cursor: pointer; position: relative; }
+.cof { display: block; width: 100%; height: 100%; overflow: visible; }
+.cof .c-saucer, .cof .c-cup, .cof .c-ripple, .cof .c-steam, .cof .c-heart, .cof .c-spark { transform-box: fill-box; transform-origin: center; opacity: 0; }
+.cof .c-cup { transform-origin: 50% 100%; }
+.cof .c-steam { transform-origin: 50% 100%; }
+.cof .c-pour { stroke-dasharray: 60 60; stroke-dashoffset: 60; }
+.cof .c-fill { transform: translateY(14px); }
+.cof .c-swirl { opacity: 0; }
+.cof.play .c-saucer { animation: cSau .5s cubic-bezier(.2,1.5,.4,1) both; }
+.cof.play .c-cup { animation: cCup .6s cubic-bezier(.3,1.4,.5,1) .35s both; }
+.cof.play .c-pour { animation: cPour 1.35s ease-in-out .9s both; }
+.cof.play .c-fill { animation: cFill 1.25s cubic-bezier(.4,0,.3,1) 1.05s both; }
+.cof.play .c-ripple { animation: cRip .45s ease-out 1.15s 4; }
+.cof.play .c-swirl { animation: cSwF 2.8s cubic-bezier(.15,.7,.3,1) 1.4s both, cSwS 9s linear 4.2s infinite; }
+.cof.play .c-steam { animation: cSteam 2.7s ease-in-out 2s infinite; }
+.cof.play .c-heart { animation: cHeart 1.5s cubic-bezier(.2,1.4,.4,1) 2.3s both; }
+.cof.play .c-spark { animation: cSpark .9s ease-out both; }
+@keyframes cSau { from { opacity: 0; transform: scale(.2, .1); } to { opacity: 1; transform: none; } }
+@keyframes cCup { 0% { opacity: 0; transform: translateY(-26px) scale(.9); } 60% { opacity: 1; transform: translateY(2px) scale(1.05, .92); } 100% { opacity: 1; transform: none; } }
+@keyframes cPour { 0% { stroke-dashoffset: 60; } 22%, 78% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -60; } }
+@keyframes cFill { from { transform: translateY(14px); } to { transform: none; } }
+@keyframes cRip { from { opacity: .9; transform: scale(.3); } to { opacity: 0; transform: scale(2.6); } }
+@keyframes cSwF { from { opacity: 0; transform: rotate(0deg); } 30% { opacity: .85; } to { opacity: .85; transform: rotate(-720deg); } }
+@keyframes cSwS { from { opacity: .85; transform: rotate(0deg); } to { opacity: .85; transform: rotate(-360deg); } }
+@keyframes cSteam { 0% { opacity: 0; transform: translateY(6px) scale(.8, .6); } 30% { opacity: .75; } 70% { opacity: .35; } 100% { opacity: 0; transform: translateY(-14px) scale(1.15, 1.2) skewX(8deg); } }
+@keyframes cHeart { 0% { opacity: 0; transform: translateY(8px) scale(.2); } 35% { opacity: 1; transform: scale(1.25); } 70% { opacity: 1; transform: translateY(-6px) scale(1); } 100% { opacity: 0; transform: translateY(-18px) scale(.9); } }
+@keyframes cSpark { 0% { opacity: 0; transform: scale(0) rotate(0deg); } 40% { opacity: 1; transform: scale(1.25) rotate(45deg); } 100% { opacity: 0; transform: scale(.4) rotate(90deg); } }
 .support h2 { margin: 12px 0 8px; }
 .support p { max-width: 560px; margin: 0 auto; color: var(--sub); line-height: 1.6; }
 .support .supbtns { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 24px; position: relative; }
@@ -241,7 +266,7 @@ header a.supl:hover { transform: translateY(-1px); border-color: rgba(255,170,90
 
 <section id="support" class="support">
   <div class="supwrap">
-    <span class="supcup">☕</span>
+    <span class="supcup" id="supCup" title="☕"><svg class="cof" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="cofs-cup" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f3eee9"/><stop offset="1" stop-color="#cfc2b6"/></linearGradient><radialGradient id="cofs-brew" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#9a6038"/><stop offset=".65" stop-color="#5e341d"/><stop offset="1" stop-color="#3a1f11"/></radialGradient><clipPath id="cofs-rim"><ellipse cx="60" cy="58" rx="25" ry="6.2"/></clipPath></defs><g class="c-sparks" fill="#ffd27a"><path class="c-spark" style="animation-delay:2.05s" d="M16 77L17.3 80.7L21 82L17.3 83.3L16 87L14.7 83.3L11 82L14.7 80.7Z"/><path class="c-spark" style="animation-delay:2.15s" d="M104 74L105.3 78.7L110 80L105.3 81.3L104 86L102.7 81.3L98 80L102.7 78.7Z"/><path class="c-spark" style="animation-delay:2.25s" d="M24 36L25.3 38.7L28 40L25.3 41.3L24 44L22.7 41.3L20 40L22.7 38.7Z"/><path class="c-spark" style="animation-delay:2.35s" d="M100 41L101.3 44.7L105 46L101.3 47.3L100 51L98.7 47.3L95 46L98.7 44.7Z"/></g><g class="c-saucer"><ellipse cx="60" cy="99" rx="46" ry="10" fill="#d8ccc0"/><ellipse cx="60" cy="97" rx="46" ry="9" fill="#f7f2ec"/><ellipse cx="60" cy="96.5" rx="23" ry="4.6" fill="#e2d6ca"/></g><g class="c-cup"><path d="M85 64c13-3 15 15 1 19" fill="none" stroke="#e9e0d7" stroke-width="6" stroke-linecap="round"/><path d="M33 58C33 81 41 95 60 95S87 81 87 58Z" fill="url(#cofs-cup)"/><ellipse cx="60" cy="58" rx="27" ry="7" fill="#fdfbf8"/><ellipse cx="60" cy="58" rx="25" ry="6.2" fill="#d6c8bb"/><g clip-path="url(#cofs-rim)"><g class="c-fill"><ellipse cx="60" cy="59" rx="25" ry="6.2" fill="url(#cofs-brew)"/><g transform="translate(60 59) scale(1 .25)"><g class="c-swirl" fill="none" stroke="#d6a873" stroke-linecap="round"><path d="M0 0c4-2 8 2 7 7s-8 9-14 6-9-11-5-17 13-9 19-5 11 13 7 20" stroke-width="2.6"/><path d="M2 -3c-5 0-8 5-5 9" stroke-width="2" opacity=".7"/></g></g><ellipse class="c-ripple" cx="60" cy="59" rx="6" ry="1.6" fill="none" stroke="#e0b383" stroke-width="1.2"/></g></g><ellipse cx="60" cy="58" rx="27" ry="7" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1"/><path d="M38 66c1 10 5 18 11 22" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/></g><path class="c-pour" d="M60 2V60" stroke="#6e4024" stroke-width="5" stroke-linecap="round"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path class="c-steam" d="M49 46c-5-6 5-9 0-16s4-10 0-14"/><path class="c-steam" style="animation-delay:2.6s" d="M60 44c-5-6 5-10 0-18s4-10 0-15"/><path class="c-steam" style="animation-delay:3.2s" d="M71 46c-5-6 5-9 0-16s4-10 0-14"/></g><path class="c-heart" d="M92 40C82 33 85 26 89.5 28.5 91 29.3 92 31 92 31S93 29.3 94.5 28.5C99 26 102 33 92 40Z" fill="#ff6b8a"/></svg></span>
     <h2 data-i="supT">Support the author</h2>
     <p data-i="supD">This app is free and made by one person after hours. If it saves you time, a coffee helps keep it going. Thank you! ♥</p>
     <div class="supbtns">
@@ -411,5 +436,15 @@ fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=100').then((r
 }).catch(() => {});
 </script>
 <script src="fx.js"></script>
+<script>
+// the coffee in "Support the author": pours when it scrolls into view, and again on hover
+function cofPlay(w) {
+  const svg = w.querySelector('svg'); let busy = 0;
+  const play = () => { if (busy) return; busy = 1; setTimeout(() => { busy = 0; }, 3600); svg.classList.remove('play'); svg.getBoundingClientRect(); svg.classList.add('play'); };
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) play(); }), { threshold: .4 }).observe(svg); else play();
+  w.addEventListener('mouseenter', play);
+}
+cofPlay(document.getElementById('supCup'));
+</script>
 </body>
 </html>

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.31
+- The coffee in the Support banner is animated: the saucer appears, the cup lands on it, coffee is poured in, the crema swirls and steam rises, with a few sparkles and a heart. It plays when the banner comes into view and again on hover; Settings → Performance → "Coffee animation" turns it off (the coffee then just stands there). The same coffee is on the website.
+
 ## 0.9.30
 - Support the author: a ☕ Support button in the sidebar and a banner at the top of Settings with buycoffee.to, Ko-fi and Buy Me a Coffee – the link opens in your own browser. The same section is on the website and in the README, and GitHub shows a Sponsor button.
 

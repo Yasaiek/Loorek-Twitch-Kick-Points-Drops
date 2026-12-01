@@ -472,5 +472,7 @@
 "set.secData": "Datos y programa",
 "sup.nav": "Apoyar",
 "sup.t": "Apoya al autor",
-"sup.d": "Esta app es gratis y la hace una sola persona en su tiempo libre. Si te ahorra tiempo, un café ayuda a seguir desarrollándola. ¡Gracias! ♥"
+"sup.d": "Esta app es gratis y la hace una sola persona en su tiempo libre. Si te ahorra tiempo, un café ayuda a seguir desarrollándola. ¡Gracias! ♥",
+"perf.cof": "Animación del café",
+"perf.cofHint": "El café que se sirve en el banner de Apoyar."
 }
