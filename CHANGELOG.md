@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.33
+- Windows notifications now really appear. Before, only the chime played: the notification data handed to Windows had one field too many, so the title and options landed in the wrong place and Windows dropped the notification silently.
+
 ## 0.9.32
 - **Windows notifications** with Loorek's own short chime: a drop is earned but the game account is not linked yet (click to link it), new drops for a tracked game, and updates (a new version, or Loorek has just updated itself). Settings → Notifications switches each of them, and the sound, on or off, and can send a test.
 - Drops of a game whose account is not linked to Twitch are now watched too: Twitch keeps the progress, and Loorek claims the reward once the account is linked. If Twitch does not count the watching at all, the game is left alone for a few hours as before.
