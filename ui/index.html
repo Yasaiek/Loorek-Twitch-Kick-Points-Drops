@@ -2256,7 +2256,11 @@ function drawSky(now) {
 
 // ---------- the weather ----------
 const COL = 3;           // the piles are kept in 3 px columns
-let ground = new Float32Array(1), water = 0, wave = new Float32Array(1), wvel = new Float32Array(1), leafH = new Float32Array(1);
+let ground = new Float32Array(1), water = 0, wave = new Float32Array(1), wvel = new Float32Array(1), leafH = new Float32Array(1), wacc = 0;
+// pushes the puddle's surface around column i, spread over a few columns: a push on one column alone sets
+// neighbours swinging against each other, which shows as a saw of sharp spikes
+const WPOKE = [.12, .35, .7, 1, .7, .35, .12];
+function wpoke(i, v) { for (let k = 0; k < WPOKE.length; k++) { const j = i + k - 3; if (j > 0 && j < wvel.length - 1) wvel[j] += v * WPOKE[k]; } }
 function resample(w) {
   const n = Math.ceil(w / COL) + 2, re = (a) => { const b = new Float32Array(n); for (let i = 0; i < n; i++) b[i] = a[Math.min(a.length - 1, Math.floor(i * a.length / n))] || 0; return b; };
   ground = re(ground); leafH = re(leafH); wave = new Float32Array(n); wvel = new Float32Array(n);
@@ -2335,7 +2339,7 @@ function rake(dt) {
     for (let i = Math.max(0, c - 5); i <= Math.min(L.h.length - 1, c + 5); i++) { const take = L.h[i] * Math.min(1, f * .8); if (take > .05) { L.h[i] -= take; powder(L.x + i * COL, L.y - 2, mouse.vx * .2, -rnd(20, 90), take > 1.5 ? 2 : 1, '235,242,255'); } }
   }
   // the puddle: the pointer makes waves
-  if (water > .5 && mouse.y > H - water - 16) { for (let i = Math.max(1, i0 - 3); i <= Math.min(wave.length - 2, i0 + 3); i++) wvel[i] += dir * f * 1.2 * (i - i0 === 0 ? 1 : .5); if (sp > 500 && Math.random() < .5) powder(mouse.x, H - water, mouse.vx * .3, -rnd(80, 200), 2, '150,200,255'); }
+  if (water > .5 && mouse.y > H - water - 16) { wpoke(i0, dir * f * .45); if (sp > 500 && Math.random() < .5) powder(mouse.x, H - water, mouse.vx * .3, -rnd(80, 200), 2, '150,200,255'); }
 }
 let lastT = 0, wxAt = 0, saveAt = 0;
 function step(now) {
@@ -2370,12 +2374,23 @@ function step(now) {
   for (let i = drops.length - 1; i >= 0; i--) {
     const d = drops[i], py = d.y; d.y += d.v * dt; d.x += wind * 2.2 * dt; let hit = false;
     if (d.z > .45) for (const L of ledges.values()) if (L.x != null && d.x > L.x && d.x < L.x + L.w && d.y >= L.y && py < L.y) { if (Math.random() < .3) powder(d.x, L.y - 1, rnd(-25, 25), -rnd(30, 80), 1, '190,215,255'); hit = true; break; }
-    if (!hit && d.y >= H - water - (1 - d.z) * 26) { hit = true; const sy = H - water - (1 - d.z) * 26; if (d.z > .55) { if (AMB.pile) { water = Math.min(MAXW, water + .0013); if (water > .5) wvel[gIdx(d.x)] -= .7; } if (ripples.length < 60) ripples.push({ x: d.x, y: sy, r: 1, m: 6 + d.z * 8, life: 1 }); if (Math.random() < .25) powder(d.x, sy - 1, rnd(-25, 25), -rnd(40, 90), 1, '190,215,255'); } }
+    if (!hit && d.y >= H - water - (1 - d.z) * 26) { hit = true; const sy = H - water - (1 - d.z) * 26; if (d.z > .55) { if (AMB.pile) { water = Math.min(MAXW, water + .0013); if (water > .5) wpoke(gIdx(d.x), -.12); } if (ripples.length < 60) ripples.push({ x: d.x, y: sy, r: 1, m: 6 + d.z * 8, life: 1 }); if (Math.random() < .25) powder(d.x, sy - 1, rnd(-25, 25), -rnd(40, 90), 1, '190,215,255'); } }
     if (hit) { if (drops.length > nd) drops.splice(i, 1); else drops[i] = newDrop(false); }
   }
   for (let i = ripples.length - 1; i >= 0; i--) { const r = ripples[i]; r.r += (r.m - r.r) * dt * 6; r.life -= dt * 2.2; if (r.life <= 0) ripples.splice(i, 1); }
   // the puddle's waves
-  if (water > .3) { for (let i = 1; i < wave.length - 1; i++) wvel[i] += (wave[i - 1] + wave[i + 1] - 2 * wave[i]) * .45 - wave[i] * .03; for (let i = 0; i < wave.length; i++) { wvel[i] *= .975; wave[i] = Math.max(-water, Math.min(6, wave[i] + wvel[i] * dt * 30)); } }
+  // Fixed 60 steps a second, so the water calms the same way at any frame rate; a soft spring, firm damping
+  // and a little smoothing keep the surface a gentle swell instead of a jagged saw.
+  if (water > .3) {
+    wacc = Math.min(wacc + dt, .1);
+    const n = wave.length;
+    while (wacc >= 1 / 60) {
+      wacc -= 1 / 60;
+      for (let i = 1; i < n - 1; i++) wvel[i] += (wave[i - 1] + wave[i + 1] - 2 * wave[i]) * .2 - wave[i] * .015;
+      for (let i = 0; i < n; i++) { wvel[i] *= .965; wave[i] = Math.max(-water, Math.min(3, wave[i] + wvel[i] * .5)); }
+      for (let i = 1; i < n - 1; i++) wave[i] += (wave[i - 1] + wave[i + 1] - 2 * wave[i]) * .06;
+    }
+  }
   if (!raining && water > 0) water = Math.max(0, water - dt * .02); // it dries out slowly
   // leaves and petals: they flutter, land, pile up, and fly when raked
   for (let i = leaves.length - 1; i >= 0; i--) {
@@ -2447,8 +2462,10 @@ function drawWx(now) {
   // the puddle
   if (water > .3) {
     const g = ctx.createLinearGradient(0, H - water - 4, 0, H); g.addColorStop(0, 'rgba(120,175,255,.34)'); g.addColorStop(1, 'rgba(40,90,190,.5)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, H); for (let i = 0; i < wave.length; i++) ctx.lineTo(i * COL, H - water - wave[i]); ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = 'rgba(200,228,255,.6)'; ctx.beginPath(); for (let i = 0; i < wave.length; i++) i ? ctx.lineTo(i * COL, H - water - wave[i]) : ctx.moveTo(0, H - water - wave[0]); ctx.stroke();
+    // the surface is drawn as a smooth curve through the columns, not as straight segments with corners
+    const surf = () => { const y = (i) => H - water - wave[i]; ctx.lineTo(0, y(0)); for (let i = 1; i < wave.length - 1; i++) ctx.quadraticCurveTo(i * COL, y(i), (i + .5) * COL, (y(i) + y(i + 1)) / 2); ctx.lineTo((wave.length - 1) * COL, y(wave.length - 1)); };
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, H); surf(); ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(200,228,255,.6)'; ctx.beginPath(); ctx.moveTo(0, H - water - wave[0]); surf(); ctx.stroke();
   }
   // leaves and petals (lying and in the air)
   for (const arr of [settled, leaves]) for (const l of arr) {

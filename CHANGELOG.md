@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.36
+- The rain puddle at the bottom of the panel is calm: raindrops make gentle swells instead of a jagged saw of spikes, it settles the same way at any frame rate, and its surface is drawn as a smooth curve.
+
 ## 0.9.35
 - A new, softer notification sound: two gentle rising notes, much quieter than before.
 
