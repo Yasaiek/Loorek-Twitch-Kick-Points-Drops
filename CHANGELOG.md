@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.32
+- **Windows notifications** with Loorek's own short chime: a drop is earned but the game account is not linked yet (click to link it), new drops for a tracked game, and updates (a new version, or Loorek has just updated itself). Settings → Notifications switches each of them, and the sound, on or off, and can send a test.
+- Drops of a game whose account is not linked to Twitch are now watched too: Twitch keeps the progress, and Loorek claims the reward once the account is linked. If Twitch does not count the watching at all, the game is left alone for a few hours as before.
+- Twitch reward campaigns that come in several parts under one name (Pokémon Holiday Collection) are shown as one campaign with all their rewards, and rows with the same name no longer swap places between refreshes.
+- Scrolling with the mouse wheel glides smoothly (off together with Animations in Performance), and the snow on tiles no longer recalculates on every scroll event.
+
 ## 0.9.31
 - The coffee in the Support banner is animated: the saucer appears, the cup lands on it, coffee is poured in, the crema swirls and steam rises, with a few sparkles and a heart. It plays when the banner comes into view and again on hover; Settings → Performance → "Coffee animation" turns it off (the coffee then just stands there). The same coffee is on the website.
 

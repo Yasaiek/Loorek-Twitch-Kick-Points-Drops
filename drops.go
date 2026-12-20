@@ -25,6 +25,7 @@ type Drop struct {
 	Done     int       // reward campaigns, daily rewards: days already collected
 	Until    time.Time // reward campaigns, daily rewards: today's round has to be finished by then
 	Next     time.Time // reward campaigns: this round is done, the next one opens then
+	part     string    // reward campaigns joined from several parts: the part (Twitch's campaign id) it belongs to
 }
 
 type ACL struct{ ID, Login, Name string }
@@ -41,6 +42,7 @@ type Campaign struct {
 	Drops    []*Drop
 	Quest    bool      // one of Twitch's own reward campaigns (see quests.go)
 	Cats     []GameRef // reward campaigns that count in several categories: all of them (Game is then the campaign itself)
+	parts    []string  // reward campaigns joined from several parts (see mergeQuests): Twitch's ids of the parts
 }
 
 type farm struct {
@@ -99,9 +101,12 @@ func (c *Campaign) drop(id string) *Drop {
 	return nil
 }
 
-// earnable lists the drops that can make progress right now.
+// earnable lists the drops that can make progress right now. A campaign whose game account is not linked
+// is watched too: Twitch keeps the progress, and the reward waits in the inventory until the account is
+// linked (the user is told when one is ready, see notifyUnlinked). If Twitch does not count it at all,
+// the stall rule below leaves the game alone for a few hours.
 func (c *Campaign) earnable(now time.Time) []*Drop {
-	if !c.active(now) || !c.Linked {
+	if !c.active(now) { // an unlinked game account still earns: only claiming waits for the link (claimDrops)
 		return nil
 	}
 	var out []*Drop
@@ -336,6 +341,7 @@ func (e *Engine) fetchDrops(now time.Time) bool {
 	e.mu.Lock()
 	for _, q := range quests {
 		e.tellDays(e.drops.camps[q.ID], q, now)
+		e.questRefs(q)
 		camps[q.ID] = q
 	}
 	first := e.drops.fetchedAt.IsZero()
@@ -390,7 +396,7 @@ func (e *Engine) claimDrops(now time.Time) {
 	for _, j := range jobs {
 		id := j.d.ClaimID
 		if id == "" {
-			id = uid + "#" + j.c.ID + "#" + j.d.ID
+			id = uid + "#" + firstNonEmpty(j.d.part, j.c.ID) + "#" + j.d.ID
 		}
 		data, err := e.c.gqlOne("DropsPage_ClaimDropRewards", map[string]any{"input": map[string]any{"dropInstanceID": id}})
 		status := str(dig(data, "claimDropRewards", "status"))
@@ -459,8 +465,10 @@ func (e *Engine) gameStatus(g GameRef, now time.Time) string {
 			switch {
 			case d.Claimed:
 				claimed++
-			case d.Cur >= d.Req:
+			case d.Cur >= d.Req && c.Linked:
 				toClaim++
+			case d.Cur >= d.Req: // earned, but it can only be claimed once the game account is linked
+				unlinked = true
 			default:
 				if !c.Linked {
 					unlinked = true
@@ -479,6 +487,22 @@ func (e *Engine) gameStatus(g GameRef, now time.Time) string {
 		return "nolink"
 	}
 	return "blocked"
+}
+
+// gameUnlinked: every running campaign of the game with something left to earn waits for the game account
+// to be linked. Call with e.mu held.
+func (e *Engine) gameUnlinked(g GameRef, now time.Time) bool {
+	any := false
+	for _, c := range e.gameCamps(g, now) {
+		if len(c.earnable(now)) == 0 {
+			continue
+		}
+		if c.Linked {
+			return false
+		}
+		any = true
+	}
+	return any
 }
 
 // candidates: queue first, then tracked games. Call with e.mu held.
@@ -506,6 +530,9 @@ func (e *Engine) dropsStep(now time.Time) {
 	e.mu.Unlock()
 	if need {
 		ok := e.fetchDrops(now)
+		if ok {
+			go e.notifyDrops(now)
+		}
 		e.mu.Lock()
 		e.drops.force = false
 		switch {
@@ -591,7 +618,7 @@ func (e *Engine) dropsStep(now time.Time) {
 			e.log.Warn("L.solo", cur.game.Name)
 		case now.Sub(cur.lastProg) > e.stallLimit(cur):
 			e.drops.stalls[cur.game.ID]++
-			if !cur.quest.IsZero() && e.drops.stalls[cur.game.ID] >= 2 {
+			if (!cur.quest.IsZero() || e.gameUnlinked(cur.game, now)) && e.drops.stalls[cur.game.ID] >= 2 {
 				// A reward campaign that does not move on two streams in a row: Twitch wants something that
 				// watching alone does not give. Leave it for a few hours instead of watching for nothing.
 				e.log.Warn("L.stuck", cur.game.Name, stuckHours)
@@ -656,6 +683,7 @@ func (e *Engine) pollQuests(f *farm, now time.Time) {
 	defer e.mu.Unlock()
 	for _, q := range quests {
 		e.tellDays(e.drops.camps[q.ID], q, now)
+		e.questRefs(q)
 		e.drops.camps[q.ID] = q
 		for _, d := range q.Drops {
 			if !d.Claimed && d.HasSelf && d.Req > 0 && d.Cur >= d.Req && now.Add(iv(5*time.Second)).Before(e.drops.nextFetch) {
@@ -674,6 +702,40 @@ func (e *Engine) pollQuests(f *farm, now time.Time) {
 		delete(e.drops.stalls, f.game.ID)
 	}
 	f.total = total
+	go e.notifyDrops(now)
+}
+
+// questRefs moves queue and tracking entries made for one part of a reward campaign that is now joined
+// with its other parts (mergeQuests) to the joined campaign. Call with e.mu held.
+func (e *Engine) questRefs(q *Campaign) {
+	if len(q.parts) == 0 {
+		return
+	}
+	old := map[string]bool{}
+	for _, id := range q.parts {
+		old["quest-"+id] = true
+	}
+	fix := func(list []GameRef) ([]GameRef, bool) {
+		var out []GameRef
+		changed, have := false, false
+		for _, g := range list {
+			if old[g.ID] || sameGame(g, q.Game) {
+				changed = changed || old[g.ID]
+				if have {
+					continue // the parts were queued one by one: one entry is enough now
+				}
+				have, g = true, q.Game
+			}
+			out = append(out, g)
+		}
+		return out, changed
+	}
+	q1, c1 := fix(e.set.Queue)
+	t1, c2 := fix(e.set.Tracked)
+	if c1 || c2 {
+		e.set.Queue, e.set.Tracked = q1, t1
+		e.saveSettings()
+	}
 }
 
 // tellDays writes to the journal when a day of a daily reward has been collected. Call with e.mu held.

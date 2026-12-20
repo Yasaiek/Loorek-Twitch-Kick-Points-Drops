@@ -9,6 +9,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"syscall"
 	"time"
 	"unsafe"
@@ -20,6 +21,17 @@ import (
 //go:embed assets/icon.ico
 var iconICO []byte
 
+//go:embed assets/chime.wav
+var chimeWAV []byte
+
+var pPlaySound = windows.NewLazySystemDLL("winmm.dll").NewProc("PlaySoundW")
+
+// playChime plays Loorek's notification sound (the notification itself is shown without Windows' own).
+func playChime() {
+	const SND_ASYNC, SND_NODEFAULT, SND_MEMORY = 0x1, 0x2, 0x4
+	pPlaySound.Call(uintptr(unsafe.Pointer(&chimeWAV[0])), 0, SND_ASYNC|SND_NODEFAULT|SND_MEMORY)
+}
+
 // runTray puts the icon next to the clock and blocks until the user quits.
 func runTray(e *Engine, a trayActions) {
 	darkMenus()
@@ -28,6 +40,21 @@ func runTray(e *Engine, a trayActions) {
 		systray.SetTitle(appName)
 		systray.SetTooltip(appName)
 		systray.SetOnTapped(a.Open)
+		var clickURL atomic.Value // what the last notification opens when clicked ("" = the panel)
+		clickURL.Store("")
+		systray.SetOnNotificationClick(func() {
+			if u, _ := clickURL.Load().(string); u != "" {
+				openURL(u)
+			} else {
+				a.Open()
+			}
+		})
+		showToast = func(title, body string, sound bool, url string) {
+			clickURL.Store(url)
+			if systray.ShowNotification(title, body, sound) == nil && sound {
+				playChime()
+			}
+		}
 
 		head := systray.AddMenuItem(appName+" "+version, "")
 		head.SetIcon(iconICO)

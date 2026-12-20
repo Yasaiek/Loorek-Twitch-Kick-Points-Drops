@@ -164,6 +164,8 @@ func (e *Engine) updateCheck(install bool) {
 	e.mu.Unlock()
 	if state == "available" && (auto || install) {
 		e.updateApply()
+	} else if state == "available" && prev != "available" && prev != "downloading" {
+		e.notify("update", tr("ntf.updT"), fill(tr("ntf.updB"), "v", info.Version), "")
 	}
 }
 

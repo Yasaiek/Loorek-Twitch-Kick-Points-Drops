@@ -199,8 +199,12 @@ func (e *Engine) view() map[string]any {
 		}
 		list = append(list, row)
 	}
-	sort.Slice(list, func(i, j int) bool {
-		return strings.ToLower(list[i]["name"].(string)) < strings.ToLower(list[j]["name"].(string))
+	sort.SliceStable(list, func(i, j int) bool { // the same order on every reading: rows never swap places
+		a, b := strings.ToLower(list[i]["name"].(string)), strings.ToLower(list[j]["name"].(string))
+		if a != b {
+			return a < b
+		}
+		return fmt.Sprint(list[i]["id"]) < fmt.Sprint(list[j]["id"])
 	})
 
 	queue := []map[string]any{}
@@ -247,7 +251,9 @@ func (e *Engine) view() map[string]any {
 			"rotateMin": e.set.RotateMin, "stallMin": e.set.StallMin, "autostart": e.set.Autostart, "openOnStart": e.set.OpenOnStart,
 			"kickOn": e.set.KickOn, "kickMax": e.set.KickMax, "autoUpdate": e.set.AutoUpdate, "stats": e.set.Stats, "lang": e.set.Lang,
 			"rpcOn": e.set.Discord.On, "rpcDrop": e.set.Discord.Drop, "rpcQueue": e.set.Discord.Queue, "rpcTracked": e.set.Discord.Tracked,
-			"rpcPoints": e.set.Discord.Points, "rpcBtn": e.set.Discord.Button},
+			"rpcPoints": e.set.Discord.Points, "rpcBtn": e.set.Discord.Button,
+			"ntOn": e.set.Notify.On, "ntSound": e.set.Notify.Sound, "ntLink": e.set.Notify.Link, "ntNew": e.set.Notify.NewDrops, "ntUpdate": e.set.Notify.Update},
+		"notify": showToast != nil,
 		"rpc":    map[string]any{"state": e.rpcState, "ready": firstNonEmpty(e.set.Discord.AppID, discordAppID) != "", "err": e.rpcErr},
 		"points": map[string]any{"channels": chans, "earned": earned, "claims": claims, "watching": watching},
 		"chat":   map[string]any{"state": chatState, "joined": chatJoined},
@@ -476,6 +482,16 @@ func (s *server) handleOp(req opReq) map[string]any {
 				e.set.Discord.Points = boolean(v)
 			case "rpcBtn":
 				e.set.Discord.Button = boolean(v)
+			case "ntOn":
+				e.set.Notify.On = boolean(v)
+			case "ntSound":
+				e.set.Notify.Sound = boolean(v)
+			case "ntLink":
+				e.set.Notify.Link = boolean(v)
+			case "ntNew":
+				e.set.Notify.NewDrops = boolean(v)
+			case "ntUpdate":
+				e.set.Notify.Update = boolean(v)
 			case "autoUpdate":
 				e.set.AutoUpdate = boolean(v)
 			case "stats":
@@ -527,6 +543,8 @@ func (s *server) handleOp(req opReq) map[string]any {
 		if e.reopen != nil {
 			go e.reopen()
 		}
+	case "ntTest": // Settings → Notifications: show one now
+		go e.notify("test", tr("ntf.testT"), tr("ntf.testB"), "")
 	case "openLink": // a donation page from the Support banner
 		if u, ok := supportLinks[req.Name]; ok {
 			go openURL(u)

@@ -215,8 +215,8 @@ input[type=number] { width: 70px; text-align: center; }
 .dcard .pips { justify-content: flex-start; margin: 4px 0 2px; }
 .rw.lock { min-width: 0; padding: 0; border: 0; background: none; opacity: .5; position: relative; } .rw.lock .dimg { width: 38px; height: 38px; margin: 0; filter: grayscale(1); }
 .rw.lock::after { content: "🔒"; position: absolute; right: -3px; bottom: -4px; font-size: 11px; }
-#rpcMore { transition: opacity .2s; } #rpcMore.off { opacity: .45; }
-#rpcCard > .row { padding-bottom: 10px; } #rpcMore > .row:first-child { border-top: 1px solid var(--line); padding-top: 10px; }
+#rpcMore, #ntMore { transition: opacity .2s; } #rpcMore.off, #ntMore.off { opacity: .45; }
+#rpcCard > .row, #ntCard > .row { padding-bottom: 10px; } #rpcMore > .row:first-child, #ntMore > .row:first-child { border-top: 1px solid var(--line); padding-top: 10px; }
 #rpcNote.ok { color: var(--ok); } #rpcNote.bad { color: var(--warn); }
 .icon svg, .ib svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; display: block; }
 .btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -2px; margin-right: 6px; }
@@ -958,6 +958,16 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
       <label class="row"><span><span data-i="upd.auto"></span><small data-i="upd.autoHint"></small></span><input type="checkbox" class="sw" data-set="autoUpdate"></label>
       <label class="row" id="statsRow" hidden><span><span data-i="set.stats"></span><small data-i="set.statsHint"></small></span><input type="checkbox" class="sw" data-set="stats"></label>
     </div>
+    <div class="card" id="ntCard">
+      <label class="row"><span><span data-i="nt.on"></span><small data-i="nt.onHint"></small></span><input type="checkbox" class="sw" data-set="ntOn"></label>
+      <div id="ntMore">
+        <label class="row"><span><span data-i="nt.sound"></span><small data-i="nt.soundHint"></small></span><input type="checkbox" class="sw" data-set="ntSound"></label>
+        <label class="row"><span><span data-i="nt.link"></span><small data-i="nt.linkHint"></small></span><input type="checkbox" class="sw" data-set="ntLink"></label>
+        <label class="row"><span><span data-i="nt.new"></span><small data-i="nt.newHint"></small></span><input type="checkbox" class="sw" data-set="ntNew"></label>
+        <label class="row"><span><span data-i="nt.upd"></span><small data-i="nt.updHint"></small></span><input type="checkbox" class="sw" data-set="ntUpdate"></label>
+        <div class="row"><span><span data-i="nt.test"></span><small data-i="nt.testHint"></small></span><button class="btn small" id="ntTest" data-i="nt.testBtn"></button></div>
+      </div>
+    </div>
     <div class="card" id="rpcCard">
       <label class="row"><span><i class="svc" data-svc="discord"></i><span data-i="set.rpc"></span><small id="rpcNote"></small></span><input type="checkbox" class="sw" data-set="rpcOn"></label>
       <div id="rpcMore">
@@ -1441,6 +1451,7 @@ function render() {
     note.textContent = on && rpc.state && rpc.state !== 'off' ? tr('rpc.st.' + rpc.state) + (rpc.err && (rpc.state === 'refused' || rpc.state === 'badid') ? ' – ' + rpc.err : '') : tr('set.rpcHint');
     note.className = !on ? '' : rpc.state === 'ok' ? 'ok' : 'bad';
     $('rpcMore').classList.toggle('off', !on);
+    $('ntMore').classList.toggle('off', !s.settings.ntOn);
     $('rpcCard').hidden = !rpc.ready; // a build without Loorek's Discord application has nothing to show
   }
   if (!pending) document.querySelectorAll('[data-set]').forEach((inp) => { const v = s.settings[inp.dataset.set]; if (inp.type === 'checkbox') inp.checked = !!v; else if (document.activeElement !== inp) inp.value = v; });
@@ -1613,6 +1624,9 @@ function render() {
     const ref = { id: g.id, slug: g.slug, name: g.name, art: g.art };
     del.onclick = () => op({ op: tracked ? 'trackToggle' : 'queueToggle', game: ref });
     top.append(tracked ? el('span', 'pos star', '★') : el('span', 'pos', i + 1), art(g.art), txt, pill);
+    if (g.link && g.status !== 'nolink') { // watched anyway; the reward waits for the link
+      const lk = el('a', 'pill bad', tr('stt.nolink')); lk.href = g.link; lk.target = '_blank'; lk.title = tr('q.linkTip'); pill.before(lk);
+    }
     it.append(top);
     if (active.length) { // campaigns and rewards stay folded until the row is clicked
       const body = el('div', 'body'); const liveDrop = g.farming ? liveDropOf(active, cur) : '';
@@ -2057,6 +2071,9 @@ $('logout').onclick = () => op({ op: 'logout' });
 mountLang($('langSet'));
 mountLang($('langGate'));
 // "Check now": the check takes a moment; the button shows that it runs and what came out
+$('ntTest').onclick = () => {
+  const b = $('ntTest'); b.disabled = true; op({ op: 'ntTest' }); setTimeout(() => { b.disabled = false; }, 2500);
+};
 $('updCheck').onclick = async () => {
   const b = $('updCheck'), t0 = Date.now(), key = 'upd.check', wait = (ms) => new Promise((r) => setTimeout(r, ms));
   b.disabled = true; b.dataset.i = 'upd.checking'; b.textContent = tr('upd.checking');
@@ -2289,7 +2306,8 @@ function scanLedges() {
   }
   for (const [k, L] of ledges) if (!seen.has(k)) { L.x = null; if (now - (L.seen || 0) > 120000) ledges.delete(k); }
 }
-setInterval(scanLedges, 300); addEventListener('scroll', scanLedges, true);
+setInterval(scanLedges, 300);
+{ let ledgeRaf = 0; addEventListener('scroll', () => { if (!ledgeRaf) ledgeRaf = requestAnimationFrame(() => { ledgeRaf = 0; scanLedges(); }); }, { capture: true, passive: true }); } // once per frame, not per scroll event
 const ledgeMax = (L, i) => 6.5 * Math.min(1, (i + 1) / 4, (L.h.length - i) / 4);
 function powder(x, y, vx, vy, n, col) { for (let i = 0; i < n && bits.length < 260; i++) bits.push({ x, y, vx: vx + rnd(-40, 40), vy: vy + rnd(-80, 10), r: rnd(.8, 1.8), c: col, life: 1 }); }
 const KER = [.08, .17, .5, .17, .08];
@@ -2600,6 +2618,32 @@ function supModal() {
   x.onclick = shut; m.onclick = (e) => { if (e.target === m) shut(); };
   document.addEventListener('keydown', key);
 }
+// ---- smooth wheel scrolling: a wheel notch glides the list instead of jumping it (off with Animations) ----
+(() => {
+  const runs = new Map(); // element -> { target, pos, last, raf }
+  const canScroll = (n, dy) => { const cs = getComputedStyle(n).overflowY; if (cs !== 'auto' && cs !== 'scroll') return false; if (n.scrollHeight <= n.clientHeight + 1) return false; return dy < 0 ? n.scrollTop > 0 : n.scrollTop + n.clientHeight < n.scrollHeight - 1; };
+  const scroller = (t, dy) => { for (let n = t; n && n !== document.documentElement; n = n.parentElement) if (n.nodeType === 1 && canScroll(n, dy)) return n; return null; };
+  const step = (el, R) => (now) => {
+    const dt = Math.min(64, now - R.last); R.last = now;
+    R.pos += (R.target - R.pos) * (1 - Math.exp(-dt / 85));
+    if (Math.abs(R.target - R.pos) < .5) R.pos = R.target;
+    el.scrollTop = R.pos; R.set = el.scrollTop;
+    if (R.pos !== R.target) R.raf = requestAnimationFrame(step(el, R)); else runs.delete(el);
+  };
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey || !PERF.anim || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
+    // a touchpad already sends a smooth stream of small steps: leave it to the browser
+    if (e.deltaMode === 0 && Math.abs(e.deltaY) < 40) return;
+    const el = scroller(e.target, e.deltaY); if (!el) return;
+    e.preventDefault();
+    const dy = e.deltaY * (e.deltaMode === 1 ? 36 : e.deltaMode === 2 ? el.clientHeight * .9 : 1);
+    const max = el.scrollHeight - el.clientHeight;
+    let R = runs.get(el);
+    if (R && Math.abs(el.scrollTop - R.set) > 2) { cancelAnimationFrame(R.raf); runs.delete(el); R = null; } // moved by something else (the scrollbar, a jump)
+    if (!R) { R = { pos: el.scrollTop, target: el.scrollTop, last: performance.now(), set: el.scrollTop }; runs.set(el, R); R.raf = requestAnimationFrame(step(el, R)); }
+    R.target = Math.max(0, Math.min(max, R.target + dy * 1.1));
+  }, { passive: false });
+})();
 if ($('supNav')) $('supNav').onclick = supModal;
 $('tab-settings').querySelector('.head').after(supBanner());
 settingsSections($('tab-settings'), [
@@ -2610,6 +2654,7 @@ settingsSections($('tab-settings'), [
   { key: 'look', t: 'look.title', c: '80,220,200', ic: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>' },
   { key: 'perf', t: 'perf.title', c: '110,210,120', ic: '<path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/>' },
   { key: 'upd', t: 'set.secUpdate', c: '70,190,255', ic: '<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>' },
+  { key: 'ntf', t: 'nt.title', c: '255,170,80', ic: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>' },
   { key: 'rpc', t: 'set.secRpc', c: '120,130,255', ic: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>' },
   { key: 'data', t: 'set.secData', c: '170,175,200', ic: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>' },
 ]);

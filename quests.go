@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -38,7 +39,7 @@ type questProgress struct {
 }
 
 // fetchQuests returns the reward campaigns as campaigns. ok=false: Twitch did not answer, keep the old ones.
-func (e *Engine) fetchQuests(now time.Time, uid string) (out []*Campaign, ok bool) {
+func (e *Engine) fetchQuests(now time.Time, uid string) ([]*Campaign, bool) {
 	avail, err := e.c.gqlQuery(qQuests, nil)
 	if err != nil {
 		e.log.Debug("reward campaigns: %v", err)
@@ -50,7 +51,12 @@ func (e *Engine) fetchQuests(now time.Time, uid string) (out []*Campaign, ok boo
 		prog = nil // the campaigns are still worth showing
 	}
 	e.dumpQuests(avail, prog)
+	return buildQuests(avail, prog, now, uid), true
+}
 
+// buildQuests turns Twitch's answers about reward campaigns into campaigns.
+func buildQuests(avail, prog map[string]any, now time.Time, uid string) []*Campaign {
+	var out []*Campaign
 	inv := dig(prog, "currentUser", "inventory")
 	done := map[string]bool{}
 	for _, c := range list(dig(inv, "completedRewardCampaigns")) {
@@ -200,7 +206,73 @@ func (e *Engine) fetchQuests(now time.Time, uid string) (out []*Campaign, ok boo
 		}
 		out = append(out, c)
 	}
-	return out, true
+	return mergeQuests(out)
+}
+
+// mergeQuests joins reward campaigns that Twitch sends as several parts under one name ("Pokémon Holiday
+// Collection" comes as three campaigns, each with its own rewards and end date, while Twitch's page shows
+// one). They count in the same categories, so watching any of them moves all of them: they become one
+// campaign with every part's rewards, each reward keeping its part's dates. Its id comes from the name, so
+// it does not change when a part ends; the list then has one row instead of several that swap places.
+func mergeQuests(in []*Campaign) []*Campaign {
+	var out []*Campaign
+	by := map[string]*Campaign{}
+	for _, c := range in {
+		for _, d := range c.Drops {
+			if d.Start.IsZero() {
+				d.Start = c.Start
+			}
+			if d.End.IsZero() {
+				d.End = c.End
+			}
+			if d.ClaimID == "" && c.ID != "" {
+				d.part = c.ID
+			}
+		}
+		key := strings.ToLower(strings.TrimSpace(c.Name)) + "|" + catKey(c)
+		m := by[key]
+		if m == nil {
+			by[key] = c
+			out = append(out, c)
+			continue
+		}
+		if m.parts == nil {
+			m.parts = []string{m.ID}
+		}
+		m.parts = append(m.parts, c.ID)
+		m.Drops = append(m.Drops, c.Drops...)
+		if c.Start.Before(m.Start) {
+			m.Start = c.Start
+		}
+		if c.End.After(m.End) {
+			m.End = c.End
+		}
+		m.LinkURL = firstNonEmpty(m.LinkURL, c.LinkURL)
+	}
+	for _, m := range out {
+		if len(m.parts) == 0 {
+			continue
+		}
+		sort.SliceStable(m.Drops, func(i, j int) bool { return m.Drops[i].End.Before(m.Drops[j].End) })
+		m.ID = "grp-" + reNonWord.ReplaceAllString(strings.ToLower(m.Name), "-")
+		if strings.HasPrefix(m.Game.ID, "quest-") {
+			m.Game.ID = "quest-" + m.ID
+		}
+	}
+	return out
+}
+
+// catKey names the categories a reward campaign counts in.
+func catKey(c *Campaign) string {
+	if len(c.Cats) == 0 {
+		return c.Game.ID
+	}
+	ids := make([]string, 0, len(c.Cats))
+	for _, g := range c.Cats {
+		ids = append(ids, g.ID)
+	}
+	sort.Strings(ids)
+	return strings.Join(ids, ",")
 }
 
 // dumpQuests keeps Twitch's last answers about reward campaigns next to the journal. These campaigns are

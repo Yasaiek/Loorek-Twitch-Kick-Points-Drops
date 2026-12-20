@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-var version = "0.9.31" // a variable so that test builds can override it
+var version = "0.9.32" // a variable so that test builds can override it
 const appName = "Loorek"
 
 // speed > 1 shortens every waiting time (tests only: DROPOMAT_FAST).
@@ -59,11 +59,13 @@ type Settings struct {
 	Stats        bool      `json:"stats"` // anonymous statistics for the website (on unless switched off)
 	StatsInit    bool      `json:"statsInit"`
 	Discord      RPCCfg    `json:"discord"`
+	Notify       NotifyCfg `json:"notify"`
 }
 
 func defaultSettings() Settings {
 	return Settings{Lang: "auto", PointsOn: true, ChatOn: true, DropsOn: true, AutoClaim: true, StallMin: 15, OpenOnStart: true, KickOn: true, KickMax: 2, AutoUpdate: true,
-		Discord: RPCCfg{Drop: true, Queue: true, Tracked: true, Points: true, Button: true}} // off until the user switches it on
+		Discord: RPCCfg{Drop: true, Queue: true, Tracked: true, Points: true, Button: true}, // off until the user switches it on
+		Notify:  NotifyCfg{On: true, Sound: true, Link: true, NewDrops: true, Update: true}}
 }
 
 type AuthFile struct {

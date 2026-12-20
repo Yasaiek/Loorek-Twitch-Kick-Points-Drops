@@ -331,6 +331,10 @@ func (t *winTray) wndProc(hWnd windows.Handle, message uint32, wParam, lParam ui
 			systrayLeftClick()
 		case WM_RBUTTONUP:
 			systrayRightClick()
+		case 0x0405: // NIN_BALLOONUSERCLICK: the notification was clicked
+			if f := onNotificationClick; f != nil {
+				go f()
+			}
 		}
 	case t.wmTaskbarCreated: // on explorer.exe restarts
 		t.muNID.Lock()
@@ -1192,4 +1196,44 @@ func systrayRightClick() {
 	}
 
 	wt.showMenu()
+}
+
+var onNotificationClick func()
+
+// SetOnNotificationClick sets what happens when a notification from ShowNotification is clicked.
+func SetOnNotificationClick(f func()) { onNotificationClick = f }
+
+// ShowNotification shows a notification from the tray icon; Windows 10 and 11 show it as a toast in the
+// corner of the screen and keep it in the notification centre. silent: without Windows' own sound.
+func ShowNotification(title, msg string, silent bool) error {
+	if !wt.isReady() {
+		return ErrTrayNotReadyYet
+	}
+	const (
+		NIF_INFO                = 0x00000010
+		NIIF_USER               = 0x00000004
+		NIIF_NOSOUND            = 0x00000010
+		NIIF_RESPECT_QUIET_TIME = 0x00000080
+	)
+	tt, err := windows.UTF16FromString(title)
+	if err != nil {
+		return err
+	}
+	mm, err := windows.UTF16FromString(msg)
+	if err != nil {
+		return err
+	}
+	wt.muNID.Lock()
+	defer wt.muNID.Unlock()
+	n := *wt.nid // a copy: the flag must not stay on the icon, or every later change would show it again
+	n.Flags = NIF_INFO
+	n.Info, n.InfoTitle = [256]uint16{}, [64]uint16{}
+	copy(n.Info[:255], mm)
+	copy(n.InfoTitle[:63], tt)
+	n.InfoFlags = NIIF_USER | NIIF_RESPECT_QUIET_TIME
+	if silent {
+		n.InfoFlags |= NIIF_NOSOUND
+	}
+	n.Size = uint32(unsafe.Sizeof(n))
+	return n.modify()
 }

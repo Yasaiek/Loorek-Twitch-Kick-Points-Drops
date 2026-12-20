@@ -148,6 +148,13 @@ func main() {
 		e.upd.Done = time.Now()
 		e.upd.From = os.Getenv("DROPOMAT_FROM")
 		e.log.OK("L.updDone", version)
+		go func() { // once the tray is up: say it worked
+			for i := 0; i < 60 && showToast == nil; i++ {
+				time.Sleep(500 * time.Millisecond)
+			}
+			time.Sleep(2 * time.Second)
+			e.notify("update", tr("ntf.updDoneT"), fill(tr("ntf.updDoneB"), "v", version), "")
+		}()
 	}
 	if moved {
 		e.log.OK("L.dataMoved", dir)
