@@ -960,7 +960,7 @@ func (e *Engine) findDropChannel(g GameRef, now time.Time) (*chanRT, map[string]
 		cands = append(cands, e.dropStreams(slug, g)...)
 	}
 	sort.SliceStable(cands, func(i, j int) bool { return cands[i].Viewers > cands[j].Viewers })
-	var first *chanRT
+	var first, sameGameCh *chanRT
 	checked := 0
 	for _, ch := range cands {
 		if until, ok := bad[ch.ID]; ok && now.Before(until) {
@@ -988,9 +988,20 @@ func (e *Engine) findDropChannel(g GameRef, now time.Time) (*chanRT, map[string]
 			if campIDs[str(dig(vc, "id"))] {
 				return e.adopt(ch), campIDs
 			}
+			if sameGameCh == nil && g.ID != "" && str(dig(vc, "game", "id")) == g.ID {
+				sameGameCh = ch
+			}
 		}
 	}
-	if first != nil && checked == 0 {
+	// Twitch's highlight lists one campaign per channel, usually a subscription one ("Rustmas 2026" comes as a
+	// sub campaign and a watch campaign, and every channel shows only the sub one), so a campaign missing from
+	// it is no proof. A campaign not limited to named channels runs on every drops-enabled stream of the game:
+	// take one that shows a campaign of the same game, else the biggest. One that brings nothing is dropped
+	// later by the usual "stalled" rule.
+	if !allACL && sameGameCh != nil {
+		return e.adopt(sameGameCh), campIDs
+	}
+	if first != nil && (checked == 0 || !allACL) {
 		return e.adopt(first), campIDs
 	}
 	return nil, nil

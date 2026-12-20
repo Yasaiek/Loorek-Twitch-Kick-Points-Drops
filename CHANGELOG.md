@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.34
+- Drops that run on any drops-enabled stream (Rustmas 2026 in Rust) are watched again. Twitch's per-channel highlight names only one campaign, usually the subscription one, so Loorek turned down every stream and kept saying there were no streams with drops.
+
 ## 0.9.33
 - Windows notifications now really appear. Before, only the chime played: the notification data handed to Windows had one field too many, so the title and options landed in the wrong place and Windows dropped the notification silently.
 
