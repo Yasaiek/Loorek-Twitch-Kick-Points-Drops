@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.35
+- A new, softer notification sound: two gentle rising notes, much quieter than before.
+
 ## 0.9.34
 - Drops that run on any drops-enabled stream (Rustmas 2026 in Rust) are watched again. Twitch's per-channel highlight names only one campaign, usually the subscription one, so Loorek turned down every stream and kept saying there were no streams with drops.
 
