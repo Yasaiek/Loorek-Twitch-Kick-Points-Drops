@@ -521,5 +521,9 @@
 "nt.remindHint": "Tant qu’un drop attend d’être récupéré. 0 = ne pas répéter.",
 "ntf.waitT": "Un drop attend toujours",
 "ntf.waitB": "{drop} ({game}) est gagné, mais vous devez le récupérer vous-même. Cliquez pour ouvrir Twitch.",
-"ntf.waitMany": "Drops à récupérer vous-même : {n} ({games}). Cliquez pour ouvrir Twitch."
+"ntf.waitMany": "Drops à récupérer vous-même : {n} ({games}). Cliquez pour ouvrir Twitch.",
+"tray.next": "Ensuite",
+"tray.idle": "Aucun drop en cours",
+"tray.dropsOff": "Les drops sont désactivés",
+"tray.refresh": "Actualiser les drops"
 }

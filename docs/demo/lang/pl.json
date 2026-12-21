@@ -521,5 +521,9 @@
 "nt.remindHint": "Dopóki drop czeka na odebranie. 0 = nie powtarzaj.",
 "ntf.waitT": "Drop nadal czeka",
 "ntf.waitB": "{drop} ({game}) jest wbity, ale musisz odebrać go ręcznie. Kliknij, żeby otworzyć Twitcha.",
-"ntf.waitMany": "Dropy do ręcznego odebrania: {n} ({games}). Kliknij, żeby otworzyć Twitcha."
+"ntf.waitMany": "Dropy do ręcznego odebrania: {n} ({games}). Kliknij, żeby otworzyć Twitcha.",
+"tray.next": "Następne",
+"tray.idle": "Teraz nic się nie wbija",
+"tray.dropsOff": "Dropy są wyłączone",
+"tray.refresh": "Odśwież dropy"
 }

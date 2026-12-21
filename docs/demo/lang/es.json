@@ -521,5 +521,9 @@
 "nt.remindHint": "Mientras haya un drop por reclamar. 0 = no repetir.",
 "ntf.waitT": "Un drop sigue esperando",
 "ntf.waitB": "{drop} ({game}) está conseguido, pero tienes que reclamarlo tú. Haz clic para abrir Twitch.",
-"ntf.waitMany": "Drops que tienes que reclamar tú: {n} ({games}). Haz clic para abrir Twitch."
+"ntf.waitMany": "Drops que tienes que reclamar tú: {n} ({games}). Haz clic para abrir Twitch.",
+"tray.next": "Siguiente",
+"tray.idle": "Ahora no hay ningún drop en curso",
+"tray.dropsOff": "Los drops están desactivados",
+"tray.refresh": "Actualizar drops"
 }

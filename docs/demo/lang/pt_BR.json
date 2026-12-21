@@ -521,5 +521,9 @@
 "nt.remindHint": "Enquanto houver um drop para resgatar. 0 = não repetir.",
 "ntf.waitT": "Um drop ainda está esperando",
 "ntf.waitB": "{drop} ({game}) foi obtido, mas você precisa resgatá-lo. Clique para abrir a Twitch.",
-"ntf.waitMany": "Drops para você resgatar: {n} ({games}). Clique para abrir a Twitch."
+"ntf.waitMany": "Drops para você resgatar: {n} ({games}). Clique para abrir a Twitch.",
+"tray.next": "A seguir",
+"tray.idle": "Nenhum drop em andamento",
+"tray.dropsOff": "Os drops estão desligados",
+"tray.refresh": "Atualizar drops"
 }

@@ -180,9 +180,10 @@ func main() {
 		srv.show()
 	}
 	runTray(e, trayActions{
-		Open:   srv.show,
-		Update: func() { go e.updateCheck(true) },
-		Quit:   func() { go e.quitApp() },
+		Open:    srv.show,
+		Update:  func() { go e.updateCheck(true) },
+		Quit:    func() { go e.quitApp() },
+		Refresh: func() { srv.handleOp(opReq{Op: "refresh"}) },
 		Set: func(k string, on bool) {
 			raw, _ := json.Marshal(map[string]any{k: on})
 			srv.handleOp(opReq{Op: "settings", Patch: raw})

@@ -521,5 +521,9 @@
 "nt.remindHint": "Drop alınmayı beklediği sürece. 0 = tekrarlama.",
 "ntf.waitT": "Bir drop hâlâ bekliyor",
 "ntf.waitB": "{drop} ({game}) kazanıldı ama kendin alman gerekiyor. Twitch’i açmak için tıkla.",
-"ntf.waitMany": "Kendin alman gereken drop’lar: {n} ({games}). Twitch’i açmak için tıkla."
+"ntf.waitMany": "Kendin alman gereken drop’lar: {n} ({games}). Twitch’i açmak için tıkla.",
+"tray.next": "Sırada",
+"tray.idle": "Şu anda kazanılan drop yok",
+"tray.dropsOff": "Drop’lar kapalı",
+"tray.refresh": "Drop’ları yenile"
 }

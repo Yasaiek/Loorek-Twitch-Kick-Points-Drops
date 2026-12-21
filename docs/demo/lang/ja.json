@@ -521,5 +521,9 @@
 "nt.remindHint": "ドロップが受け取り待ちの間、繰り返します。0 = 繰り返さない。",
 "ntf.waitT": "ドロップがまだ待っています",
 "ntf.waitB": "{drop}（{game}）は獲得済みですが、手動で受け取る必要があります。クリックして Twitch を開きます。",
-"ntf.waitMany": "手動で受け取る必要があるドロップ：{n} 個（{games}）。クリックして Twitch を開きます。"
+"ntf.waitMany": "手動で受け取る必要があるドロップ：{n} 個（{games}）。クリックして Twitch を開きます。",
+"tray.next": "次",
+"tray.idle": "獲得中のドロップはありません",
+"tray.dropsOff": "ドロップはオフです",
+"tray.refresh": "ドロップを更新"
 }

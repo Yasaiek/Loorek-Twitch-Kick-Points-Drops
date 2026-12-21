@@ -5,6 +5,7 @@
 - **Reminders**: as long as a drop waits, a Windows notification with the chime comes back every 30 minutes. Pick another interval or switch it off next to the list or in Settings → Notifications; the bell silences a single game. Loorek reads the account again right before reminding, so a drop already claimed on Twitch is not nagged about.
 - **Check again** next to every "account not linked" asks Twitch once more and says what it answered; when the account is linked, Loorek claims the waiting drops. "Link account" no longer leads to Twitch's front page when the game has a page of its own.
 - **Tracked games show up in the queue** as soon as they have drops to earn, after the games you picked. Drag one higher or press + to keep it there.
+- **A new tray window** instead of the plain right-click menu: the drop being earned with its cover, picture and progress, what comes next, drops waiting for you, the watched channels with their points, this session's numbers, switches for points, drops, Kick and notifications, and the usual actions. It opens at once and works with the keyboard too.
 - The Drops tab is tidier: the drop being earned is one line above the tabs, the queue is no longer pushed off the screen, and finished campaigns fold away at the bottom of the list.
 
 ## 0.9.36

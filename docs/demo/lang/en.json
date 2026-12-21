@@ -521,5 +521,9 @@
 "nt.remindHint": "As long as a drop waits to be claimed. 0 = do not repeat.",
 "ntf.waitT": "A drop is still waiting",
 "ntf.waitB": "{drop} ({game}) is earned, but you have to claim it yourself. Click to open Twitch.",
-"ntf.waitMany": "{n} drops are waiting to be claimed by you: {games}. Click to open Twitch."
+"ntf.waitMany": "{n} drops are waiting to be claimed by you: {games}. Click to open Twitch.",
+"tray.next": "Next",
+"tray.idle": "No drop is being earned now",
+"tray.dropsOff": "Drops are switched off",
+"tray.refresh": "Refresh drops"
 }

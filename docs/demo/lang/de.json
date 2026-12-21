@@ -521,5 +521,9 @@
 "nt.remindHint": "Solange ein Drop auf Abholung wartet. 0 = nicht wiederholen.",
 "ntf.waitT": "Ein Drop wartet noch",
 "ntf.waitB": "{drop} ({game}) ist verdient, aber du musst ihn selbst abholen. Klicke, um Twitch zu öffnen.",
-"ntf.waitMany": "Drops, die du selbst abholen musst: {n} ({games}). Klicke, um Twitch zu öffnen."
+"ntf.waitMany": "Drops, die du selbst abholen musst: {n} ({games}). Klicke, um Twitch zu öffnen.",
+"tray.next": "Als Nächstes",
+"tray.idle": "Gerade läuft kein Drop",
+"tray.dropsOff": "Drops sind ausgeschaltet",
+"tray.refresh": "Drops aktualisieren"
 }

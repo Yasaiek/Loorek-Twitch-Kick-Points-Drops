@@ -521,5 +521,9 @@
 "nt.remindHint": "只要有掉落等待领取就会提醒。0 = 不重复。",
 "ntf.waitT": "掉落仍在等待",
 "ntf.waitB": "{drop}（{game}）已获得，但需要你手动领取。点击打开 Twitch。",
-"ntf.waitMany": "需要你手动领取的掉落：{n} 个（{games}）。点击打开 Twitch。"
+"ntf.waitMany": "需要你手动领取的掉落：{n} 个（{games}）。点击打开 Twitch。",
+"tray.next": "接下来",
+"tray.idle": "当前没有正在获取的掉落",
+"tray.dropsOff": "掉落已关闭",
+"tray.refresh": "刷新掉落"
 }

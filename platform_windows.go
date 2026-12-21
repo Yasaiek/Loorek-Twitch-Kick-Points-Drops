@@ -110,6 +110,37 @@ func runTray(e *Engine, a trayActions) {
 			mQuit.SetTitle(tr("quit"))
 		}
 		refresh()
+		// the right button opens Loorek's own window; the menu above is what is left if Windows refuses it
+		openDir := func() {
+			if exe, err := os.Executable(); err == nil {
+				exec.Command("explorer", filepath.Dir(exe)).Start()
+			}
+		}
+		if w, err := newTrayWin(e.trayModel, func(id string) {
+			switch id {
+			case "open", "open:drop":
+				a.Open()
+			case "inventory":
+				openURL(inventoryURL)
+			case "refresh":
+				a.Refresh()
+			case "update":
+				a.Update()
+			case "site":
+				openURL(siteURL)
+			case "folder":
+				openDir()
+			case "quit":
+				a.Quit()
+			default: // a switch: the opposite of what it is now
+				if key, ok := strings.CutPrefix(id, "set:"); ok {
+					m := e.trayModel()
+					a.Set(key, !map[string]bool{"pointsOn": m.Points, "dropsOn": m.trayInfo.Drops, "kickOn": m.trayInfo.Kick, "ntOn": m.Notify}[key])
+				}
+			}
+		}); err == nil {
+			systray.SetOnSecondaryTapped(w.Toggle)
+		}
 		go func() {
 			t := time.NewTicker(2 * time.Second)
 			defer t.Stop()
@@ -137,9 +168,7 @@ func runTray(e *Engine, a trayActions) {
 				case <-mSite.ClickedCh:
 					openURL(siteURL)
 				case <-mDir.ClickedCh:
-					if exe, err := os.Executable(); err == nil {
-						exec.Command("explorer", filepath.Dir(exe)).Start()
-					}
+					openDir()
 				case <-mQuit.ClickedCh:
 					a.Quit() // closes the windows too, then the program
 
