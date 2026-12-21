@@ -525,5 +525,8 @@
 "tray.next": "Als Nächstes",
 "tray.idle": "Gerade läuft kein Drop",
 "tray.dropsOff": "Drops sind ausgeschaltet",
-"tray.refresh": "Drops aktualisieren"
+"tray.refresh": "Drops aktualisieren",
+"nt.game": "Beim Spielen zurückhalten",
+"nt.gameHint": "Benachrichtigungen warten, bis du das Spiel schließt, damit nichts stört. Aus = sie kommen auch beim Spielen.",
+"nt.playing": "Gerade zurückgehalten, es läuft ein Spiel: {name}"
 }

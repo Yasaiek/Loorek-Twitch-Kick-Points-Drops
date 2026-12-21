@@ -278,8 +278,8 @@ func (e *Engine) view() map[string]any {
 			"kickOn": e.set.KickOn, "kickMax": e.set.KickMax, "autoUpdate": e.set.AutoUpdate, "stats": e.set.Stats, "lang": e.set.Lang,
 			"rpcOn": e.set.Discord.On, "rpcDrop": e.set.Discord.Drop, "rpcQueue": e.set.Discord.Queue, "rpcTracked": e.set.Discord.Tracked,
 			"rpcPoints": e.set.Discord.Points, "rpcBtn": e.set.Discord.Button,
-			"ntOn": e.set.Notify.On, "ntSound": e.set.Notify.Sound, "ntLink": e.set.Notify.Link, "ntRemind": e.set.Notify.RemindMin, "ntNew": e.set.Notify.NewDrops, "ntUpdate": e.set.Notify.Update},
-		"notify": showToast != nil,
+			"ntOn": e.set.Notify.On, "ntGame": e.set.Notify.HoldGame, "ntSound": e.set.Notify.Sound, "ntLink": e.set.Notify.Link, "ntRemind": e.set.Notify.RemindMin, "ntNew": e.set.Notify.NewDrops, "ntUpdate": e.set.Notify.Update},
+		"notify": showToast != nil, "playing": currentGame(),
 		"rpc":    map[string]any{"state": e.rpcState, "ready": firstNonEmpty(e.set.Discord.AppID, discordAppID) != "", "err": e.rpcErr},
 		"points": map[string]any{"channels": chans, "earned": earned, "claims": claims, "watching": watching},
 		"chat":   map[string]any{"state": chatState, "joined": chatJoined},
@@ -516,6 +516,8 @@ func (s *server) handleOp(req opReq) map[string]any {
 				e.set.Discord.Button = boolean(v)
 			case "ntOn":
 				e.set.Notify.On = boolean(v)
+			case "ntGame":
+				e.set.Notify.HoldGame = boolean(v)
 			case "ntSound":
 				e.set.Notify.Sound = boolean(v)
 			case "ntLink":

@@ -525,5 +525,8 @@
 "tray.next": "接下来",
 "tray.idle": "当前没有正在获取的掉落",
 "tray.dropsOff": "掉落已关闭",
-"tray.refresh": "刷新掉落"
+"tray.refresh": "刷新掉落",
+"nt.game": "玩游戏时暂缓",
+"nt.gameHint": "通知会等到你关闭游戏后再显示，不会打扰游戏。关闭 = 游戏时也会显示。",
+"nt.playing": "正在暂缓，游戏运行中：{name}"
 }

@@ -18,7 +18,8 @@ type NotifyCfg struct {
 	NewDrops bool `json:"newDrops"` // a new campaign for a tracked game
 	Update   bool `json:"update"`   // a new version, or Loorek has just updated itself
 
-	RemindMin int `json:"remindMin"` // remind of waiting drops every so many minutes, 0 = only once
+	RemindMin int  `json:"remindMin"` // remind of waiting drops every so many minutes, 0 = only once
+	HoldGame  bool `json:"holdGame"`  // while a game is being played they wait until it is closed (quiet.go)
 }
 
 // showToast is set by the tray once it is ready (Windows); nil elsewhere.
@@ -32,6 +33,8 @@ type notifyFile struct {
 
 	Muted  []string  `json:"muted,omitempty"` // waiting drops the user does not want to be reminded of
 	Remind time.Time `json:"remind"`          // when the last reminder (or the first notice) was shown
+	Held   []heldMsg `json:"held,omitempty"`  // kept until the game being played is closed
+	After  bool      `json:"after,omitempty"` // the same for waiting drops: say what still waits then
 }
 
 type notifier struct {
@@ -42,6 +45,8 @@ type notifier struct {
 	told   map[string]bool
 	muted  map[string]bool
 	remind time.Time
+	held   []heldMsg
+	after  bool
 	asked  time.Time // when a fresh reading was last asked for because a reminder is due
 }
 
@@ -64,12 +69,12 @@ func (e *Engine) ntfLoad() {
 		for _, id := range f.Muted {
 			ntf.muted[id] = true
 		}
-		ntf.remind = f.Remind
+		ntf.remind, ntf.held, ntf.after = f.Remind, f.Held, f.After
 	}
 }
 
 func (e *Engine) ntfSave() {
-	f := notifyFile{Remind: ntf.remind}
+	f := notifyFile{Remind: ntf.remind, Held: ntf.held, After: ntf.after}
 	for id := range ntf.seen {
 		f.Seen = append(f.Seen, id)
 	}
@@ -106,6 +111,10 @@ func (e *Engine) notify(kind, title, body, url string) {
 			return
 		}
 	}
+	if kind != "test" && e.checkGame(time.Now()) != "" {
+		e.hold(heldMsg{kind, title, body, url})
+		return
+	}
 	show(title, body, cfg.Sound, url)
 }
 
@@ -120,7 +129,7 @@ func fill(s string, kv ...string) string {
 // remindDue: a reminder of the waiting drops should be shown now. Call with e.mu and ntf.mu held.
 func (e *Engine) remindDue(items []waitItem, now time.Time) bool {
 	cfg := e.set.Notify
-	if !cfg.On || !cfg.Link || cfg.RemindMin <= 0 || now.Sub(ntf.remind) < iv(time.Duration(cfg.RemindMin)*time.Minute) {
+	if !cfg.On || !cfg.Link || cfg.RemindMin <= 0 || currentGame() != "" || now.Sub(ntf.remind) < iv(time.Duration(cfg.RemindMin)*time.Minute) {
 		return false
 	}
 	for _, w := range items {
@@ -198,11 +207,14 @@ func (e *Engine) notifyDrops(now time.Time) {
 		out = append(out, msg{tr("ntf.linkT"), fill(tr("ntf.linkB"), "drop", w.d.Name, "game", w.c.Game.Name), w.c.LinkURL, "link"})
 	case len(fresh) > 0:
 		out = append(out, msg{tr("ntf.linkT"), waitText(fresh), inventoryURL, "link"})
-	case showToast != nil && e.remindDue(waiting, now):
+	case showToast != nil && (e.remindDue(waiting, now) || (ntf.after && len(due) > 0 && currentGame() == "")):
 		out = append(out, msg{tr("ntf.waitT"), waitText(due), inventoryURL, "link"})
 	}
 	if len(out) > 0 {
 		ntf.remind, changed = now, true
+	}
+	if ntf.after && currentGame() == "" { // said just now, or nothing waits any more
+		ntf.after, changed = false, true
 	}
 	// new campaigns of tracked games, one notification per game
 	newBy := map[string][]*Campaign{}

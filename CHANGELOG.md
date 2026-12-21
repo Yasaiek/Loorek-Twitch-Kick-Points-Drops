@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.1
+- **Notifications wait while you play.** When a game is running Loorek keeps its notifications and shows them after you close it; waiting drops are looked up again first. Settings → Notifications → "Wait while I play" switches this off. Loorek only asks Windows which window is in front and what the program is called – it never opens or touches the game itself.
+
 ## 0.10.0
 - **Drops that wait for you are impossible to miss.** Everything Loorek cannot claim by itself – the game account is not linked, automatic claiming is off, or Twitch refused – is listed on top of the Drops tab with what to do about it, and the sidebar and the game show a "!". Before, a game with an unlinked account never got one.
 - **Reminders**: as long as a drop waits, a Windows notification with the chime comes back every 30 minutes. Pick another interval or switch it off next to the list or in Settings → Notifications; the bell silences a single game. Loorek reads the account again right before reminding, so a drop already claimed on Twitch is not nagged about.

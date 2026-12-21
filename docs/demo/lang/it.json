@@ -525,5 +525,8 @@
 "tray.next": "Prossimi",
 "tray.idle": "Nessun drop in corso",
 "tray.dropsOff": "I drop sono disattivati",
-"tray.refresh": "Aggiorna i drop"
+"tray.refresh": "Aggiorna i drop",
+"nt.game": "Aspetta mentre gioco",
+"nt.gameHint": "Le notifiche aspettano la chiusura del gioco, così nulla ti disturba. Disattivato = arrivano anche mentre giochi.",
+"nt.playing": "In attesa, è in corso un gioco: {name}"
 }

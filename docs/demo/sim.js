@@ -54,7 +54,7 @@
 
   const S = {
     auth: { state: 'ok', login: 'viewer', note: '', mode: 'auto' },
-    set: { pointsOn: true, chatOn: true, dropsOn: true, autoClaim: true, rotateMin: 0, stallMin: 15, autostart: false, openOnStart: true, kickOn: true, kickMax: 2, autoUpdate: true, ntOn: true, ntSound: true, ntLink: true, ntRemind: 30, ntNew: true, ntUpdate: true, lang: 'auto' },
+    set: { pointsOn: true, chatOn: true, dropsOn: true, autoClaim: true, rotateMin: 0, stallMin: 15, autostart: false, openOnStart: true, kickOn: true, kickMax: 2, autoUpdate: true, ntOn: true, ntSound: true, ntGame: true, ntLink: true, ntRemind: 30, ntNew: true, ntUpdate: true, lang: 'auto' },
     chans: ['h2p_gucio', 'izakooo', 'ewroon', 'pago3'].map((l) => ({ login: l, on: true })),
     kick: { state: 'ok', user: 'viewer_k', login: false, chans: ['delordione', 'azdus', 'demonzz1', 'pajalock'].map((l) => ({ login: l, on: true })) },
     queue: [], tracked: [], muted: {}, refreshing: false, fetchedAt: START, cur: null, upd: { state: '', checked: 0 }, tick: 0,

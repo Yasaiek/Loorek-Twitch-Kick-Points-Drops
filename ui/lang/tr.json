@@ -525,5 +525,8 @@
 "tray.next": "Sırada",
 "tray.idle": "Şu anda kazanılan drop yok",
 "tray.dropsOff": "Drop’lar kapalı",
-"tray.refresh": "Drop’ları yenile"
+"tray.refresh": "Drop’ları yenile",
+"nt.game": "Oyun oynarken beklet",
+"nt.gameHint": "Bildirimler oyunu kapatana kadar bekler, böylece hiçbir şey bölmez. Kapalı = oyun sırasında da gelir.",
+"nt.playing": "Şu anda bekletiliyor, açık oyun: {name}"
 }

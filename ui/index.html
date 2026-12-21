@@ -996,6 +996,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
       <label class="row"><span><span data-i="nt.on"></span><small data-i="nt.onHint"></small></span><input type="checkbox" class="sw" data-set="ntOn"></label>
       <div id="ntMore">
         <label class="row"><span><span data-i="nt.sound"></span><small data-i="nt.soundHint"></small></span><input type="checkbox" class="sw" data-set="ntSound"></label>
+        <label class="row"><span><span data-i="nt.game"></span><small data-i="nt.gameHint"></small><small id="ntPlaying" style="color:var(--warn)" hidden></small></span><input type="checkbox" class="sw" data-set="ntGame"></label>
         <label class="row"><span><span data-i="nt.link"></span><small data-i="nt.linkHint"></small></span><input type="checkbox" class="sw" data-set="ntLink"></label>
         <label class="row"><span><span data-i="nt.remind"></span><small data-i="nt.remindHint"></small></span><span class="num"><input type="number" min="0" max="1440" data-set="ntRemind"> min</span></label>
         <label class="row"><span><span data-i="nt.new"></span><small data-i="nt.newHint"></small></span><input type="checkbox" class="sw" data-set="ntNew"></label>
@@ -1572,6 +1573,7 @@ function render() {
   const who = $('who'); who.textContent = ''; if (a.state === 'ok') { who.append(tr('who') + ' '); who.append(el('b', '', a.login)); }
   $('accName').textContent = a.state === 'ok' ? a.login : tr('notSigned');
   $('ver').textContent = s.version;
+  $('ntPlaying').hidden = !s.playing; $('ntPlaying').textContent = s.playing ? tr('nt.playing', { name: s.playing }) : '';
   $('dataInfo').textContent = s.dataDir || '';
   $('dataReset').hidden = !s.dataCustom;
 

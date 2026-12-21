@@ -525,5 +525,8 @@
 "tray.next": "Next",
 "tray.idle": "No drop is being earned now",
 "tray.dropsOff": "Drops are switched off",
-"tray.refresh": "Refresh drops"
+"tray.refresh": "Refresh drops",
+"nt.game": "Wait while I play",
+"nt.gameHint": "Notifications wait until you close the game, so nothing interrupts it. Off = they come while you play too.",
+"nt.playing": "Waiting now, a game is running: {name}"
 }

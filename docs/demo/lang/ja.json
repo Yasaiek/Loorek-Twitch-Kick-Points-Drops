@@ -525,5 +525,8 @@
 "tray.next": "次",
 "tray.idle": "獲得中のドロップはありません",
 "tray.dropsOff": "ドロップはオフです",
-"tray.refresh": "ドロップを更新"
+"tray.refresh": "ドロップを更新",
+"nt.game": "ゲーム中は保留する",
+"nt.gameHint": "ゲームを終了するまで通知を保留し、プレイの邪魔をしません。オフ = ゲーム中も通知します。",
+"nt.playing": "保留中：{name} をプレイしています"
 }

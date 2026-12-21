@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-var version = "0.10.0" // a variable so that test builds can override it
+var version = "0.10.1" // a variable so that test builds can override it
 const appName = "Loorek"
 
 // speed > 1 shortens every waiting time (tests only: DROPOMAT_FAST).
@@ -65,7 +65,7 @@ type Settings struct {
 func defaultSettings() Settings {
 	return Settings{Lang: "auto", PointsOn: true, ChatOn: true, DropsOn: true, AutoClaim: true, StallMin: 15, OpenOnStart: true, KickOn: true, KickMax: 2, AutoUpdate: true,
 		Discord: RPCCfg{Drop: true, Queue: true, Tracked: true, Points: true, Button: true}, // off until the user switches it on
-		Notify:  NotifyCfg{On: true, Sound: true, Link: true, NewDrops: true, Update: true, RemindMin: 30}}
+		Notify:  NotifyCfg{On: true, Sound: true, Link: true, NewDrops: true, Update: true, RemindMin: 30, HoldGame: true}}
 }
 
 type AuthFile struct {
@@ -230,6 +230,7 @@ func (e *Engine) run() {
 	go resetWindowLook() // windows made see-through by 0.9.14–0.9.20 become solid again
 	go e.statsLoop("loorek")
 	go e.discordLoop()
+	go e.gameLoop()
 	t := time.NewTicker(iv(time.Second))
 	defer t.Stop()
 	for {

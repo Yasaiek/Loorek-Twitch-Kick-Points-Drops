@@ -525,5 +525,8 @@
 "tray.next": "Następne",
 "tray.idle": "Teraz nic się nie wbija",
 "tray.dropsOff": "Dropy są wyłączone",
-"tray.refresh": "Odśwież dropy"
+"tray.refresh": "Odśwież dropy",
+"nt.game": "Wstrzymaj, gdy gram",
+"nt.gameHint": "Powiadomienia czekają, aż wyłączysz grę, więc nic Ci nie przeszkodzi. Wyłączone = przychodzą też w trakcie gry.",
+"nt.playing": "Teraz wstrzymane, trwa gra: {name}"
 }
