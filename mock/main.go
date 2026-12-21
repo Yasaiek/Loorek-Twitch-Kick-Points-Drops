@@ -825,6 +825,25 @@ func main() {
 		}
 		mu.Unlock()
 	})
+	mux.HandleFunc("/ctl/link", func(w http.ResponseWriter, r *http.Request) { // ?camp=c2&on=1: the game account gets linked
+		mu.Lock()
+		if c := camp(r.URL.Query().Get("camp")); c != nil {
+			c.Linked = r.URL.Query().Get("on") == "1"
+		}
+		mu.Unlock()
+	})
+	mux.HandleFunc("/ctl/cur", func(w http.ResponseWriter, r *http.Request) { // ?drop=d9&min=60: minutes watched of a drop
+		mu.Lock()
+		for _, c := range camps {
+			for _, d := range c.Drops {
+				if d.ID == r.URL.Query().Get("drop") {
+					fmt.Sscan(r.URL.Query().Get("min"), &d.Cur)
+					d.Touched = true
+				}
+			}
+		}
+		mu.Unlock()
+	})
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/" {
 			http.SetCookie(w, &http.Cookie{Name: "unique_id", Value: "mockdevice0123456789abcdef012345"})

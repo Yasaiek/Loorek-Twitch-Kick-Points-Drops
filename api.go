@@ -63,12 +63,21 @@ func (e *Engine) view() map[string]any {
 	dropView := func(d *Drop) map[string]any {
 		return map[string]any{"id": d.ID, "name": d.Name, "img": d.Img, "cur": d.Cur, "req": d.Req, "claimed": d.Claimed}
 	}
-	_ = dropView
-	gameDrops := func(g GameRef) (drops []map[string]any, link string, end int64) {
-		for _, c := range e.gameCamps(g, now) {
-			if !c.Linked && link == "" {
-				link = c.LinkURL
+	waiting := e.waitingDrops(now)
+	waitCount := func(g GameRef) int { // drops of the game that wait for the user to claim them
+		n := 0
+		for _, w := range waiting {
+			if sameGame(w.c.Game, g) {
+				n++
 			}
+		}
+		return n
+	}
+	gameDrops := func(g GameRef) (drops []map[string]any, link string, end int64) {
+		if c := e.unlinkedCamp(g, now); c != nil {
+			link = c.LinkURL
+		}
+		for _, c := range e.gameCamps(g, now) {
 			if end == 0 || ms(c.End) < end {
 				end = ms(c.End)
 			}
@@ -100,6 +109,15 @@ func (e *Engine) view() map[string]any {
 		}
 		return false
 	}
+	auto := e.autoQueue(now)
+	autoPos := func(g GameRef) int { // the place of a tracked game that joined the queue by itself
+		for i, t := range auto {
+			if sameGame(t, g) {
+				return len(e.set.Queue) + i + 1
+			}
+		}
+		return 0
+	}
 	entry := func(g GameRef) map[string]any {
 		drops, link, end := gameDrops(g)
 		if g.Art == "" { // older entries may lack the cover: take it from a campaign of that game
@@ -120,7 +138,7 @@ func (e *Engine) view() map[string]any {
 			note = e.drops.gameNote[g.ID]
 		}
 		return map[string]any{"id": g.ID, "slug": g.Slug, "name": g.Name, "art": g.Art, "status": st, "note": note, "next": ms(e.nextRound(g, now)),
-			"farming": farming, "channel": channel, "drops": drops, "camps": gameDetail(g), "link": link, "end": end, "tracked": isTracked(g), "queued": queuePos(g)}
+			"farming": farming, "channel": channel, "drops": drops, "camps": gameDetail(g), "link": link, "unlinked": e.unlinkedCamp(g, now) != nil, "waiting": waitCount(g), "end": end, "tracked": isTracked(g), "queued": queuePos(g)}
 	}
 
 	// campaign list grouped by game
@@ -173,7 +191,10 @@ func (e *Engine) view() map[string]any {
 	list := []map[string]any{}
 	for _, a := range games {
 		row := map[string]any{"id": a.g.ID, "slug": a.g.Slug, "name": a.g.Name, "art": a.g.Art, "camps": a.n, "camp": a.name, "names": strings.Join(a.names, " | "),
-			"end": ms(a.end), "upcoming": now.Before(a.start), "start": ms(a.start), "status": e.gameStatus(a.g, now), "queued": queuePos(a.g), "tracked": isTracked(a.g), "next": ms(e.nextRound(a.g, now))}
+			"end": ms(a.end), "upcoming": now.Before(a.start), "start": ms(a.start), "status": e.gameStatus(a.g, now), "queued": queuePos(a.g), "tracked": isTracked(a.g), "waiting": waitCount(a.g), "auto": autoPos(a.g), "unlinked": e.unlinkedCamp(a.g, now) != nil, "next": ms(e.nextRound(a.g, now))}
+		if c := e.unlinkedCamp(a.g, now); c != nil {
+			row["link"] = c.LinkURL
+		}
 		if len(a.quest) > 0 {
 			sort.Slice(a.quest, func(i, j int) bool {
 				if !a.quest[i].End.Equal(a.quest[j].End) {
@@ -210,6 +231,11 @@ func (e *Engine) view() map[string]any {
 	queue := []map[string]any{}
 	for _, g := range e.set.Queue {
 		queue = append(queue, entry(g))
+	}
+	for _, g := range auto {
+		row := entry(g)
+		row["auto"] = true
+		queue = append(queue, row)
 	}
 	tracked := []map[string]any{}
 	for _, g := range e.set.Tracked {
@@ -252,13 +278,14 @@ func (e *Engine) view() map[string]any {
 			"kickOn": e.set.KickOn, "kickMax": e.set.KickMax, "autoUpdate": e.set.AutoUpdate, "stats": e.set.Stats, "lang": e.set.Lang,
 			"rpcOn": e.set.Discord.On, "rpcDrop": e.set.Discord.Drop, "rpcQueue": e.set.Discord.Queue, "rpcTracked": e.set.Discord.Tracked,
 			"rpcPoints": e.set.Discord.Points, "rpcBtn": e.set.Discord.Button,
-			"ntOn": e.set.Notify.On, "ntSound": e.set.Notify.Sound, "ntLink": e.set.Notify.Link, "ntNew": e.set.Notify.NewDrops, "ntUpdate": e.set.Notify.Update},
+			"ntOn": e.set.Notify.On, "ntSound": e.set.Notify.Sound, "ntLink": e.set.Notify.Link, "ntRemind": e.set.Notify.RemindMin, "ntNew": e.set.Notify.NewDrops, "ntUpdate": e.set.Notify.Update},
 		"notify": showToast != nil,
 		"rpc":    map[string]any{"state": e.rpcState, "ready": firstNonEmpty(e.set.Discord.AppID, discordAppID) != "", "err": e.rpcErr},
 		"points": map[string]any{"channels": chans, "earned": earned, "claims": claims, "watching": watching},
 		"chat":   map[string]any{"state": chatState, "joined": chatJoined},
 		"kick":   kickView,
-		"drops":  map[string]any{"fetchedAt": ms(e.drops.fetchedAt), "err": e.drops.fetchErr, "games": list, "queue": queue, "tracked": tracked, "current": current},
+		"drops": map[string]any{"fetchedAt": ms(e.drops.fetchedAt), "err": e.drops.fetchErr, "games": list, "queue": queue, "tracked": tracked, "current": current,
+			"waiting": e.waitingView(waiting), "refreshing": e.drops.force},
 		"log":    e.log.tail(),
 		"winGen": e.winGen,
 		"upSec":  int64(now.Sub(e.started) / time.Second),
@@ -426,9 +453,14 @@ func (s *server) handleOp(req opReq) map[string]any {
 	case "refresh":
 		e.mu.Lock()
 		e.drops.force = true
+		e.drops.claimFail = map[string]int{} // asked for by hand: try the refused claims again too
 		e.nextOnline, e.nextBalances = time.Time{}, time.Time{}
 		e.mu.Unlock()
 		e.poke()
+	case "claimDrop": // Drops → waiting: claim this one now
+		out["result"] = e.claimNow(req.Name)
+	case "waitMute": // no more reminders of the drops of this game that wait now
+		e.waitingMute(req.Name, req.On)
 	case "settings":
 		var p map[string]any
 		json.Unmarshal(req.Patch, &p)
@@ -488,6 +520,8 @@ func (s *server) handleOp(req opReq) map[string]any {
 				e.set.Notify.Sound = boolean(v)
 			case "ntLink":
 				e.set.Notify.Link = boolean(v)
+			case "ntRemind":
+				e.set.Notify.RemindMin = int(min(max(num(v), 0), 1440))
 			case "ntNew":
 				e.set.Notify.NewDrops = boolean(v)
 			case "ntUpdate":

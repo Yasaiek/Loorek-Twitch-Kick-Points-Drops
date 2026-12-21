@@ -2,20 +2,23 @@ package main
 
 import (
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
 )
 
-// Windows notifications: a drop that waits for the game account to be linked, new drops of a tracked game,
+// Windows notifications: a drop that waits to be claimed (and reminders of it), new drops of a tracked game,
 // and updates. Each can be switched off in Settings → Notifications; the sound is Loorek's own short chime.
 
 type NotifyCfg struct {
 	On       bool `json:"on"`
 	Sound    bool `json:"sound"`
-	Link     bool `json:"link"`     // a drop is earned but the game account is not linked
+	Link     bool `json:"link"`     // a drop is earned but Loorek will not claim it by itself (waiting.go)
 	NewDrops bool `json:"newDrops"` // a new campaign for a tracked game
 	Update   bool `json:"update"`   // a new version, or Loorek has just updated itself
+
+	RemindMin int `json:"remindMin"` // remind of waiting drops every so many minutes, 0 = only once
 }
 
 // showToast is set by the tray once it is ready (Windows); nil elsewhere.
@@ -26,6 +29,9 @@ var showToast func(title, body string, sound bool, url string)
 type notifyFile struct {
 	Seen []string `json:"seen"`
 	Told []string `json:"told"`
+
+	Muted  []string  `json:"muted,omitempty"` // waiting drops the user does not want to be reminded of
+	Remind time.Time `json:"remind"`          // when the last reminder (or the first notice) was shown
 }
 
 type notifier struct {
@@ -34,6 +40,9 @@ type notifier struct {
 	seeded bool // the campaigns were read once since the feature exists: only later ones are new
 	seen   map[string]bool
 	told   map[string]bool
+	muted  map[string]bool
+	remind time.Time
+	asked  time.Time // when a fresh reading was last asked for because a reminder is due
 }
 
 var ntf notifier
@@ -42,7 +51,7 @@ func (e *Engine) ntfLoad() {
 	if ntf.loaded {
 		return
 	}
-	ntf.loaded, ntf.seen, ntf.told = true, map[string]bool{}, map[string]bool{}
+	ntf.loaded, ntf.seen, ntf.told, ntf.muted = true, map[string]bool{}, map[string]bool{}, map[string]bool{}
 	var f notifyFile
 	if readJSON(filepath.Join(e.dir, "notify.json"), &f) == nil {
 		ntf.seeded = true
@@ -52,16 +61,23 @@ func (e *Engine) ntfLoad() {
 		for _, id := range f.Told {
 			ntf.told[id] = true
 		}
+		for _, id := range f.Muted {
+			ntf.muted[id] = true
+		}
+		ntf.remind = f.Remind
 	}
 }
 
 func (e *Engine) ntfSave() {
-	f := notifyFile{}
+	f := notifyFile{Remind: ntf.remind}
 	for id := range ntf.seen {
 		f.Seen = append(f.Seen, id)
 	}
 	for id := range ntf.told {
 		f.Told = append(f.Told, id)
+	}
+	for id := range ntf.muted {
+		f.Muted = append(f.Muted, id)
 	}
 	writeJSON(filepath.Join(e.dir, "notify.json"), &f)
 }
@@ -101,7 +117,61 @@ func fill(s string, kv ...string) string {
 	return s
 }
 
-// notifyDrops looks at the campaigns after they were read: drops earned on an unlinked game account, and
+// remindDue: a reminder of the waiting drops should be shown now. Call with e.mu and ntf.mu held.
+func (e *Engine) remindDue(items []waitItem, now time.Time) bool {
+	cfg := e.set.Notify
+	if !cfg.On || !cfg.Link || cfg.RemindMin <= 0 || now.Sub(ntf.remind) < iv(time.Duration(cfg.RemindMin)*time.Minute) {
+		return false
+	}
+	for _, w := range items {
+		if !ntf.muted[w.d.ID] {
+			return true
+		}
+	}
+	return false
+}
+
+// remindStep asks for a fresh reading of the account when a reminder is due, so that nobody is reminded of a
+// drop that has been claimed on Twitch meanwhile. The reminder itself follows the reading (notifyDrops).
+func (e *Engine) remindStep(now time.Time) {
+	if showToast == nil {
+		return
+	}
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	if e.drops.fetchedAt.IsZero() || !e.set.Notify.On || e.set.Notify.RemindMin <= 0 {
+		return
+	}
+	ntf.mu.Lock()
+	defer ntf.mu.Unlock()
+	e.ntfLoad()
+	if now.Sub(ntf.asked) < iv(2*time.Minute) || !e.remindDue(e.waitingDrops(now), now) {
+		return
+	}
+	ntf.asked, e.drops.force = now, true
+}
+
+// waitText says what is waiting, in one notification: a single drop by its name, more of them by number.
+func waitText(items []waitItem) string {
+	if len(items) == 1 {
+		return fill(tr("ntf.waitB"), "drop", items[0].d.Name, "game", items[0].c.Game.Name)
+	}
+	var games []string
+	seen := map[string]bool{}
+	for _, w := range items {
+		if !seen[w.c.Game.ID] {
+			seen[w.c.Game.ID] = true
+			games = append(games, w.c.Game.Name)
+		}
+	}
+	names := strings.Join(games[:min(len(games), 3)], ", ")
+	if len(games) > 3 {
+		names += "…"
+	}
+	return fill(tr("ntf.waitMany"), "n", strconv.Itoa(len(items)), "games", names)
+}
+
+// notifyDrops looks at the campaigns after they were read: drops that wait to be claimed by hand, and
 // campaigns not seen before for tracked games.
 func (e *Engine) notifyDrops(now time.Time) {
 	type msg struct{ title, body, url, kind string }
@@ -110,19 +180,29 @@ func (e *Engine) notifyDrops(now time.Time) {
 	ntf.mu.Lock()
 	e.ntfLoad()
 	changed := false
-	// earned, but claiming waits for the link
-	for _, c := range e.drops.camps {
-		if c.Linked || now.After(c.End.Add(24*time.Hour)) {
-			continue
+	// earned, but Loorek will not claim it: said once when it happens, then every so often until it is claimed
+	waiting := e.waitingDrops(now)
+	var fresh, due []waitItem
+	for _, w := range waiting {
+		if !ntf.told[w.d.ID] && showToast != nil { // (right after the start the tray may not be ready to show it)
+			ntf.told[w.d.ID], changed = true, true
+			fresh = append(fresh, w)
 		}
-		for _, d := range c.Drops {
-			if d.Claimed || d.Req <= 0 || d.Cur < d.Req || ntf.told[d.ID] {
-				continue
-			}
-			ntf.told[d.ID], changed = true, true
-			out = append(out, msg{tr("ntf.linkT"), fill(tr("ntf.linkB"), "drop", d.Name, "game", c.Game.Name),
-				firstNonEmpty(c.LinkURL, "https://www.twitch.tv/drops/inventory"), "link"})
+		if !ntf.muted[w.d.ID] {
+			due = append(due, w)
 		}
+	}
+	switch {
+	case len(fresh) == 1 && fresh[0].why == "link" && fresh[0].c.LinkURL != "":
+		w := fresh[0]
+		out = append(out, msg{tr("ntf.linkT"), fill(tr("ntf.linkB"), "drop", w.d.Name, "game", w.c.Game.Name), w.c.LinkURL, "link"})
+	case len(fresh) > 0:
+		out = append(out, msg{tr("ntf.linkT"), waitText(fresh), inventoryURL, "link"})
+	case showToast != nil && e.remindDue(waiting, now):
+		out = append(out, msg{tr("ntf.waitT"), waitText(due), inventoryURL, "link"})
+	}
+	if len(out) > 0 {
+		ntf.remind, changed = now, true
 	}
 	// new campaigns of tracked games, one notification per game
 	newBy := map[string][]*Campaign{}
@@ -185,10 +265,12 @@ func (e *Engine) notifyDrops(now time.Time) {
 			live[d.ID] = true
 		}
 	}
-	for id := range ntf.told {
-		if !live[id] {
-			delete(ntf.told, id)
-			changed = true
+	for _, m := range []map[string]bool{ntf.told, ntf.muted} {
+		for id := range m {
+			if !live[id] {
+				delete(m, id)
+				changed = true
+			}
 		}
 	}
 	ntf.seeded = true

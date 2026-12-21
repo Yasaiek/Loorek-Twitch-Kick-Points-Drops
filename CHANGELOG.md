@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0
+- **Drops that wait for you are impossible to miss.** Everything Loorek cannot claim by itself – the game account is not linked, automatic claiming is off, or Twitch refused – is listed on top of the Drops tab with what to do about it, and the sidebar and the game show a "!". Before, a game with an unlinked account never got one.
+- **Reminders**: as long as a drop waits, a Windows notification with the chime comes back every 30 minutes. Pick another interval or switch it off next to the list or in Settings → Notifications; the bell silences a single game. Loorek reads the account again right before reminding, so a drop already claimed on Twitch is not nagged about.
+- **Check again** next to every "account not linked" asks Twitch once more and says what it answered; when the account is linked, Loorek claims the waiting drops. "Link account" no longer leads to Twitch's front page when the game has a page of its own.
+- **Tracked games show up in the queue** as soon as they have drops to earn, after the games you picked. Drag one higher or press + to keep it there.
+- The Drops tab is tidier: the drop being earned is one line above the tabs, the queue is no longer pushed off the screen, and finished campaigns fold away at the bottom of the list.
+
 ## 0.9.36
 - The rain puddle at the bottom of the panel is calm: raindrops make gentle swells instead of a jagged saw of spikes, it settles the same way at any frame rate, and its surface is drawn as a smooth curve.
 

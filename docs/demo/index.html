@@ -694,6 +694,39 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
 .claimbar .cb-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; } .claimbar .cb-tx b { color: #ffd77a; font: 700 14.5px var(--display); }
 .claimbar .cb-tx span { color: var(--sub); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .claimbar .cb-btns { display: flex; gap: 8px; flex-shrink: 0; }
+/* Drops: what waits to be claimed, always on top of the tab */
+.waitbox { border-radius: 16px; border: 1px solid rgba(255,190,60,.5); background: linear-gradient(120deg, rgba(255,190,60,.13), rgba(255,140,40,.04) 45%, var(--card)); }
+.waitbox[hidden], .nowstrip[hidden] { display: none; }
+.waitbox .wb-h { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+.waitbox .cb-bang { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 900 16px/1 var(--display); font-style: normal; color: #2b1a00; background: linear-gradient(135deg, #ffd45c, #ff9f2e); animation: cbpulse 1.6s ease-in-out infinite; }
+.waitbox.quiet .cb-bang { animation: none; opacity: .6; }
+.waitbox .wb-t { flex: 1; min-width: 0; } .waitbox .wb-t b { color: #ffd77a; font: 700 15px var(--display); } .waitbox .wb-t span { display: block; color: var(--sub); font-size: 12.5px; }
+.waitbox .wb-r { display: flex; align-items: center; gap: 8px; color: var(--sub); font-size: 12.5px; white-space: nowrap; }
+.waitbox select { padding: 5px 8px; font-size: 12.5px; }
+.wrow { display: flex; align-items: flex-start; gap: 14px; padding: 12px 16px; border-top: 1px solid rgba(255,190,60,.18); }
+.wrow .art { width: 42px; height: 56px; }
+.wrow .txt { flex: 1; min-width: 0; } .wrow .nm { font-weight: 650; } .wrow .sb { white-space: normal; }
+.wrow.muted .txt, .wrow.muted .art { opacity: .6; }
+.wchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.wchip { display: inline-flex; align-items: center; gap: 7px; max-width: 220px; padding: 3px 10px 3px 4px; border-radius: 9px; background: rgba(0,0,0,.25); border: 1px solid var(--line); font-size: 12.5px; }
+.wchip .dimg { width: 24px; height: 24px; border-radius: 6px; font-size: 12px; } .wchip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wacts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; flex: 0 1 auto; max-width: 330px; align-items: center; }
+@media (max-width: 900px) { .wrow { flex-wrap: wrap; } .wacts { max-width: none; width: 100%; justify-content: flex-start; } .waitbox .wb-h { flex-wrap: wrap; } }
+.btn.spin svg, .ib.spin svg { animation: rspin .9s linear infinite; } @keyframes rspin { to { transform: rotate(360deg); } }
+.ib.mini { width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0; } .ib.mini svg { width: 13px; height: 13px; }
+.lkp { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; } .gcard .lkp { margin: 2px 0; } .qitem .top .lkp { align-self: center; }
+/* Drops: the drop being earned now, one line on every tab of the section */
+.nowstrip { display: flex; align-items: center; gap: 13px; padding: 9px 14px 9px 10px; border-radius: 14px; border: 1px solid rgba(var(--acc-rgb),.35); background: linear-gradient(100deg, rgba(var(--acc-rgb),.1), var(--card) 60%); cursor: pointer; }
+.nowstrip .art { width: 32px; height: 42px; border-radius: 6px; } .nowstrip .dimg { width: 36px; height: 36px; }
+.nowstrip .txt { flex: 1; min-width: 0; } .nowstrip .bar { margin-top: 5px; } .nowstrip .sb b { color: var(--text); font-weight: 600; }
+.nowstrip .nw { text-align: right; color: var(--sub); font-size: 12.5px; white-space: nowrap; } .nowstrip .nw b { display: block; color: var(--text); font: 650 14px var(--display); }
+.qsec.btnsec { appearance: none; border: 0; background: none; padding: 0; width: 100%; cursor: pointer; text-align: left; margin-top: 14px; } .qsec.btnsec:hover { color: var(--sub); }
+.qsec.btnsec svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .25s var(--ease); } .qsec.btnsec.open svg { transform: rotate(180deg); }
+.gridsec + .gridsec > .qsec { margin-top: 16px; }
+.list > .qsec { margin: 8px 0 2px; } .list > .qsec:first-child { margin-top: 0; }
+.gcard.auto { border-color: rgba(245,200,76,.35); }
+.ib.add.auto { border-style: dashed; border-color: rgba(245,200,76,.6); color: var(--warn); font: 700 14px var(--display); }
+.ib.add.auto:hover { border-style: solid; }
 /* settings: sections that open and close */
 .card.sec { padding: 0 !important; overflow: visible; transition: border-color .25s, box-shadow .25s; }
 .card.sec.open { border-color: rgba(var(--sc), .35); box-shadow: 0 10px 30px -18px rgba(var(--sc), .7); }
@@ -806,7 +839,9 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
   </section>
 
   <section class="tab" id="tab-drops">
-    <div class="head"><div><h1 data-i="nav.drops"></h1><p data-i="drops.sub"></p></div></div>
+    <div class="head"><div><h1 data-i="nav.drops"></h1><p data-i="drops.sub"></p></div><div class="toolbar"><span class="sub" id="campInfo"></span><button class="btn" id="refresh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5"/></svg><span data-i="refresh"></span></button></div></div>
+    <div class="waitbox" id="waitBox" hidden></div>
+    <div class="nowstrip" id="nowStrip" hidden></div>
     <div class="seg" data-seg="drops">
       <button type="button" class="on" data-sub="camps"><span data-i="nav.camps"></span></button>
       <button type="button" data-sub="queue"><span data-i="nav.queue"></span><b id="nQueue2" hidden></b></button>
@@ -815,11 +850,10 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
     </div>
     <div class="pane on" id="sub-camps">
       <div class="pane-head"><p data-i="camps.sub"></p></div>
-      <div class="toolbar"><input type="text" id="campSearch" data-ip="camps.searchPh" autocomplete="off" spellcheck="false"><button class="btn" id="refresh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5"/></svg><span data-i="refresh"></span></button><span class="sub" id="campInfo"></span></div>
+      <div class="toolbar"><input type="text" id="campSearch" data-ip="camps.searchPh" autocomplete="off" spellcheck="false"></div>
       <div class="qsec" id="questHead" data-i="camps.quests" hidden></div>
       <div class="quests" id="questList"></div>
-      <div class="qsec" id="gamesHead" data-i="camps.games" hidden></div>
-      <div class="grid" id="campList"></div>
+      <div id="campList"></div>
     </div>
     <div class="pane" id="sub-history">
       <div class="pane-head"><p data-i="hist.sub"></p></div>
@@ -830,13 +864,13 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
       <div class="pane-head"><p data-i="queue.sub"></p></div>
       <div class="cols">
         <div class="stack">
-          <div class="card farm" id="farm" hidden></div>
           <div class="card"><div class="card-head"><h2 data-i="nav.queue"></h2><span class="sub" data-i="queue.hint"></span></div><div class="list" id="queueList"></div></div>
         </div>
         <div class="card">
           <label class="row"><span><span data-i="set.drops"></span><small data-i="set.dropsHint"></small></span><input type="checkbox" class="sw" data-set="dropsOn"></label>
           <label class="row"><span><span data-i="set.autoClaim"></span><small data-i="set.autoClaimHint"></small></span><input type="checkbox" class="sw" data-set="autoClaim"></label>
           <label class="row"><span data-i="set.stall"></span><span class="num"><input type="number" min="5" max="120" data-set="stallMin"> min</span></label>
+          <label class="row"><span><span data-i="nt.remind"></span><small data-i="nt.remindHint"></small></span><span class="num"><input type="number" min="0" max="1440" data-set="ntRemind"> min</span></label>
         </div>
       </div>
     </div>
@@ -964,6 +998,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
       <div id="ntMore">
         <label class="row"><span><span data-i="nt.sound"></span><small data-i="nt.soundHint"></small></span><input type="checkbox" class="sw" data-set="ntSound"></label>
         <label class="row"><span><span data-i="nt.link"></span><small data-i="nt.linkHint"></small></span><input type="checkbox" class="sw" data-set="ntLink"></label>
+        <label class="row"><span><span data-i="nt.remind"></span><small data-i="nt.remindHint"></small></span><span class="num"><input type="number" min="0" max="1440" data-set="ntRemind"> min</span></label>
         <label class="row"><span><span data-i="nt.new"></span><small data-i="nt.newHint"></small></span><input type="checkbox" class="sw" data-set="ntNew"></label>
         <label class="row"><span><span data-i="nt.upd"></span><small data-i="nt.updHint"></small></span><input type="checkbox" class="sw" data-set="ntUpdate"></label>
         <div class="row"><span><span data-i="nt.test"></span><small data-i="nt.testHint"></small></span><button class="btn small" id="ntTest" data-i="nt.testBtn"></button></div>
@@ -1033,7 +1068,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
   </div>
 </div>
 
-<script>window.LOOREK_VERSION = "0.9.36";</script>
+<script>window.LOOREK_VERSION = "0.10.0";</script>
 <script src="sim.js"></script>
 <script>
 const KEY = '__KEY__';
@@ -1050,6 +1085,9 @@ const ICONS = {
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/>',
   star: '<path d="m12 3.2 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1-5.4-3-5.4 3 1.1-6.1-4.5-4.3 6.1-.8z"/>',
   chev: '<path d="m6 9 6 6 6-6"/>',
+  redo: '<path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"/>',
+  belloff: '<path d="M6 16V11a6 6 0 0 1 9-5.2M18 11v5l1.5 2h-12M10 20.5h4M4 4l16 16"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
 };
 function ico(name) { const v = document.createElementNS(SVGNS, 'svg'); v.setAttribute('viewBox', '0 0 24 24'); v.innerHTML = ICONS[name]; return v; }
@@ -1112,6 +1150,8 @@ async function setLang(code) {
 const fmt = (n) => Number(n || 0).toLocaleString(LOC);
 let VER = '', langBusy = false, fails = 0, doneShown = false;
 let S = null, pending = 0, dragging = false, detailId = '', detail = null;
+let doneOpen = false; // Campaigns: the finished ones are shown
+const opened = new Set(); // queue rows unfolded once by themselves because their drop is being earned
 const unfolded = new Set(); // queue and tracked rows the user opened
 const seen = { chan: new Set(), kick: new Set(), camp: new Set(), queue: new Set(), track: new Set() };
 const sigs = {};
@@ -1288,6 +1328,102 @@ sortable($('kickList'), (order) => op({ op: 'kickReorder', order }));
 const STC = { ready: '', claim: 'wait', done: 'ok', today: 'ok', nolink: 'bad', nocamp: '', upcoming: '', blocked: '' };
 const stOf = (k) => (k in STC ? [tr('stt.' + k), STC[k]] : ['', '']);
 
+// ---- waiting drops ----
+const INVENTORY = 'https://www.twitch.tv/drops/inventory';
+const dropImg = (d) => { const im = el('div', 'dimg'); if (d.img) { const i = el('img'); i.src = d.img; i.alt = ''; i.draggable = false; i.onerror = () => { i.remove(); im.textContent = '🎁'; }; im.append(i); } else im.textContent = '🎁'; return im; };
+// asks Twitch for the account's state again and waits for the answer; g = the game whose link is in question
+let checking = false;
+async function recheck(g) {
+  if (checking || !S) return;
+  checking = true; spinSync();
+  const before = S.drops.fetchedAt; let ok = false;
+  if (await op({ op: 'refresh' })) {
+    for (let i = 0; i < 45; i++) {
+      if (S.drops.fetchedAt !== before) { ok = true; break; }
+      if (!S.drops.refreshing && S.drops.err) break;
+      await new Promise((go) => setTimeout(go, 700)); await load();
+    }
+  }
+  checking = false; spinSync();
+  if (!ok) { toast(tr('camps.err')); return; }
+  if (!g) { toast(tr('toast.refreshed')); return; }
+  const now = S.drops.games.concat(S.drops.queue, S.drops.tracked, S.drops.waiting || []).find((x) => x.id === g.id);
+  toast(tr(now && now.unlinked ? 'toast.notLinked' : 'toast.linked', { name: g.name }), 4500);
+  if (detailId) loadDetail();
+}
+function spinSync() { document.querySelectorAll('[data-recheck]').forEach((b) => { b.classList.toggle('spin', checking); b.disabled = checking; }); }
+function recheckBtn(g, mini) {
+  const b = mini ? iconBtn('ib mini', 'redo', tr('wait.recheckTip')) : el('button', 'btn small');
+  if (!mini) { b.type = 'button'; b.title = tr('wait.recheckTip'); b.append(ico('redo'), el('span', '', tr('wait.recheck'))); }
+  b.dataset.recheck = g.id; b.classList.toggle('spin', checking); b.disabled = checking;
+  b.onclick = (ev) => { ev.stopPropagation(); recheck(g); };
+  return b;
+}
+// "account not linked": where to link it, and a button that checks again
+function linkPill(g) {
+  const w = el('span', 'lkp'), a = el(g.link ? 'a' : 'span', 'pill bad', tr('stt.nolink'));
+  if (g.link) { a.href = g.link; a.target = '_blank'; a.title = tr('q.linkTip'); a.onclick = (ev) => ev.stopPropagation(); }
+  w.append(a, recheckBtn(g, true)); return w;
+}
+async function claimAll(g, btn) {
+  btn.disabled = true; let n = 0;
+  for (const d of g.drops) if (d.why !== 'link') { const r = await op({ op: 'claimDrop', name: d.id }); if (r && r.result === 'ok') n++; }
+  btn.disabled = false; toast(n ? tr('toast.claimed', { n }) : tr('toast.claimFail'), 4000);
+}
+const REMIND = [0, 10, 15, 30, 60, 120, 240];
+function remindSelect(v) {
+  const sel = el('select'); sel.setAttribute('aria-label', tr('nt.remind'));
+  for (const m of [...new Set(REMIND.concat(v))].sort((a, b) => a - b)) { const o = el('option', '', m ? mins(m) : tr('wait.never')); o.value = m; o.selected = m === v; sel.append(o); }
+  sel.onchange = () => op({ op: 'settings', patch: { ntRemind: Number(sel.value) } }); return sel;
+}
+function renderWaiting(s) {
+  const list = s.drops.waiting || [], set = s.settings, loud = list.filter((g) => !g.muted);
+  $('nClaim').hidden = !loud.length;
+  if (changed('waitbox', [list, set.autoClaim, set.ntRemind, set.ntOn && set.ntLink, LANG])) {
+    const box = $('waitBox'); box.textContent = ''; box.hidden = !list.length; box.classList.toggle('quiet', !loud.length);
+    if (list.length) {
+      const h = el('div', 'wb-h'), t = el('div', 'wb-t'); t.append(el('b', '', tr('claim.ready') + ' · ' + list.reduce((n, g) => n + g.drops.length, 0)), el('span', '', tr('wait.sub')));
+      const rm = el('label', 'wb-r'); if (s.notify && set.ntOn && set.ntLink) rm.append(tr('wait.remind'), remindSelect(set.ntRemind));
+      h.append(el('i', 'cb-bang', '!'), t, rm); box.append(h);
+    }
+    for (const g of list) {
+      const row = el('div', 'wrow' + (g.muted ? ' muted' : '')), t = el('div', 'txt'), why = g.unlinked ? 'link' : g.drops[0].why;
+      const until = g.end > Date.now() ? tr('camps.until', { when: when(g.end) }) + ' · ' + left(g.end) : '';
+      t.append(el('div', 'nm', g.name), el('div', 'sb', tr('wait.' + why)), el('div', 'sb', until));
+      const chips = el('div', 'wchips'); for (const d of g.drops) { const c = el('div', 'wchip'); c.title = d.name + '\n' + d.camp; c.append(dropImg(d), el('span', '', d.name || tr('drop.noname'))); chips.append(c); }
+      t.append(chips);
+      const acts = el('div', 'wacts');
+      const go = el('a', 'btn small', tr('claim.open')); go.href = INVENTORY; go.target = '_blank';
+      if (g.drops.some((d) => d.why !== 'link')) { const b = el('button', 'btn small primary', tr('wait.claim')); b.type = 'button'; b.onclick = () => claimAll(g, b); acts.append(b); } else go.classList.add('primary'); if (why === 'manual') { const au = el('button', 'btn small', tr('claim.auto')); au.type = 'button'; au.onclick = () => op({ op: 'settings', patch: { autoClaim: true } }); acts.append(au); }
+      acts.append(go);
+      if (g.unlinked) { if (g.link) { const a = el('a', 'btn small', tr('wait.connect')); a.href = g.link; a.target = '_blank'; acts.append(a); } acts.append(recheckBtn(g)); }
+      const mute = iconBtn('ib', g.muted ? 'belloff' : 'bell', tr(g.muted ? 'wait.unmute' : 'wait.mute')); mute.onclick = () => op({ op: 'waitMute', name: g.id, on: !g.muted });
+      if (s.notify && set.ntOn && set.ntLink) acts.append(mute);
+      row.append(art(g.art), t, acts); box.append(row);
+    }
+  }
+  if (changed('claimbar', [loud.map((g) => [g.id, g.drops.length]), LANG])) { // the same, in one line, on the overview
+    const bar = $('claimBar'); bar.textContent = ''; bar.hidden = !loud.length;
+    if (loud.length) {
+      const arts = el('div', 'cb-arts'); for (const g of loud.slice(0, 5)) { const a = art(g.art); a.title = g.name; arts.append(a); }
+      const tx = el('div', 'cb-tx'); tx.append(el('b', '', tr('claim.ready') + ' · ' + loud.reduce((n, g) => n + g.drops.length, 0)), el('span', '', loud.map((g) => g.name).join(' · ')));
+      const show = el('button', 'btn small', tr('wait.show')); show.type = 'button'; show.onclick = () => showTab('drops');
+      const go = el('a', 'btn small primary', tr('claim.open')); go.href = INVENTORY; go.target = '_blank';
+      const btns = el('div', 'cb-btns'); btns.append(show, go);
+      bar.append(el('i', 'cb-bang', '!'), arts, tx, btns);
+    }
+  }
+}
+function renderNow(cur) {
+  const n = $('nowStrip'); n.hidden = !cur;
+  if (!changed('nowstrip', [cur && [cur.gameId || cur.game, cur.drop, cur.cur, cur.req, cur.img, cur.channel], LANG]) || !cur) return;
+  n.textContent = ''; const t = el('div', 'txt'), l = el('div', 'sb'); l.append(tr('farm.now') + ': ', el('b', '', cur.drop || '…'));
+  const bar = el('div', 'bar live'), fill = el('div'); fill.style.width = (cur.req ? Math.min(100, cur.cur / cur.req * 100) : 3) + '%'; bar.append(fill);
+  t.append(el('div', 'nm', cur.game), l, bar);
+  const w = el('div', 'nw'); w.append(el('b', '', cur.req ? tr('drop.of', { a: mins(cur.cur), b: mins(cur.req) }) : ''), tr('q.watching', { ch: cur.channel }));
+  n.append(art(cur.art), ...(cur.drop ? [dropImg(cur)] : []), t, w); n.onclick = () => showSub('drops', 'queue');
+}
+
 // one reward: picture, what it is, how much watching it needs, where it stands
 // a time that may be today: "15:00" within a day, the date otherwise
 const soonT = (ms) => (ms - Date.now() < 86400000 ? new Date(ms).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' }) : when(ms));
@@ -1325,12 +1461,12 @@ function dropCard(d, live) {
   c.append(im, t); return c;
 }
 // one campaign: name, deadline, account link, where it can be watched, every reward
-function campBlock(c, liveDropId) {
+function campBlock(c, liveDropId, game) {
   const b = el('div', 'camp');
   const top = el('div', 'camp-top'); top.append(el('h3', '', c.name || tr('camp.default')));
   top.append(el('span', 'pill' + (c.active ? '' : ' wait'), c.active ? left(c.end) : tr('camp.start', { when: when(c.start) })));
   if (c.quest) { const a = el(c.link ? 'a' : 'span', 'pill run', tr('camp.quest')); if (c.link) { a.href = c.link; a.target = '_blank'; } top.append(a); }
-  else if (c.linked) top.append(el('span', 'pill ok', tr('camp.linked'))); else { const a = el(c.link ? 'a' : 'span', 'pill bad', tr(c.link ? 'camp.unlinkedLink' : 'camp.unlinked')); if (c.link) { a.href = c.link; a.target = '_blank'; } top.append(a); }
+  else if (c.linked) top.append(el('span', 'pill ok', tr('camp.linked'))); else { const a = el(c.link ? 'a' : 'span', 'pill bad', tr(c.link ? 'camp.unlinkedLink' : 'camp.unlinked')); if (c.link) { a.href = c.link; a.target = '_blank'; } top.append(a); if (game) top.append(recheckBtn(game, true)); }
   b.append(top);
   const f = el('div', 'facts');
   const fact = (k, v) => { const s = el('span'); s.append(k + ' '); s.append(el('b', '', v)); f.append(s); };
@@ -1414,7 +1550,7 @@ function renderDetail() {
   const farming = cur && S.drops.queue.concat(S.drops.tracked).some((q) => q.farming && q.id === g.id);
   const liveDrop = farming ? liveDropOf(g.camps, cur) : '';
   if (!g.camps.length) body.append(el('div', 'empty', tr('det.none')));
-  for (const c of g.camps) body.append(campBlock(c, liveDrop));
+  for (const c of g.camps) body.append(campBlock(c, liveDrop, g));
   const ref = { id: g.id, slug: g.slug, name: g.name, art: g.art };
   const bq = el('button', 'btn' + (g.queued ? '' : ' primary'), g.queued ? tr('det.unqueue', { n: g.queued }) : tr('det.queue'));
   bq.onclick = async () => { await op({ op: 'queueToggle', game: ref }); loadDetail(); };
@@ -1499,21 +1635,7 @@ function render() {
       box.append(d);
     }
   }
-  farmCard($('farmHome'), cur); farmCard($('farm'), cur);
-  // drops waiting to be claimed: a bar on the overview, a "!" on the Drops tab
-  const waiting = (s.drops.games || []).filter((g) => g.status === 'claim');
-  $('nClaim').hidden = !waiting.length;
-  if (changed('claimbar', [waiting.map((g) => g.id), s.settings.autoClaim, LANG])) {
-    const bar = $('claimBar'); bar.textContent = ''; bar.hidden = !waiting.length;
-    if (waiting.length) {
-      const arts = el('div', 'cb-arts'); for (const g of waiting.slice(0, 5)) { const a = art(g.art); a.title = g.name; arts.append(a); }
-      const tx = el('div', 'cb-tx'); tx.append(el('b', '', tr('claim.title')), el('span', '', waiting.map((g) => g.name).join(' · ')));
-      const go = el('a', 'btn small primary', tr('claim.open')); go.href = 'https://www.twitch.tv/drops/inventory'; go.target = '_blank';
-      const btns = el('div', 'cb-btns'); btns.append(go);
-      if (!s.settings.autoClaim) { const au = el('button', 'btn small', tr('claim.auto')); au.type = 'button'; au.onclick = () => op({ op: 'settings', patch: { autoClaim: true } }); btns.append(au); }
-      bar.append(el('i', 'cb-bang', '!'), arts, tx, btns);
-    }
-  }
+  farmCard($('farmHome'), cur); renderWaiting(s); renderNow(cur);
 
   // channel lists (Twitch and Kick look the same)
   chanList($('chanList'), 'chans', chans, seen.chan, 'toggleChannel', 'removeChannel', tr('ch.empty'));
@@ -1549,24 +1671,33 @@ function render() {
   const q = $('campSearch').value.trim().toLowerCase();
   const games = s.drops.games.filter((g) => !q || g.name.toLowerCase().includes(q) || (g.names || '').toLowerCase().includes(q)); // by game or by campaign name
   $('campInfo').textContent = s.drops.fetchedAt ? tr('camps.info', { n: s.drops.games.length, time: new Date(s.drops.fetchedAt).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' }) }) : '';
-  if (changed('camps', [games, s.drops.fetchedAt > 0, s.drops.err, s.drops.current && [s.drops.current.gameId, s.drops.current.dropId, s.drops.current.channel]])) {
+  if (changed('camps', [games, !!q, s.drops.fetchedAt > 0, s.drops.err, s.drops.current && [s.drops.current.gameId, s.drops.current.dropId, s.drops.current.channel]])) {
     const list = $('campList'); list.textContent = '';
+    const secs = {}; // what can be earned, what starts later, and the finished ones folded at the bottom
+    for (const k of ['open', 'soon', 'done']) {
+      const sec = el('div', 'gridsec'), grid = el('div', 'grid'); secs[k] = { sec, grid, n: 0 };
+      if (k === 'done') {
+        const h = el('button', 'qsec btnsec' + (doneOpen || q ? ' open' : '')); h.type = 'button'; h.append(el('span'), ico('chev')); grid.hidden = !(doneOpen || q); grid.style.display = grid.hidden ? 'none' : '';
+        h.onclick = () => { doneOpen = !doneOpen; h.classList.toggle('open', doneOpen); grid.style.display = doneOpen ? '' : 'none'; }; sec.append(h);
+      } else sec.append(el('div', 'qsec'));
+      sec.append(grid);
+    }
     if (!s.drops.fetchedAt) list.append(el('div', 'empty', s.drops.err ? tr('camps.err') : tr('camps.loading')));
     else if (!games.length) list.append(el('div', 'empty', q ? tr('camps.noMatch') : tr('camps.none')));
     const quests = $('questList'); quests.textContent = '';
     const banners = games.filter((g) => g.quest), cur = s.drops.current;
-    $('questHead').hidden = $('gamesHead').hidden = !banners.length; $('gamesHead').hidden = $('gamesHead').hidden || banners.length === games.length;
+    $('questHead').hidden = !banners.length;
     games.forEach((g, i) => {
       const ref = { id: g.id, slug: g.slug, name: g.name, art: g.art };
       const track = () => op({ op: 'trackToggle', game: ref }).then(() => toast(tr(g.tracked ? 'toast.untracked' : 'toast.tracked', { name: g.name })));
       const info = iconBtn('ib', 'info', tr('camps.infoTip')); info.onclick = (ev) => { ev.stopPropagation(); openDetail(g.id); };
       const star = iconBtn('ib star' + (g.tracked ? ' on' : ''), 'star', g.tracked ? tr('q.untrack') : tr('det.track')); star.onclick = (ev) => { ev.stopPropagation(); track(); };
-      const add = el('button', 'ib add' + (g.queued ? ' on' : '')); add.type = 'button'; add.title = g.queued ? tr('q.remove') : tr('det.queue'); if (g.queued) add.textContent = g.queued; else add.append(ico('plus'));
+      const add = el('button', 'ib add' + (g.queued ? ' on' : '')); add.type = 'button'; add.title = g.queued ? tr('q.remove') : tr('det.queue'); if (g.queued) add.textContent = g.queued; else if (g.auto) { add.classList.add('auto'); add.textContent = g.auto; add.title = tr('queue.autoTip') + '\n' + tr('queue.pin'); } else add.append(ico('plus'));
       const col = el('div', 'col2'); col.append(info, star); const acts = el('div', 'gacts'); acts.append(col, add);
       const again = g.quest && g.rewards.some((d) => d.next > Date.now()); // a daily reward waits for its next round: not finished
       const until = g.status === 'done' && !again ? tr('camps.allDone') : g.upcoming ? tr('camp.start', { when: when(g.start) }) : tr('camps.until', { when: when(g.end) }) + ' · ' + left(g.end);
-      const toClaim = g.status === 'claim';
-      const it = el('div', (g.quest ? 'qban' : 'gcard') + (g.queued ? ' q' : '') + (g.status === 'done' && !again ? ' done' : '') + (toClaim ? ' toclaim' : '')); enter(it, seen.camp, g.id, i);
+      const toClaim = g.waiting > 0;
+      const it = el('div', (g.quest ? 'qban' : 'gcard') + (g.queued ? ' q' : g.auto ? ' auto' : '') + (g.status === 'done' && !again ? ' done' : '') + (toClaim ? ' toclaim' : '')); enter(it, seen.camp, g.id, i);
       const txt = el('div', 'txt');
       if (g.quest) { // one of Twitch's own reward campaigns: a wide banner of its own, with every reward in it
         const watching = cur && cur.gameId === g.id;
@@ -1595,7 +1726,8 @@ function render() {
         const main = el('div', 'main'); main.append(who, rws); it.append(main, acts);
       } else {
         txt.append(el('div', 'nm', g.name));
-        if (toClaim) txt.append(el('span', 'pill claimp', '! ' + tr('claim.ready')));
+        if (toClaim) txt.append(el('span', 'pill claimp', '! ' + tr('claim.ready') + ' · ' + g.waiting));
+        else if (g.unlinked) txt.append(linkPill(g));
         txt.append(el('div', 'sb', g.camps > 1 ? tr('det.many', { n: g.camps }) : g.camp));
         txt.append(el('div', 'sb', until));
         const ga = art(g.art, true); if (toClaim) ga.append(el('i', 'cbang', '!'));
@@ -1603,8 +1735,10 @@ function render() {
       }
       it.onclick = () => op({ op: 'queueToggle', game: ref });
       it.oncontextmenu = (ev) => { ev.preventDefault(); track(); };
-      (g.quest ? quests : list).append(it);
+      if (g.quest) quests.append(it); else { const sec = secs[g.status === 'done' ? 'done' : g.upcoming ? 'soon' : 'open']; sec.n++; sec.grid.append(it); }
     });
+    const heads = { open: 'camps.games', soon: 'stt.upcoming', done: 'stt.done' };
+    for (const k in secs) if (secs[k].n) { const h = secs[k].sec.firstChild; (k === 'done' ? h.firstChild : h).textContent = tr(heads[k]) + ' · ' + secs[k].n; list.append(secs[k].sec); }
   }
 
   // queue + tracked, with every campaign and reward spelled out
@@ -1621,26 +1755,26 @@ function render() {
     txt.append(el('div', 'sb', [line, all ? tr('q.rewards', { a: got, b: all }) : ''].filter(Boolean).join(' · ')));
     let [label, cls] = stOf(g.status);
     if (g.farming) { label = tr('stt.watching'); cls = 'run'; } else if (g.status === 'ready' && g.note === 'nostreams') { label = tr('stt.nostreams'); cls = 'wait'; } else if (g.status === 'ready' && g.note === 'stuck') { label = tr('stt.stuck'); cls = 'wait'; } else if (g.status === 'ready' && !s.settings.dropsOn) { label = tr('stt.off'); }
-    const pill = el(g.status === 'nolink' && g.link ? 'a' : 'span', 'pill ' + cls, label);
-    if (g.status === 'nolink' && g.link) { pill.href = g.link; pill.target = '_blank'; pill.title = tr('q.linkTip'); }
-    const del = iconBtn('icon', 'x', tracked ? tr('q.untrack') : tr('q.remove'));
+    const pill = g.status === 'nolink' ? linkPill(g) : el('span', 'pill ' + cls, label);
+    const del = iconBtn('icon', 'x', tracked || g.auto ? tr('q.untrack') : tr('q.remove'));
     const ref = { id: g.id, slug: g.slug, name: g.name, art: g.art };
-    del.onclick = () => op({ op: tracked ? 'trackToggle' : 'queueToggle', game: ref });
+    del.onclick = () => op({ op: tracked || g.auto ? 'trackToggle' : 'queueToggle', game: ref });
     top.append(tracked ? el('span', 'pos star', '★') : el('span', 'pos', i + 1), art(g.art), txt, pill);
-    if (g.link && g.status !== 'nolink') { // watched anyway; the reward waits for the link
-      const lk = el('a', 'pill bad', tr('stt.nolink')); lk.href = g.link; lk.target = '_blank'; lk.title = tr('q.linkTip'); pill.before(lk);
-    }
+    if (g.unlinked && g.status !== 'nolink') pill.before(linkPill(g)); // watched anyway; the reward waits for the link
+    if (g.waiting) pill.before(el('span', 'pill claimp', '! ' + tr('claim.ready') + ' · ' + g.waiting));
     it.append(top);
     if (active.length) { // campaigns and rewards stay folded until the row is clicked
       const body = el('div', 'body'); const liveDrop = g.farming ? liveDropOf(active, cur) : '';
-      for (const c of active) body.append(campBlock(c, liveDrop));
+      for (const c of active) body.append(campBlock(c, liveDrop, g));
       it.append(body);
+      if (g.farming && !tracked && !opened.has(g.id)) { opened.add(g.id); unfolded.add('q:' + g.id); }
       const key = (tracked ? 't:' : 'q:') + g.id, chev = iconBtn('icon chev', 'chev', tr('q.details'));
       const flip = () => { if (unfolded.has(key)) unfolded.delete(key); else unfolded.add(key); it.classList.toggle('open', unfolded.has(key)); };
       it.classList.toggle('open', unfolded.has(key)); top.classList.add('fold');
-      top.onclick = (ev) => { if (!ev.target.closest('a, .icon:not(.chev)')) flip(); };
+      top.onclick = (ev) => { if (!ev.target.closest('a, .ib, .icon:not(.chev)')) flip(); };
       top.append(chev);
     }
+    if (g.auto) { const pin = iconBtn('icon', 'plus', tr('queue.pin')); pin.onclick = () => op({ op: 'queueToggle', game: ref }); top.append(pin); }
     top.append(del);
     if (!tracked) it.draggable = true;
     return it;
@@ -1648,7 +1782,10 @@ function render() {
   if (!dragging && changed('queue', [s.drops.queue, s.settings.dropsOn, cur && cur.drop])) {
     const list = $('queueList'); list.textContent = '';
     if (!s.drops.queue.length) list.append(el('div', 'empty', tr('q.empty')));
-    s.drops.queue.forEach((g, i) => list.append(qitem(g, i, seen.queue, false)));
+    s.drops.queue.forEach((g, i) => {
+      if (g.auto && !(s.drops.queue[i - 1] || {}).auto) { const h = el('div', 'qsec', '★ ' + tr('queue.auto')); h.title = tr('queue.autoTip'); list.append(h); }
+      list.append(qitem(g, i, seen.queue, false));
+    });
   }
   if (changed('track', s.drops.tracked)) {
     const list = $('trackList'); list.textContent = '';
@@ -2060,7 +2197,7 @@ const isTracked = (it) => !!S && S.drops.tracked.some((g) => g.id === it.id);
 suggest($('trackInput'), 'game', async (it) => { if (isTracked(it)) { toast(tr('ac.tracked')); return; } const r = await op({ op: 'trackToggle', game: { id: it.id, slug: it.slug, name: it.name, art: it.art } }); if (r) toast(tr('toast.tracked', { name: it.name })); }, isTracked);
 $('kickLogout').onclick = () => op({ op: 'kickLogout' });
 $('campSearch').oninput = () => render();
-$('refresh').onclick = () => { op({ op: 'refresh' }); toast(tr('toast.refreshing')); };
+$('refresh').dataset.recheck = '1'; $('refresh').onclick = () => recheck();
 $('loginBtn').onclick = () => op({ op: 'login' });
 $('loginManual').onclick = () => op({ op: 'loginManual' });
 $('toManual').onclick = () => op({ op: 'loginManual' });

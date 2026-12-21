@@ -170,7 +170,7 @@ func buildCampaign(inv, det, dash any, claimed map[string]time.Time) *Campaign {
 	}
 	c := &Campaign{
 		ID: str(pick("id")), Name: str(pick("name")), Status: str(pick("status")),
-		Start: parseTime(pick("startAt")), End: parseTime(pick("endAt")), LinkURL: str(pick("accountLinkURL")),
+		Start: parseTime(pick("startAt")), End: parseTime(pick("endAt")), LinkURL: linkPage(str(pick("accountLinkURL"))),
 	}
 	c.Game = gameRef(game)
 	if dg := dig(det, "game"); dg != nil { // details carry the fuller game record
@@ -367,7 +367,6 @@ func (e *Engine) setDropsErr(err error) {
 
 // claimDrops claims every finished, unclaimed drop (only for linked game accounts).
 func (e *Engine) claimDrops(now time.Time) {
-	_, uid, _, _ := e.c.auth()
 	type job struct {
 		c *Campaign
 		d *Drop
@@ -394,29 +393,37 @@ func (e *Engine) claimDrops(now time.Time) {
 	}
 	e.mu.Unlock()
 	for _, j := range jobs {
-		id := j.d.ClaimID
-		if id == "" {
-			id = uid + "#" + firstNonEmpty(j.d.part, j.c.ID) + "#" + j.d.ID
-		}
-		data, err := e.c.gqlOne("DropsPage_ClaimDropRewards", map[string]any{"input": map[string]any{"dropInstanceID": id}})
-		status := str(dig(data, "claimDropRewards", "status"))
-		e.mu.Lock()
-		if err == nil && (status == "ELIGIBLE_FOR_ALL" || status == "DROP_INSTANCE_ALREADY_CLAIMED") {
-			j.d.Claimed = true
-			e.drops.claimedAt[j.d.ID] = now
-			if next := now.Add(iv(10 * time.Second)); j.c.Quest && next.Before(e.drops.nextFetch) {
-				e.drops.nextFetch = next // a daily reward: read when its next round opens
-			}
-			e.mu.Unlock()
-			e.hist.claimed(j.c, j.d, now)
-			e.log.OK("L.claimed", j.d.Name, j.c.Game.Name)
-			continue
-		}
-		e.drops.claimFail[j.d.ID]++
-		e.mu.Unlock()
-		e.gqlErr("claim drop", err)
-		e.log.Warn("L.claimFail", j.d.Name, j.c.Game.Name, status)
+		e.claimDrop(j.c, j.d, now)
 	}
+}
+
+// claimDrop asks Twitch for one earned drop and says whether it was given.
+func (e *Engine) claimDrop(c *Campaign, d *Drop, now time.Time) bool {
+	_, uid, _, _ := e.c.auth()
+	id := d.ClaimID
+	if id == "" {
+		id = uid + "#" + firstNonEmpty(d.part, c.ID) + "#" + d.ID
+	}
+	data, err := e.c.gqlOne("DropsPage_ClaimDropRewards", map[string]any{"input": map[string]any{"dropInstanceID": id}})
+	status := str(dig(data, "claimDropRewards", "status"))
+	e.mu.Lock()
+	if err == nil && (status == "ELIGIBLE_FOR_ALL" || status == "DROP_INSTANCE_ALREADY_CLAIMED") {
+		d.Claimed = true
+		e.drops.claimedAt[d.ID] = now
+		delete(e.drops.claimFail, d.ID)
+		if next := now.Add(iv(10 * time.Second)); c.Quest && next.Before(e.drops.nextFetch) {
+			e.drops.nextFetch = next // a daily reward: read when its next round opens
+		}
+		e.mu.Unlock()
+		e.hist.claimed(c, d, now)
+		e.log.OK("L.claimed", d.Name, c.Game.Name)
+		return true
+	}
+	e.drops.claimFail[d.ID]++
+	e.mu.Unlock()
+	e.gqlErr("claim drop", err)
+	e.log.Warn("L.claimFail", d.Name, c.Game.Name, status)
+	return false
 }
 
 func sameGame(a, b GameRef) bool {
@@ -523,6 +530,7 @@ func (e *Engine) candidates() []GameRef {
 }
 
 func (e *Engine) dropsStep(now time.Time) {
+	e.remindStep(now)
 	e.mu.Lock()
 	on := e.set.DropsOn
 	need := e.drops.force || !now.Before(e.drops.nextFetch)
@@ -1081,22 +1089,56 @@ func (e *Engine) queueToggle(g GameRef) {
 	e.poke()
 }
 
+// queueReorder takes the order of the whole queue as shown: the games put there by hand and, after them, the
+// tracked games that joined by themselves. A tracked game dropped in front of a hand-picked one becomes
+// hand-picked too; the ones left behind the last of those keep to the tracked list, in the order given.
 func (e *Engine) queueReorder(ids []string) {
 	e.mu.Lock()
-	pos := map[string]int{}
-	for i, id := range ids {
-		pos[id] = i + 1
+	hand, tracked := map[string]GameRef{}, map[string]GameRef{}
+	for _, g := range e.set.Queue {
+		hand[g.ID] = g
 	}
-	sort.SliceStable(e.set.Queue, func(a, b int) bool {
-		pa, pb := pos[e.set.Queue[a].ID], pos[e.set.Queue[b].ID]
-		if pa == 0 {
-			pa = 1 << 30
+	for _, g := range e.set.Tracked {
+		tracked[g.ID] = g
+	}
+	last := -1
+	for i, id := range ids {
+		if _, ok := hand[id]; ok {
+			last = i
 		}
-		if pb == 0 {
-			pb = 1 << 30
+	}
+	var queue []GameRef
+	tail := []string{}
+	placed := map[string]bool{}
+	for i, id := range ids {
+		if placed[id] {
+			continue
 		}
-		return pa < pb
-	})
+		if g, ok := hand[id]; ok {
+			queue, placed[id] = append(queue, g), true
+		} else if g, ok := tracked[id]; ok && i < last {
+			queue, placed[id] = append(queue, g), true
+		} else if ok {
+			tail, placed[id] = append(tail, id), true
+		}
+	}
+	for _, g := range e.set.Queue { // added meanwhile
+		if !placed[g.ID] {
+			queue = append(queue, g)
+		}
+	}
+	e.set.Queue = queue
+	inTail := map[string]bool{}
+	for _, id := range tail {
+		inTail[id] = true
+	}
+	n := 0
+	for i, g := range e.set.Tracked { // only the shown ones trade places
+		if inTail[g.ID] && n < len(tail) {
+			e.set.Tracked[i] = tracked[tail[n]]
+			n++
+		}
+	}
 	e.drops.nextPick = time.Time{}
 	e.saveSettings()
 	e.mu.Unlock()

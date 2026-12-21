@@ -41,7 +41,7 @@
   const CAMPS = [
     camp('R1', 'Apex Legends | Godzilla', 'g21', true, { login: 'playapex', name: 'PlayApex' }, [drop('ax1', 'Godzilla Weapon Charm', 60)], 17),
     camp('R3', 'Quadra Paintjobs', 'g23', true, { login: 'cdprojektred', name: 'CDPROJEKTRED' }, [drop('cp1', 'Quadra Paintjobs', 120, 47, false, 'cp1')], 5),
-    camp('R4', 'Delta Force Drops', 'g24', false, { login: 'deltaforcegame', name: 'DeltaForceGame' }, many('df', 2, 60), 12),
+    camp('R4', 'Delta Force Drops', 'g24', false, { login: 'deltaforcegame', name: 'DeltaForceGame' }, many('df', 2, (i) => i * 60).map((d) => ({ ...d, cur: d.id === 'df1' ? 60 : 25 })), 12),
     camp('R6', 'V7.2 Genshin Impact Drops', 'g25', true, { login: 'genshinimpactofficial', name: 'GenshinImpactOfficial' }, [drop('gi1', 'Primogem ×30', 60)], 10),
     camp('R7', 'Twitch Drops', 'g26', true, { login: 'rainbow6', name: 'Rainbow6' }, many('r6', 6, 60, 'r6'), 3),
     camp('R8', 'Twitch Drops', 'g27', true, { login: 'seaofthieves', name: 'SeaOfThieves' }, sot, 1),
@@ -54,10 +54,10 @@
 
   const S = {
     auth: { state: 'ok', login: 'viewer', note: '', mode: 'auto' },
-    set: { pointsOn: true, chatOn: true, dropsOn: true, autoClaim: true, rotateMin: 0, stallMin: 15, autostart: false, openOnStart: true, kickOn: true, kickMax: 2, autoUpdate: true, ntOn: true, ntSound: true, ntLink: true, ntNew: true, ntUpdate: true, lang: 'auto' },
+    set: { pointsOn: true, chatOn: true, dropsOn: true, autoClaim: true, rotateMin: 0, stallMin: 15, autostart: false, openOnStart: true, kickOn: true, kickMax: 2, autoUpdate: true, ntOn: true, ntSound: true, ntLink: true, ntRemind: 30, ntNew: true, ntUpdate: true, lang: 'auto' },
     chans: ['h2p_gucio', 'izakooo', 'ewroon', 'pago3'].map((l) => ({ login: l, on: true })),
     kick: { state: 'ok', user: 'viewer_k', login: false, chans: ['delordione', 'azdus', 'demonzz1', 'pajalock'].map((l) => ({ login: l, on: true })) },
-    queue: [], tracked: [], cur: null, upd: { state: '', checked: 0 }, tick: 0,
+    queue: [], tracked: [], muted: {}, refreshing: false, fetchedAt: START, cur: null, upd: { state: '', checked: 0 }, tick: 0,
   };
   const lang = () => (LANGS.includes(S.set.lang) ? S.set.lang : siteLang);
   const twOf = (l) => TWITCH.find((c) => c.login === l), kkOf = (l) => KICK.find((c) => c.login === l);
@@ -77,10 +77,15 @@
   const campView = (c) => ({ id: c.id, name: c.name, start: c.start, end: c.end, active: true, linked: c.linked, link: c.link, channels: [], channelCount: 0,
     drops: c.drops.map((d) => dropView(c, d)), left: c.drops.reduce((n, d) => n + (d.claimed || d.cur >= d.req ? 0 : d.req - Math.floor(d.cur)), 0) });
   const queuePos = (id) => S.queue.indexOf(id) + 1;
+  // tracked games with something to earn join the queue by themselves, after the ones picked by hand
+  const autoQueue = () => S.tracked.filter((id) => !S.queue.includes(id) && status(id) === 'ready');
+  const unlinked = (id) => campsOf(id).find((c) => !c.linked && c.drops.some((d) => !d.claimed));
+  const waitingOf = (id) => campsOf(id).flatMap((c) => c.drops.filter((d) => !d.claimed && d.cur >= d.req && (!c.linked || !S.set.autoClaim)).map((d) => ({ id: d.id, name: d.name, img: d.img, req: d.req, camp: c.name, why: c.linked ? 'manual' : 'link', end: c.end })));
+  const waiting = () => Object.values(GAMES).map((g) => ({ id: g.id, slug: g.slug, name: g.name, art: g.art, drops: waitingOf(g.id), unlinked: !!unlinked(g.id), link: (unlinked(g.id) || {}).link || '', muted: !!S.muted[g.id] })).filter((g) => g.drops.length).map((g) => ({ ...g, end: Math.min(...g.drops.map((d) => d.end)) }));
   function entry(id) {
     const g = GAMES[id], cs = campsOf(id), farming = !!S.cur && S.cur.game === id;
     return { id: g.id, slug: g.slug, name: g.name, art: g.art, status: status(id), note: '', farming, channel: farming ? S.cur.camp.ch.name : '',
-      drops: cs.flatMap((c) => c.drops.map((d) => dropView(c, d))), camps: cs.map(campView), link: (cs.find((c) => !c.linked) || {}).link || '',
+      drops: cs.flatMap((c) => c.drops.map((d) => dropView(c, d))), camps: cs.map(campView), link: (unlinked(id) || {}).link || '', unlinked: !!unlinked(id), waiting: waitingOf(id).length,
       end: cs.length ? Math.min(...cs.map((c) => c.end)) : 0, tracked: S.tracked.includes(id), queued: queuePos(id) };
   }
   function pickFarm() {
@@ -134,7 +139,8 @@
     const kchannels = S.kick.chans.map((c) => { const t = kkOf(c.login); return { login: c.login, name: t.name, img: t.img, on: c.on, online: t.online, watching: kw.includes(c.login), game: t.game, balance: t.balance, balKnown: t.known,
       earned: t.earned, missing: !t.known, watchedMin: Math.floor(t.watchedSec / 60) }; });
     const games = Object.values(GAMES).filter((g) => campsOf(g.id).length).map((g) => { const cs = campsOf(g.id); return { id: g.id, slug: g.slug, name: g.name, art: g.art, camps: cs.length, camp: cs[0].name,
-      end: Math.min(...cs.map((c) => c.end)), upcoming: false, start: cs[0].start, status: status(g.id), queued: queuePos(g.id), tracked: S.tracked.includes(g.id) }; }).sort((a, b) => a.name.localeCompare(b.name));
+      end: Math.min(...cs.map((c) => c.end)), upcoming: false, start: cs[0].start, status: status(g.id), queued: queuePos(g.id), tracked: S.tracked.includes(g.id),
+      auto: autoQueue().includes(g.id) ? S.queue.length + autoQueue().indexOf(g.id) + 1 : 0, waiting: waitingOf(g.id).length, unlinked: !!unlinked(g.id), link: (unlinked(g.id) || {}).link || '' }; }).sort((a, b) => a.name.localeCompare(b.name));
     let current = null;
     if (S.cur) { const g = GAMES[S.cur.game], d = S.cur.drop; current = { game: g.name, art: g.art, channel: S.cur.camp.ch.name, login: S.cur.camp.ch.login, since: S.cur.since, drop: d.name, cur: Math.floor(d.cur), req: d.req, img: d.img, dropId: d.id, camps: [campView(S.cur.camp)] }; }
     const all = (list) => list.reduce((n, c) => n + c.earned, 0);
@@ -145,7 +151,8 @@
       points: { channels, earned: all(channels), claims: channels.reduce((n, c) => n + c.claims, 0), watching: w.length },
       chat: { state: signed && S.set.chatOn ? 'on' : 'off', joined: signed && S.set.chatOn ? S.chans.filter((c) => c.on).length : 0 },
       kick: { state: S.kick.state === 'ok' && !S.set.kickOn ? 'off' : S.kick.state, user: S.kick.user, on: S.set.kickOn, max: S.set.kickMax, channels: kchannels, earned: all(kchannels), watching: kw.length, login: S.kick.login, loginNote: '' },
-      drops: { fetchedAt: signed ? START : 0, err: '', games: signed ? games : [], queue: S.queue.map(entry), tracked: S.tracked.map(entry), current },
+      notify: true,
+      drops: { fetchedAt: signed ? S.fetchedAt : 0, refreshing: S.refreshing, waiting: signed ? waiting() : [], err: '', games: signed ? games : [], queue: S.queue.map(entry).concat(autoQueue().map((id) => ({ ...entry(id), auto: true }))), tracked: S.tracked.map(entry), current },
       log: log.slice(),
     };
   }
@@ -195,7 +202,14 @@
         break;
       }
       case 'queueToggle': toggle(S.queue, (q.game || {}).id); break;
-      case 'queueReorder': reorder(S.queue, q.order || [], (id) => id); break;
+      case 'queueReorder': { // a tracked game dropped in front of a hand-picked one becomes hand-picked too
+        const o = q.order || [], last = Math.max(-1, ...S.queue.map((id) => o.indexOf(id)));
+        const tail = o.filter((id, i) => i > last && S.tracked.includes(id) && !S.queue.includes(id));
+        S.queue = o.filter((id, i) => S.queue.includes(id) || (i < last && S.tracked.includes(id)));
+        let n = 0; S.tracked = S.tracked.map((id) => (tail.includes(id) ? tail[n++] : id)); break;
+      }
+      case 'claimDrop': { const d = CAMPS.filter((c) => c.linked).flatMap((c) => c.drops).find((x) => x.id === q.name && x.cur >= x.req); if (d) { d.claimed = true; out.result = 'ok'; } else out.result = 'fail'; break; }
+      case 'waitMute': S.muted[q.name] = !!q.on; break;
       case 'trackToggle': toggle(S.tracked, (q.game || {}).id); break;
       case 'settings':
         for (const k in q.patch || {}) {
@@ -204,13 +218,15 @@
           else if (k === 'lang') S.set.lang = LANGS.includes(v) ? v : 'auto';
           else if (k === 'kickMax') S.set.kickMax = Math.min(5, Math.max(1, Number(v) || 1));
           else if (k === 'rotateMin') S.set.rotateMin = Math.min(720, Math.max(0, Number(v) || 0));
+          else if (k === 'ntRemind') S.set.ntRemind = Math.min(1440, Math.max(0, Number(v) || 0));
           else if (k === 'stallMin') S.set.stallMin = Math.min(120, Math.max(5, Number(v) || 5));
           else if (k in S.set) S.set[k] = !!v;
         }
         loadDict(lang()); break;
       case 'updateCheck': case 'updateInstall': S.upd.state = 'checking'; setTimeout(() => { S.upd = { state: 'current', checked: Date.now() }; }, 900); break;
       case 'clearLog': log.length = 0; break;
-      case 'refresh': case 'quit': break;
+      case 'refresh': S.refreshing = true; setTimeout(() => { S.refreshing = false; S.fetchedAt = Date.now(); }, 1200); break;
+      case 'quit': break;
       default: out.ok = false;
     }
     pickFarm();
