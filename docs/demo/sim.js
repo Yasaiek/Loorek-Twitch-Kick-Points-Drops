@@ -57,7 +57,7 @@
     set: { pointsOn: true, chatOn: true, dropsOn: true, autoClaim: true, rotateMin: 0, stallMin: 15, autostart: false, openOnStart: true, kickOn: true, kickMax: 2, autoUpdate: true, ntOn: true, ntSound: true, ntGame: true, ntLink: true, ntRemind: 30, ntNew: true, ntUpdate: true, lang: 'auto' },
     chans: ['h2p_gucio', 'izakooo', 'ewroon', 'pago3'].map((l) => ({ login: l, on: true })),
     kick: { state: 'ok', user: 'viewer_k', login: false, chans: ['delordione', 'azdus', 'demonzz1', 'pajalock'].map((l) => ({ login: l, on: true })) },
-    queue: [], tracked: [], muted: {}, refreshing: false, fetchedAt: START, cur: null, upd: { state: '', checked: 0 }, tick: 0,
+    queue: [], tracked: [], muted: {}, hidden: {}, refreshing: false, fetchedAt: START, cur: null, upd: { state: '', checked: 0 }, tick: 0,
   };
   const lang = () => (LANGS.includes(S.set.lang) ? S.set.lang : siteLang);
   const twOf = (l) => TWITCH.find((c) => c.login === l), kkOf = (l) => KICK.find((c) => c.login === l);
@@ -80,8 +80,8 @@
   // tracked games with something to earn join the queue by themselves, after the ones picked by hand
   const autoQueue = () => S.tracked.filter((id) => !S.queue.includes(id) && status(id) === 'ready');
   const unlinked = (id) => campsOf(id).find((c) => !c.linked && c.drops.some((d) => !d.claimed));
-  const waitingOf = (id) => campsOf(id).flatMap((c) => c.drops.filter((d) => !d.claimed && d.cur >= d.req && (!c.linked || !S.set.autoClaim)).map((d) => ({ id: d.id, name: d.name, img: d.img, req: d.req, camp: c.name, why: c.linked ? 'manual' : 'link', end: c.end })));
-  const waiting = () => Object.values(GAMES).map((g) => ({ id: g.id, slug: g.slug, name: g.name, art: g.art, drops: waitingOf(g.id), unlinked: !!unlinked(g.id), link: (unlinked(g.id) || {}).link || '', muted: !!S.muted[g.id] })).filter((g) => g.drops.length).map((g) => ({ ...g, end: Math.min(...g.drops.map((d) => d.end)) }));
+  const waitingOf = (id, mode = 0) => /* 0 shown, 1 hidden, 2 all */ campsOf(id).flatMap((c) => c.drops.filter((d) => !d.claimed && d.cur >= d.req && (!c.linked || !S.set.autoClaim)).map((d) => ({ id: d.id, name: d.name, img: d.img, req: d.req, camp: c.name, why: c.linked ? 'manual' : 'link', end: c.end }))).filter((d) => mode === 2 || !!S.hidden[d.id] === (mode === 1));
+  const waiting = (mode) => Object.values(GAMES).map((g) => ({ id: g.id, slug: g.slug, name: g.name, art: g.art, drops: waitingOf(g.id, mode), unlinked: !!unlinked(g.id), link: (unlinked(g.id) || {}).link || '', muted: !!S.muted[g.id] })).filter((g) => g.drops.length).map((g) => ({ ...g, end: Math.min(...g.drops.map((d) => d.end)) }));
   function entry(id) {
     const g = GAMES[id], cs = campsOf(id), farming = !!S.cur && S.cur.game === id;
     return { id: g.id, slug: g.slug, name: g.name, art: g.art, status: status(id), note: '', farming, channel: farming ? S.cur.camp.ch.name : '',
@@ -152,7 +152,7 @@
       chat: { state: signed && S.set.chatOn ? 'on' : 'off', joined: signed && S.set.chatOn ? S.chans.filter((c) => c.on).length : 0 },
       kick: { state: S.kick.state === 'ok' && !S.set.kickOn ? 'off' : S.kick.state, user: S.kick.user, on: S.set.kickOn, max: S.set.kickMax, channels: kchannels, earned: all(kchannels), watching: kw.length, login: S.kick.login, loginNote: '' },
       notify: true,
-      drops: { fetchedAt: signed ? S.fetchedAt : 0, refreshing: S.refreshing, waiting: signed ? waiting() : [], err: '', games: signed ? games : [], queue: S.queue.map(entry).concat(autoQueue().map((id) => ({ ...entry(id), auto: true }))), tracked: S.tracked.map(entry), current },
+      drops: { fetchedAt: signed ? S.fetchedAt : 0, refreshing: S.refreshing, waiting: signed ? waiting() : [], hidden: signed ? waiting(1) : [], err: '', games: signed ? games : [], queue: S.queue.map(entry).concat(autoQueue().map((id) => ({ ...entry(id), auto: true }))), tracked: S.tracked.map(entry), current },
       log: log.slice(),
     };
   }
@@ -209,6 +209,7 @@
         let n = 0; S.tracked = S.tracked.map((id) => (tail.includes(id) ? tail[n++] : id)); break;
       }
       case 'claimDrop': { const d = CAMPS.filter((c) => c.linked).flatMap((c) => c.drops).find((x) => x.id === q.name && x.cur >= x.req); if (d) { d.claimed = true; out.result = 'ok'; } else out.result = 'fail'; break; }
+      case 'waitHide': Object.keys(GAMES).forEach((id) => waitingOf(id, 2).forEach((d) => { if (d.id === q.name || id === q.name) S.hidden[d.id] = !!q.on; })); break;
       case 'waitMute': S.muted[q.name] = !!q.on; break;
       case 'trackToggle': toggle(S.tracked, (q.game || {}).id); break;
       case 'settings':
@@ -242,6 +243,7 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   window.fetch = async (input, init) => {
     const u = new URL(typeof input === 'string' ? input : input.url, location.href);
+    if (u.pathname.endsWith('/changelog.md')) return realFetch(u.searchParams.get('lang') === 'pl' ? 'changelog.pl.md' : 'changelog.md');
     if (!u.pathname.startsWith('/api/')) return realFetch(input, init);
     await loadDict(lang());
     if (u.pathname === '/api/state') return json(view());

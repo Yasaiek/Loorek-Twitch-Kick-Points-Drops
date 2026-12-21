@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-var version = "0.10.1" // a variable so that test builds can override it
+var version = "0.10.2" // a variable so that test builds can override it
 const appName = "Loorek"
 
 // speed > 1 shortens every waiting time (tests only: DROPOMAT_FAST).
@@ -45,6 +45,7 @@ type Settings struct {
 	ChatOn       bool      `json:"chatOn"`
 	DropsOn      bool      `json:"dropsOn"`
 	AutoClaim    bool      `json:"autoClaim"`
+	HiddenDrops  []string  `json:"hiddenDrops,omitempty"` // waiting drops the user put away (waiting.go)
 	Channels     []ChanCfg `json:"channels"`
 	Queue        []GameRef `json:"queue"`
 	Tracked      []GameRef `json:"tracked"`

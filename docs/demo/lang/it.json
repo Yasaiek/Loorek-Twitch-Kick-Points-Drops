@@ -528,5 +528,19 @@
 "tray.refresh": "Aggiorna i drop",
 "nt.game": "Aspetta mentre gioco",
 "nt.gameHint": "Le notifiche aspettano la chiusura del gioco, così nulla ti disturba. Disattivato = arrivano anche mentre giochi.",
-"nt.playing": "In attesa, è in corso un gioco: {name}"
+"nt.playing": "In attesa, è in corso un gioco: {name}",
+"amb.santa": "Babbo Natale dietro al cursore",
+"amb.santaHint": "Una slitta con le renne segue il cursore e lascia stelle dorate. A dicembre si attiva da sola; l'interruttore vale tutto l'anno.",
+"wait.hide": "Nascondi questi drop (senza «!» né promemoria)",
+"wait.hideOne": "Nascondi questo drop",
+"wait.hidden": "Nascosti",
+"wait.hiddenT": "{name}: spostato in Nascosti",
+"wait.unhide": "Ripristina",
+"nav.watchTip": "Canali guardati ora: {n}",
+"nav.queueTip": "Giochi in coda: {n}",
+"upd.kNew": "Nuovo",
+"upd.kBetter": "Migliorato",
+"upd.kFix": "Corretto",
+"upd.news": "Novità",
+"hist.needTip": "Le ricompense di una campagna contano insieme: per 2 h, 4 h e 6 h bastano 6 h. Una parte può essere stata guardata nei giorni precedenti."
 }

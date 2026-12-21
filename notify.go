@@ -2,6 +2,7 @@ package main
 
 import (
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -283,6 +284,11 @@ func (e *Engine) notifyDrops(now time.Time) {
 				delete(m, id)
 				changed = true
 			}
+		}
+	}
+	if n := len(e.set.HiddenDrops); n > 0 && len(live) > 0 {
+		if e.set.HiddenDrops = slices.DeleteFunc(e.set.HiddenDrops, func(id string) bool { return !live[id] }); len(e.set.HiddenDrops) != n {
+			e.saveSettings()
 		}
 	}
 	ntf.seeded = true

@@ -528,5 +528,19 @@
 "tray.refresh": "Odśwież dropy",
 "nt.game": "Wstrzymaj, gdy gram",
 "nt.gameHint": "Powiadomienia czekają, aż wyłączysz grę, więc nic Ci nie przeszkodzi. Wyłączone = przychodzą też w trakcie gry.",
-"nt.playing": "Teraz wstrzymane, trwa gra: {name}"
+"nt.playing": "Teraz wstrzymane, trwa gra: {name}",
+"amb.santa": "Mikołaj za kursorem",
+"amb.santaHint": "Sanie z reniferami latają za kursorem i sypią złotymi gwiazdkami. W grudniu włączają się same, a przełącznik działa cały rok.",
+"wait.hide": "Ukryj te dropy (bez „!” i przypomnień)",
+"wait.hideOne": "Ukryj ten drop",
+"wait.hidden": "Ukryte",
+"wait.hiddenT": "{name}: przeniesione do Ukrytych",
+"wait.unhide": "Przywróć",
+"nav.watchTip": "Oglądane teraz kanały: {n}",
+"nav.queueTip": "Gry w kolejce: {n}",
+"upd.kNew": "Nowe",
+"upd.kBetter": "Ulepszone",
+"upd.kFix": "Naprawione",
+"upd.news": "Co nowego",
+"hist.needTip": "Nagrody z jednej kampanii liczą się naraz: przy progach 2 h, 4 h i 6 h wystarczy 6 h. Część oglądania mogła być we wcześniejsze dni."
 }

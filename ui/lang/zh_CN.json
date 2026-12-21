@@ -528,5 +528,19 @@
 "tray.refresh": "刷新掉落",
 "nt.game": "玩游戏时暂缓",
 "nt.gameHint": "通知会等到你关闭游戏后再显示，不会打扰游戏。关闭 = 游戏时也会显示。",
-"nt.playing": "正在暂缓，游戏运行中：{name}"
+"nt.playing": "正在暂缓，游戏运行中：{name}",
+"amb.santa": "跟随光标的圣诞老人",
+"amb.santaHint": "驯鹿雪橇跟着光标飞，洒下金色星星。12 月自动开启，开关全年可用。",
+"wait.hide": "隐藏这些掉落（不显示“!”，不提醒）",
+"wait.hideOne": "隐藏此掉落",
+"wait.hidden": "已隐藏",
+"wait.hiddenT": "{name}：已移到“已隐藏”",
+"wait.unhide": "恢复",
+"nav.watchTip": "正在观看的频道：{n}",
+"nav.queueTip": "队列中的游戏：{n}",
+"upd.kNew": "新增",
+"upd.kBetter": "改进",
+"upd.kFix": "修复",
+"upd.news": "更新内容",
+"hist.needTip": "同一活动的奖励同时计时：2、4、6 小时的奖励共需 6 小时。部分观看可能发生在前几天。"
 }

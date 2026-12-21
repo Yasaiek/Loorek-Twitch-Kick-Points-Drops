@@ -528,5 +528,19 @@
 "tray.refresh": "Drop’ları yenile",
 "nt.game": "Oyun oynarken beklet",
 "nt.gameHint": "Bildirimler oyunu kapatana kadar bekler, böylece hiçbir şey bölmez. Kapalı = oyun sırasında da gelir.",
-"nt.playing": "Şu anda bekletiliyor, açık oyun: {name}"
+"nt.playing": "Şu anda bekletiliyor, açık oyun: {name}",
+"amb.santa": "İmlecin peşinde Noel Baba",
+"amb.santaHint": "Geyikli kızak imleci takip eder ve altın yıldızlar saçar. Aralıkta kendiliğinden açılır; anahtar tüm yıl çalışır.",
+"wait.hide": "Bu drop’ları gizle (“!” ve hatırlatma olmaz)",
+"wait.hideOne": "Bu drop’u gizle",
+"wait.hidden": "Gizlenenler",
+"wait.hiddenT": "{name}: Gizlenenler’e taşındı",
+"wait.unhide": "Geri getir",
+"nav.watchTip": "Şu anda izlenen kanal: {n}",
+"nav.queueTip": "Sıradaki oyun: {n}",
+"upd.kNew": "Yeni",
+"upd.kBetter": "İyileştirildi",
+"upd.kFix": "Düzeltildi",
+"upd.news": "Yenilikler",
+"hist.needTip": "Bir kampanyanın ödülleri aynı anda sayılır: 2, 4 ve 6 saat için 6 saat yeter. İzlemenin bir kısmı önceki günlerde olabilir."
 }

@@ -25,4 +25,6 @@ shutil.copyfile("ui/icon.png", "docs/demo/icon.png")
 if os.path.isdir("docs/demo/lang"):
     shutil.rmtree("docs/demo/lang")
 shutil.copytree("ui/lang", "docs/demo/lang")
+shutil.copyfile("CHANGELOG.md", "docs/demo/changelog.md")
+shutil.copyfile("CHANGELOG.pl.md", "docs/demo/changelog.pl.md")
 print("docs/demo built from ui/ (version %s)" % version)

@@ -528,5 +528,19 @@
 "tray.refresh": "Refresh drops",
 "nt.game": "Wait while I play",
 "nt.gameHint": "Notifications wait until you close the game, so nothing interrupts it. Off = they come while you play too.",
-"nt.playing": "Waiting now, a game is running: {name}"
+"nt.playing": "Waiting now, a game is running: {name}",
+"amb.santa": "Santa behind the pointer",
+"amb.santaHint": "A sleigh with reindeer flies after the pointer and leaves golden stars. In December it turns on by itself; the switch works all year.",
+"wait.hide": "Hide these drops (no \"!\" and no reminders)",
+"wait.hideOne": "Hide this drop",
+"wait.hidden": "Hidden",
+"wait.hiddenT": "{name}: moved to Hidden",
+"wait.unhide": "Bring back",
+"nav.watchTip": "Channels being watched now: {n}",
+"nav.queueTip": "Games in the queue: {n}",
+"upd.kNew": "New",
+"upd.kBetter": "Improved",
+"upd.kFix": "Fixed",
+"upd.news": "What's new",
+"hist.needTip": "Rewards of one campaign count at the same time: for 2 h, 4 h and 6 h it takes 6 h. Some of the watching may have been on earlier days."
 }

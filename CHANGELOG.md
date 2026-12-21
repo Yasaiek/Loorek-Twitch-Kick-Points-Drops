@@ -1,33 +1,43 @@
 # Changelog
 
+## 0.10.2
+- ✨ **Santa follows your pointer.** A sleigh with three reindeer (and Loorek in the sack) flies after the pointer in the panel and leaves golden stars; a click makes sparks. In December it is on by itself – Settings → Themes and atmosphere switches it off, or on at any time of the year.
+- ✨ **Hide waiting drops.** The crossed-out eye puts a game (or the × a single drop) into "Hidden" at the bottom of the list: no "!" and no reminders. Bring it back any time.
+- ✨ **A ride to the finish.** Santa – Loorek on a skateboard for the rest of the year – travels along the progress bar of the drop being earned, up to the present at its end.
+- ⚡ **A readable "what's new".** Every change has an icon that says whether it is new, improved or fixed, a short title and the details under it. Open it any time from Settings → Updates.
+- ⚡ **You see which games are waiting.** The "!" in the sidebar shows the games' pictures and the number of drops, with a new look in the list and on the Overview. The number at Points has an eye: it is how many channels are being watched now.
+- 🔧 **"Check again" no longer flies around.** Only its icon turns while Twitch is asked.
+- 🔧 **Hours in the history are right.** Rewards of one campaign count at the same time, so 2 h, 4 h and 6 h need 6 h, not 12.
+
 ## 0.10.1
-- **Notifications wait while you play.** When a game is running Loorek keeps its notifications and shows them after you close it; waiting drops are looked up again first. Settings → Notifications → "Wait while I play" switches this off. Loorek only asks Windows which window is in front and what the program is called – it never opens or touches the game itself.
+- ✨ **Notifications wait while you play.** They are shown after you close the game; waiting drops are looked up again first. Settings → Notifications → "Wait while I play" switches this off. Loorek only asks Windows which window is in front and what the program is called – it never opens or touches the game.
 
 ## 0.10.0
-- **Drops that wait for you are impossible to miss.** Everything Loorek cannot claim by itself – the game account is not linked, automatic claiming is off, or Twitch refused – is listed on top of the Drops tab with what to do about it, and the sidebar and the game show a "!". Before, a game with an unlinked account never got one.
-- **Reminders**: as long as a drop waits, a Windows notification with the chime comes back every 30 minutes. Pick another interval or switch it off next to the list or in Settings → Notifications; the bell silences a single game. Loorek reads the account again right before reminding, so a drop already claimed on Twitch is not nagged about.
-- **Check again** next to every "account not linked" asks Twitch once more and says what it answered; when the account is linked, Loorek claims the waiting drops. "Link account" no longer leads to Twitch's front page when the game has a page of its own.
-- **Tracked games show up in the queue** as soon as they have drops to earn, after the games you picked. Drag one higher or press + to keep it there.
-- **A new tray window** instead of the plain right-click menu: the drop being earned with its cover, picture and progress, what comes next, drops waiting for you, the watched channels with their points, this session's numbers, switches for points, drops, Kick and notifications, and the usual actions. It opens at once and works with the keyboard too.
-- The Drops tab is tidier: the drop being earned is one line above the tabs, the queue is no longer pushed off the screen, and finished campaigns fold away at the bottom of the list.
+- ✨ **Drops waiting for you are listed.** What Loorek cannot claim by itself (account not linked, automatic claiming off, Twitch refused) is on top of the Drops tab with what to do about it, and the sidebar shows a "!".
+- ✨ **Reminders of waiting drops.** A Windows notification comes back every 30 minutes. Change the interval or switch it off next to the list; the bell silences a single game.
+- ✨ **"Check again" at accounts that are not linked.** It asks Twitch once more and says what it answered. Once the account is linked, Loorek claims the waiting drops.
+- ✨ **A new tray window.** The right button shows the drop being earned with its progress, what comes next, watched channels with points, switches and the usual actions.
+- ⚡ **Tracked games join the queue.** As soon as they have drops to earn, after the games you picked. Drag one higher or press + to keep it there.
+- ⚡ **A tidier Drops tab.** The drop being earned is one line at the top and finished campaigns fold away at the bottom.
+- 🔧 **"Link account" opens the right page.** It no longer leads to Twitch's front page when the game has a page of its own.
 
 ## 0.9.36
-- The rain puddle at the bottom of the panel is calm: raindrops make gentle swells instead of a jagged saw of spikes, it settles the same way at any frame rate, and its surface is drawn as a smooth curve.
+- 🔧 **A calm rain puddle.** Raindrops make gentle swells instead of a jagged saw of spikes.
 
 ## 0.9.35
-- A new, softer notification sound: two gentle rising notes, much quieter than before.
+- ⚡ **A softer notification sound.** Two gentle rising notes, much quieter than before.
 
 ## 0.9.34
-- Drops that run on any drops-enabled stream (Rustmas 2026 in Rust) are watched again. Twitch's per-channel highlight names only one campaign, usually the subscription one, so Loorek turned down every stream and kept saying there were no streams with drops.
+- 🔧 **Drops that run on any stream are earned again.** Like Rustmas 2026 in Rust: Loorek turned down every stream and kept saying there were none with drops.
 
 ## 0.9.33
-- Windows notifications now really appear. Before, only the chime played: the notification data handed to Windows had one field too many, so the title and options landed in the wrong place and Windows dropped the notification silently.
+- 🔧 **Windows notifications really appear.** Before, only the sound played.
 
 ## 0.9.32
-- **Windows notifications** with Loorek's own short chime: a drop is earned but the game account is not linked yet (click to link it), new drops for a tracked game, and updates (a new version, or Loorek has just updated itself). Settings → Notifications switches each of them, and the sound, on or off, and can send a test.
-- Drops of a game whose account is not linked to Twitch are now watched too: Twitch keeps the progress, and Loorek claims the reward once the account is linked. If Twitch does not count the watching at all, the game is left alone for a few hours as before.
-- Twitch reward campaigns that come in several parts under one name (Pokémon Holiday Collection) are shown as one campaign with all their rewards, and rows with the same name no longer swap places between refreshes.
-- Scrolling with the mouse wheel glides smoothly (off together with Animations in Performance), and the snow on tiles no longer recalculates on every scroll event.
+- ✨ **Windows notifications.** A drop waiting for a linked account, new drops of a tracked game, and updates. Settings → Notifications switches each of them, and the sound.
+- ⚡ **Drops are earned without a linked account too.** Twitch keeps the progress, and Loorek claims the reward once the account is linked.
+- ⚡ **Campaigns in several parts are one.** Reward campaigns under one name (Pokémon Holiday Collection) are shown together with all their rewards.
+- ⚡ **Smooth scrolling with the mouse wheel.** It goes off together with Animations in Performance.
 
 ## 0.9.31
 - The coffee in the Support banner is animated: the saucer appears, the cup lands on it, coffee is poured in, the crema swirls and steam rises, with a few sparkles and a heart. It plays when the banner comes into view and again on hover; Settings → Performance → "Coffee animation" turns it off (the coffee then just stands there). The same coffee is on the website.

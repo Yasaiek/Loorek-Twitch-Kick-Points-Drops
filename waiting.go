@@ -2,6 +2,7 @@ package main
 
 import (
 	"net/url"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -19,8 +20,44 @@ type waitItem struct {
 	why string // link | manual | failed
 }
 
-// waitingDrops lists them, the ones that end first at the top. Call with e.mu held.
+// waitingDrops lists them, the ones that end first at the top, without those the user has hidden. Call with e.mu held.
 func (e *Engine) waitingDrops(now time.Time) []waitItem {
+	shown, _ := e.waitingSplit(now)
+	return shown
+}
+
+// waitingSplit gives the hidden ones separately. Call with e.mu held.
+func (e *Engine) waitingSplit(now time.Time) (shown, hidden []waitItem) {
+	for _, w := range e.waitingAll(now) {
+		if slices.Contains(e.set.HiddenDrops, w.d.ID) {
+			hidden = append(hidden, w)
+		} else {
+			shown = append(shown, w)
+		}
+	}
+	return
+}
+
+// waitingHide puts away (or brings back) one waiting drop, or all that wait now in a game. Hidden drops have no
+// "!" and no reminders; Loorek still claims them if it can. A drop earned later shows up as usual.
+func (e *Engine) waitingHide(id string, on bool) {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	for _, w := range e.waitingAll(time.Now()) {
+		if w.d.ID != id && w.c.Game.ID != id {
+			continue
+		}
+		has := slices.Contains(e.set.HiddenDrops, w.d.ID)
+		if on && !has {
+			e.set.HiddenDrops = append(e.set.HiddenDrops, w.d.ID)
+		} else if !on && has {
+			e.set.HiddenDrops = slices.DeleteFunc(e.set.HiddenDrops, func(x string) bool { return x == w.d.ID })
+		}
+	}
+	e.saveSettings()
+}
+
+func (e *Engine) waitingAll(now time.Time) []waitItem {
 	var out []waitItem
 	for _, c := range e.drops.camps {
 		if now.After(c.End.Add(24 * time.Hour)) { // Twitch keeps an earned drop claimable for a day after the end
@@ -119,7 +156,7 @@ func (e *Engine) claimNow(dropID string) string {
 	now := time.Now()
 	e.mu.Lock()
 	var hit *waitItem
-	for _, w := range e.waitingDrops(now) {
+	for _, w := range e.waitingAll(now) {
 		if w.d.ID == dropID {
 			w := w
 			hit = &w

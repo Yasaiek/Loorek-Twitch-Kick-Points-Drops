@@ -528,5 +528,19 @@
 "tray.refresh": "Actualizar drops",
 "nt.game": "Esperar mientras juego",
 "nt.gameHint": "Las notificaciones esperan a que cierres el juego para no molestarte. Desactivado = llegan también mientras juegas.",
-"nt.playing": "En espera, hay un juego abierto: {name}"
+"nt.playing": "En espera, hay un juego abierto: {name}",
+"amb.santa": "Papá Noel tras el cursor",
+"amb.santaHint": "Un trineo con renos sigue al cursor y deja estrellas doradas. En diciembre se activa solo; el interruptor funciona todo el año.",
+"wait.hide": "Ocultar estos drops (sin «!» ni recordatorios)",
+"wait.hideOne": "Ocultar este drop",
+"wait.hidden": "Ocultos",
+"wait.hiddenT": "{name}: movido a Ocultos",
+"wait.unhide": "Restaurar",
+"nav.watchTip": "Canales que se están viendo: {n}",
+"nav.queueTip": "Juegos en la cola: {n}",
+"upd.kNew": "Nuevo",
+"upd.kBetter": "Mejorado",
+"upd.kFix": "Corregido",
+"upd.news": "Novedades",
+"hist.needTip": "Las recompensas de una campaña cuentan a la vez: para 2 h, 4 h y 6 h bastan 6 h. Parte del tiempo puede ser de días anteriores."
 }

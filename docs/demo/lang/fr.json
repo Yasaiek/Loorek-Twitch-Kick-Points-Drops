@@ -528,5 +528,19 @@
 "tray.refresh": "Actualiser les drops",
 "nt.game": "Attendre pendant que je joue",
 "nt.gameHint": "Les notifications attendent la fermeture du jeu pour ne pas vous déranger. Désactivé = elles arrivent aussi pendant le jeu.",
-"nt.playing": "En attente, un jeu est en cours : {name}"
+"nt.playing": "En attente, un jeu est en cours : {name}",
+"amb.santa": "Père Noël derrière le curseur",
+"amb.santaHint": "Un traîneau et ses rennes suivent le curseur en semant des étoiles dorées. Activé tout seul en décembre ; l'interrupteur marche toute l'année.",
+"wait.hide": "Masquer ces drops (sans « ! » ni rappel)",
+"wait.hideOne": "Masquer ce drop",
+"wait.hidden": "Masqués",
+"wait.hiddenT": "{name} : déplacé dans Masqués",
+"wait.unhide": "Rétablir",
+"nav.watchTip": "Chaînes regardées en ce moment : {n}",
+"nav.queueTip": "Jeux dans la file : {n}",
+"upd.kNew": "Nouveau",
+"upd.kBetter": "Amélioré",
+"upd.kFix": "Corrigé",
+"upd.news": "Nouveautés",
+"hist.needTip": "Les récompenses d'une campagne comptent en même temps : pour 2 h, 4 h et 6 h, il faut 6 h. Une partie a pu être regardée les jours précédents."
 }

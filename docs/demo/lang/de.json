@@ -528,5 +528,19 @@
 "tray.refresh": "Drops aktualisieren",
 "nt.game": "Beim Spielen zurückhalten",
 "nt.gameHint": "Benachrichtigungen warten, bis du das Spiel schließt, damit nichts stört. Aus = sie kommen auch beim Spielen.",
-"nt.playing": "Gerade zurückgehalten, es läuft ein Spiel: {name}"
+"nt.playing": "Gerade zurückgehalten, es läuft ein Spiel: {name}",
+"amb.santa": "Weihnachtsmann am Mauszeiger",
+"amb.santaHint": "Ein Schlitten mit Rentieren fliegt dem Mauszeiger nach und streut goldene Sterne. Im Dezember von selbst an, der Schalter gilt das ganze Jahr.",
+"wait.hide": "Diese Drops ausblenden (kein „!“, keine Erinnerung)",
+"wait.hideOne": "Diesen Drop ausblenden",
+"wait.hidden": "Ausgeblendet",
+"wait.hiddenT": "{name}: ausgeblendet",
+"wait.unhide": "Wieder einblenden",
+"nav.watchTip": "Gerade angesehene Kanäle: {n}",
+"nav.queueTip": "Spiele in der Warteschlange: {n}",
+"upd.kNew": "Neu",
+"upd.kBetter": "Verbessert",
+"upd.kFix": "Behoben",
+"upd.news": "Was ist neu",
+"hist.needTip": "Belohnungen einer Kampagne zählen gleichzeitig: Für 2 h, 4 h und 6 h genügen 6 h. Ein Teil kann an früheren Tagen angesehen worden sein."
 }

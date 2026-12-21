@@ -63,7 +63,7 @@ func (e *Engine) view() map[string]any {
 	dropView := func(d *Drop) map[string]any {
 		return map[string]any{"id": d.ID, "name": d.Name, "img": d.Img, "cur": d.Cur, "req": d.Req, "claimed": d.Claimed}
 	}
-	waiting := e.waitingDrops(now)
+	waiting, putAway := e.waitingSplit(now)
 	waitCount := func(g GameRef) int { // drops of the game that wait for the user to claim them
 		n := 0
 		for _, w := range waiting {
@@ -285,7 +285,7 @@ func (e *Engine) view() map[string]any {
 		"chat":   map[string]any{"state": chatState, "joined": chatJoined},
 		"kick":   kickView,
 		"drops": map[string]any{"fetchedAt": ms(e.drops.fetchedAt), "err": e.drops.fetchErr, "games": list, "queue": queue, "tracked": tracked, "current": current,
-			"waiting": e.waitingView(waiting), "refreshing": e.drops.force},
+			"waiting": e.waitingView(waiting), "hidden": e.waitingView(putAway), "refreshing": e.drops.force},
 		"log":    e.log.tail(),
 		"winGen": e.winGen,
 		"upSec":  int64(now.Sub(e.started) / time.Second),
@@ -459,6 +459,8 @@ func (s *server) handleOp(req opReq) map[string]any {
 		e.poke()
 	case "claimDrop": // Drops → waiting: claim this one now
 		out["result"] = e.claimNow(req.Name)
+	case "waitHide": // a game (what waits in it now) or a single drop
+		e.waitingHide(req.Name, req.On)
 	case "waitMute": // no more reminders of the drops of this game that wait now
 		e.waitingMute(req.Name, req.On)
 	case "settings":
@@ -712,6 +714,10 @@ func (s *server) routes() http.Handler {
 	mux.HandleFunc("/changelog.md", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/markdown; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-store")
+		if r.URL.Query().Get("lang") == "pl" {
+			w.Write(changelogPL)
+			return
+		}
 		w.Write(changelog)
 	})
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
