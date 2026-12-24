@@ -81,6 +81,7 @@ fn copy_tree(src: &Path, dst: &Path, top: bool) -> std::io::Result<bool> {
 pub fn choose(root: &str, cur: &Path) -> Result<PathBuf, &'static str> {
     let mut root = root.trim().trim_matches('"').trim().to_string();
     if !root.is_empty() && !Path::new(&root).is_absolute() { return Err("bad") }
+    root = Path::new(&root).components().collect::<PathBuf>().to_string_lossy().into(); // "D:/x/" is shown as "D:\x"
     if same(Path::new(&root), &default_root()) { root.clear() }
     let dir = data_dir_in(&if root.is_empty() { default_root() } else { root.clone().into() });
     if same(&dir, cur) { return Err("same") }
