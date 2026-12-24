@@ -147,7 +147,8 @@ impl Engine {
         let w = Arc::new(Win { c: OnceLock::new(), child: Mutex::new(Some(child)), seen: Default::default(), closed: Default::default() });
         let gone = |w: &Win| lock(&w.child).as_mut().is_none_or(|c| !matches!(c.try_wait(), Ok(None)));
         let mut url = None;
-        for _ in 0..60 { nap_ms(250); if gone(&w) { return Err("browser exited".into()) } url = debug_ws(port); if url.is_some() { break } }
+        let end = Instant::now() + Duration::from_secs(20);
+        while url.is_none() && Instant::now() < end { nap_ms(250); if gone(&w) { return Err("browser exited".into()) } url = debug_ws(port) }
         let end = |x: String| { w.close(); x };
         let url = url.ok_or_else(|| end("browser did not answer".into()))?;
         let me = w.clone();
@@ -161,9 +162,8 @@ impl Engine {
     }
     /// Removes the sign-in window's profile, so the next sign-in starts from a clean slate.
     pub fn forget_browser_sessions(self: &Arc<Self>) {
-        self.login.close();
         let e = self.clone();
-        spawn(move || { nap_ms(2500); let g = lock(&e.login.win); if g.is_none() { let _ = std::fs::remove_dir_all(e.dir.join("login-profile")); } });
+        spawn(move || { e.login.close(); nap_ms(2500); let g = lock(&e.login.win); if g.is_none() { let _ = std::fs::remove_dir_all(e.dir.join("login-profile")); } });
     }
 
     // ---- Twitch
@@ -176,7 +176,7 @@ impl Engine {
             (st.auth_state, st.auth_note, st.login_mode) = ("login", "", if manual { "manual" } else { "auto" });
         }
         let url = format!("{}/login?client_id={CLIENT_ID}&redirect_params=client_id%3D{CLIENT_ID}%26redirect_uri%3Dhttps%253A%252F%252Fwww.twitch.tv%252F%26response_type%3Dtoken", endpoints().www);
-        if manual { self.login.close(); self.log.info(tr("L.loginManual")); return win::open_url(&url) }
+        if manual { self.close_login(); self.log.info(tr("L.loginManual")); return win::open_url(&url) }
         let e = self.clone();
         spawn(move || {
             e.log.info(tr("L.loginWin"));
@@ -202,9 +202,11 @@ impl Engine {
             if st.auth_state == "login" && st.login_mode == "auto" { (st.auth_state, st.auth_note) = ("out", "closed") }
         });
     }
-    pub fn cancel_login(&self) {
+    /// Not waited for: a window that is just opening is closed once it is there.
+    fn close_login(self: &Arc<Self>) { let e = self.clone(); spawn(move || e.login.close()) }
+    pub fn cancel_login(self: &Arc<Self>) {
         { let st = &mut *self.lock(); if st.auth_state == "login" { (st.auth_state, st.auth_note) = ("out", "") } }
-        self.login.close()
+        self.close_login()
     }
     /// Takes what the user pasted: the whole address from the browser, or just the token.
     pub fn submit_token(&self, raw: &str) -> &'static str {
@@ -265,7 +267,7 @@ impl Engine {
             return "";
         }
     }
-    pub fn kick_login_cancel(&self) { self.login.close() }
+    pub fn kick_login_cancel(self: &Arc<Self>) { self.close_login() }
 }
 #[cfg(test)]
 mod tests {
