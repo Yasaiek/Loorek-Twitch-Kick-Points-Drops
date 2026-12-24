@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.0
+- 🚀 **Rewritten in Rust.** Loorek looks and works the same, but the program file is several times smaller.
+- ⚡ **Kick knows who is asking.** Loorek used to introduce itself to Kick as a browser; now it says plainly that it is Loorek.
+- 🔧 **Sound off means silence.** With the notification sound switched off, Windows played its own instead. Now it stays quiet.
+
 ## 0.10.3
 - ✨ **Sign out of Kick in Settings.** The Kick account has its own row right under the Twitch one: it shows who is signed in, and one click signs you out or in. The "Disconnect" button on the Kick page is now simply "Sign out".
 

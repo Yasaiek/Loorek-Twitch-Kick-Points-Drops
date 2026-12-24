@@ -58,10 +58,10 @@ Loorek communique avec : Twitch, Kick et GitHub (vérification des mises à jour
 
 ## Compiler depuis les sources
 
-Go 1.24 ou plus récent :
+Rust 1.88 ou plus récent :
 
 ```
-GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H=windowsgui -s -w" -o Loorek.exe .
+cargo build --release
 ```
 
 Le panneau est du HTML simple dans `ui/`, les traductions sont des fichiers JSON dans `ui/lang/`.

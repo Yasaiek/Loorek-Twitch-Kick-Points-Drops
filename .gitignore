@@ -2,5 +2,7 @@
 *.exe
 *.exe.old
 *.exe.new
-/Loorek
+target/
+__pycache__/
+Loorek-update.bin
 /version.json

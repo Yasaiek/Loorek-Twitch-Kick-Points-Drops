@@ -58,10 +58,10 @@ Loorek talks to: Twitch, Kick, and GitHub (update check). Nothing else.
 
 ## Build from source
 
-Go 1.24 or newer:
+Rust 1.88 or newer:
 
 ```
-GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H=windowsgui -s -w" -o Loorek.exe .
+cargo build --release
 ```
 
 The panel is plain HTML in `ui/`, translations are JSON files in `ui/lang/`.

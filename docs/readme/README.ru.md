@@ -58,10 +58,10 @@ Loorek обращается к: Twitch, Kick и GitHub (проверка обн�
 
 ## Сборка из исходников
 
-Go 1.24 или новее:
+Rust 1.88 или новее:
 
 ```
-GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H=windowsgui -s -w" -o Loorek.exe .
+cargo build --release
 ```
 
 Панель – обычный HTML в `ui/`, переводы – файлы JSON в `ui/lang/`.

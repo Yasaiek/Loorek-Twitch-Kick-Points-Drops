@@ -58,10 +58,10 @@ Loorek 只与 Twitch、Kick 和 GitHub（检查更新）通信，别无其他。
 
 ## 从源代码构建
 
-Go 1.24 或更高版本：
+Rust 1.88 或更高版本：
 
 ```
-GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H=windowsgui -s -w" -o Loorek.exe .
+cargo build --release
 ```
 
 面板是 `ui/` 中的普通 HTML，翻译是 `ui/lang/` 中的 JSON 文件。

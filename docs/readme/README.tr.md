@@ -58,10 +58,10 @@ Loorek şunlarla konuşur: Twitch, Kick ve GitHub (güncelleme denetimi). Başka
 
 ## Kaynaktan derleme
 
-Go 1.24 veya daha yenisi:
+Rust 1.88 veya daha yenisi:
 
 ```
-GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H=windowsgui -s -w" -o Loorek.exe .
+cargo build --release
 ```
 
 Panel `ui/` içindeki düz HTML'dir, çeviriler `ui/lang/` içindeki JSON dosyalarıdır.

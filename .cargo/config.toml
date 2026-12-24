@@ -1,0 +1,8 @@
+# Only for building without Visual Studio (the windows-gnu toolchain): the usual ld loses imports from the system libraries.
+[target.x86_64-pc-windows-gnu]
+linker = "rust-lld"
+rustflags = ["-C", "linker-flavor=ld.lld"]
+
+# Releases (GitHub Actions): the C library inside the .exe, so nothing has to be installed next to it.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

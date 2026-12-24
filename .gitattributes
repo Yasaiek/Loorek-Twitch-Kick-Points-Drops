@@ -1,0 +1,7 @@
+# the program carries these files as they are: the same bytes on every computer
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.webp binary
+*.wav binary
+*.jpg binary

@@ -58,10 +58,10 @@ Loorek の通信先：Twitch、Kick、GitHub（更新確認）。それ以外は
 
 ## ソースからビルド
 
-Go 1.24 以降：
+Rust 1.88 以降：
 
 ```
-GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H=windowsgui -s -w" -o Loorek.exe .
+cargo build --release
 ```
 
 パネルは `ui/` 内のプレーンな HTML、翻訳は `ui/lang/` 内の JSON ファイルです。

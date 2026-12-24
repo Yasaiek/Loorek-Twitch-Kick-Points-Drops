@@ -58,10 +58,10 @@ Loorek spricht mit: Twitch, Kick und GitHub (Update-Prüfung). Sonst mit nichts.
 
 ## Aus dem Quellcode bauen
 
-Go 1.24 oder neuer:
+Rust 1.88 oder neuer:
 
 ```
-GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H=windowsgui -s -w" -o Loorek.exe .
+cargo build --release
 ```
 
 Das Panel ist einfaches HTML in `ui/`, die Übersetzungen sind JSON-Dateien in `ui/lang/`.

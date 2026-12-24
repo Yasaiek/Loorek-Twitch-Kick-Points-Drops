@@ -1,10 +1,11 @@
 name: Release
 
-# Every push to main that carries a new version number (var version in engine.go)
-# builds Loorek.exe and publishes it as a release. The app updates itself from these releases.
+# Every push to main that carries a new version number (Cargo.toml)
+# builds Loorek.exe, tests it and publishes it as a release. The app updates itself from these releases.
+# A push to the branch "rust" only builds and tests.
 on:
   push:
-    branches: [main]
+    branches: [main, rust]
   workflow_dispatch:
 
 permissions:
@@ -12,42 +13,66 @@ permissions:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     env:
       GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: '1'
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.24.x'
-          cache: false
       - name: Read version
         id: v
         run: |
-          V=$(grep -oP 'var version = "\K[0-9]+\.[0-9]+\.[0-9]+' engine.go)
+          V=$(grep -oP '^version = "\K[0-9]+\.[0-9]+\.[0-9]+' Cargo.toml | head -1)
           test -n "$V"
           echo "v=$V" >> "$GITHUB_OUTPUT"
           if gh release view "v$V" >/dev/null 2>&1; then echo "exists=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Release notes from CHANGELOG
+        run: |
+          V="${{ steps.v.outputs.v }}"
+          # the section "## <version>" up to the next "## "
+          awk -v v="## $V" '{ sub(/\r$/, "") }
+            /^## / { if (f) exit; f = ($0 == v || index($0, v " ") == 1); next }
+            f' CHANGELOG.md | sed -e '/./,$!d' > notes.md
+          test -s notes.md || echo "Loorek $V" > notes.md
+          cat notes.md
+      - name: Fill in the notes of a release published without them
+        if: steps.v.outputs.exists == '1' && github.ref == 'refs/heads/main'
+        run: |
+          V="${{ steps.v.outputs.v }}"
+          BODY=$(gh release view "v$V" --json body -q .body)
+          # only a release that got the bare fallback "Loorek <version>": notes written by hand are left alone
+          if [ "$BODY" = "Loorek $V" ] && [ "$(cat notes.md)" != "Loorek $V" ]; then gh release edit "v$V" --notes-file notes.md; fi
+      - uses: actions/cache@v4
+        if: steps.v.outputs.exists != '1'
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: rust-${{ hashFiles('Cargo.lock') }}
       - name: Build
         if: steps.v.outputs.exists != '1'
-        env:
-          GOOS: windows
-          GOARCH: amd64
-          CGO_ENABLED: '0'
-          GOPROXY: direct
-          GOSUMDB: 'off'
-          GOFLAGS: -mod=mod
         run: |
-          go build -trimpath -ldflags "-H=windowsgui -s -w" -o Loorek.exe .
+          rustup toolchain install stable --profile minimal --target x86_64-pc-windows-msvc
+          rustup default stable
+          cargo test --locked
+          cargo build --release --locked
+          cp target/release/Loorek.exe Loorek.exe
           SHA=$(sha256sum Loorek.exe | cut -d' ' -f1)
           SIZE=$(stat -c %s Loorek.exe)
           printf '{"version":"%s","sha256":"%s","size":%s}\n' "${{ steps.v.outputs.v }}" "$SHA" "$SIZE" > version.json
           cp Loorek.exe Loorek-update.bin   # the same file for the built-in updater (keeps Loorek.exe's download count honest)
           cat version.json
-      - name: Publish release
+      - name: Start it, also in the place of the previous release
         if: steps.v.outputs.exists != '1'
         run: |
+          gh release download --pattern Loorek-update.bin --output previous.exe
+          python tools/check.py Loorek.exe ${{ steps.v.outputs.v }}
+          python tools/check.py Loorek.exe ${{ steps.v.outputs.v }} previous.exe
+      - name: Publish release
+        if: steps.v.outputs.exists != '1' && github.ref == 'refs/heads/main'
+        run: |
           V="${{ steps.v.outputs.v }}"
-          awk -v v="## $V" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
-          test -s notes.md || echo "Loorek $V" > notes.md
           gh release create "v$V" Loorek.exe Loorek-update.bin version.json --title "Loorek $V" --notes-file notes.md

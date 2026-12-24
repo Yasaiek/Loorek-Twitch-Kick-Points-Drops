@@ -2,6 +2,11 @@
 
 Ostatnie wersje po polsku, dla okna „Co nowego” w Loorku. Pełna lista: CHANGELOG.md.
 
+## 0.11.0
+- 🚀 **Napisany od nowa w Ruście.** Loorek wygląda i działa tak samo, ale plik programu jest kilka razy mniejszy.
+- ⚡ **Kick wie, kto pyta.** Wcześniej Loorek przedstawiał się Kickowi jako przeglądarka. Teraz mówi wprost, że jest Loorkiem.
+- 🔧 **Wyłączony dźwięk to cisza.** Po wyłączeniu dźwięku powiadomień Windows odtwarzał własny. Teraz jest cicho.
+
 ## 0.10.3
 - ✨ **Wylogowanie z Kicka w Ustawieniach.** Konto Kick ma teraz własny wiersz zaraz pod kontem Twitch: widać, kto jest zalogowany, i jednym kliknięciem się wylogujesz albo zalogujesz. Przycisk „Odłącz” na stronie Kicka nazywa się teraz po prostu „Wyloguj”.
 

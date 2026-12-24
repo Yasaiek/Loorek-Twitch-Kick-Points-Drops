@@ -58,10 +58,10 @@ Loorek łączy się z: Twitchem, Kickiem i GitHubem (sprawdzanie aktualizacji). 
 
 ## Budowanie ze źródeł
 
-Go 1.24 lub nowsze:
+Rust 1.88 lub nowsze:
 
 ```
-GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H=windowsgui -s -w" -o Loorek.exe .
+cargo build --release
 ```
 
 Panel to zwykły HTML w `ui/`, tłumaczenia to pliki JSON w `ui/lang/`.
