@@ -2,6 +2,9 @@
 
 Ostatnie wersje po polsku, dla okna „Co nowego” w Loorku. Pełna lista: CHANGELOG.md.
 
+## 0.10.3
+- ✨ **Wylogowanie z Kicka w Ustawieniach.** Konto Kick ma teraz własny wiersz zaraz pod kontem Twitch: widać, kto jest zalogowany, i jednym kliknięciem się wylogujesz albo zalogujesz. Przycisk „Odłącz” na stronie Kicka nazywa się teraz po prostu „Wyloguj”.
+
 ## 0.10.2
 - ✨ **Mikołaj lata za kursorem.** Sanie z trzema reniferami (i Loorkiem w worku) lecą za kursorem po panelu i sypią złotymi gwiazdkami, a klik robi iskry. W grudniu włączają się same. Wyłączysz je, albo włączysz o każdej porze roku, w Ustawienia → Motywy i klimat.
 - ✨ **Ukrywanie dropów do odebrania.** Przekreślone oko przenosi grę (a × pojedynczy drop) do „Ukryte” na dole listy: bez „!” i bez przypomnień. Przywrócisz je kiedy chcesz.

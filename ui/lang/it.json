@@ -58,7 +58,6 @@
 "kick.max": "Canali contemporaneamente",
 "kick.maxHint": "Vengono guardati i primi della lista che sono in diretta.",
 "kick.account": "Account Kick",
-"kick.disconnect": "Scollega",
 "kick.empty": "Aggiungi i canali Kick su cui vuoi raccogliere punti.",
 "kick.noWindow": "Impossibile aprire la finestra di accesso (manca Edge/Chrome?). Usa il modo manuale qui sotto.",
 "kick.closed": "La finestra è stata chiusa prima che Kick consegnasse la sessione.",

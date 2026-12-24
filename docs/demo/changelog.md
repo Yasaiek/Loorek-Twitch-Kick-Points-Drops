@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.3
+- ✨ **Sign out of Kick in Settings.** The Kick account has its own row right under the Twitch one: it shows who is signed in, and one click signs you out or in. The "Disconnect" button on the Kick page is now simply "Sign out".
+
 ## 0.10.2
 - ✨ **Santa follows your pointer.** A sleigh with three reindeer (and Loorek in the sack) flies after the pointer in the panel and leaves golden stars; a click makes sparks. In December it is on by itself – Settings → Themes and atmosphere switches it off, or on at any time of the year.
 - ✨ **Hide waiting drops.** The crossed-out eye puts a game (or the × a single drop) into "Hidden" at the bottom of the list: no "!" and no reminders. Bring it back any time.

@@ -58,7 +58,6 @@
 "kick.max": "同時に視聴するチャンネル数",
 "kick.maxHint": "リストの先頭から配信中のものを視聴します。",
 "kick.account": "Kickアカウント",
-"kick.disconnect": "接続解除",
 "kick.empty": "ポイントを集めたいKickのチャンネルを追加してください。",
 "kick.noWindow": "ログインウィンドウを開けませんでした（Edge/Chromeがない？）。下の手動の方法を使ってください。",
 "kick.closed": "Kickがセッションを渡す前にウィンドウが閉じられました。",

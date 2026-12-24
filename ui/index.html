@@ -955,7 +955,7 @@ html.perf-noanim .rider, html.perf-noanim .cb-bang svg { animation: none; }
         <div class="card">
           <label class="row"><span><span data-i="kick.collect"></span><small id="kickState">–</small></span><input type="checkbox" class="sw" data-set="kickOn"></label>
           <label class="row"><span><span data-i="kick.max"></span><small data-i="kick.maxHint"></small></span><span class="num"><input type="number" min="1" max="5" data-set="kickMax"></span></label>
-          <div class="row"><span><span data-i="kick.account"></span><small id="kickUser">–</small></span><button class="btn small" id="kickLogout" data-i="kick.disconnect"></button></div>
+          <div class="row"><span><span data-i="kick.account"></span><small id="kickUser">–</small></span><button class="btn small" id="kickLogout" data-i="logout"></button></div>
         </div>
       </div>
     </div>
@@ -970,6 +970,7 @@ html.perf-noanim .rider, html.perf-noanim .cb-bang svg { animation: none; }
     <div class="head"><div><h1 data-i="nav.settings"></h1></div></div>
     <div class="card">
       <div class="row"><span><i class="svc" data-svc="twitch"></i><span data-i="set.twAccount"></span><small id="accName">–</small></span><button class="btn small" id="logout" data-i="logout"></button></div>
+      <div class="row"><span><i class="svc" data-svc="kick"></i><span data-i="kick.account"></span><small id="setKickUser">–</small></span><button class="btn small" id="setKickBtn"></button></div>
     </div>
     <div class="card">
       <label class="row"><span><span data-i="set.autostart"></span><small data-i="set.autostartHint"></small></span><input type="checkbox" class="sw" data-set="autostart"></label>
@@ -1703,6 +1704,7 @@ function render() {
   kp.className = 'pill ' + kst[1]; kp.textContent = kick.state === 'ok' && kick.watching ? tr('kst.watching', { n: kick.watching }) : kst[0];
   $('kickState').textContent = kick.state === 'blocked' ? tr('kick.blockedHint') : tr('kick.session', { n: fmt(kick.earned) });
   $('kickUser').textContent = kick.user || tr('kick.connected');
+  $('setKickUser').textContent = kOut ? tr('notSigned') : kick.user || tr('kick.connected'); $('setKickBtn').textContent = tr(kOut ? 'kick.loginBtn' : 'logout'); $('setKickBtn').dataset.out = kOut ? '1' : '';
   const nk = $('nKick'); nk.hidden = !kick.watching; nk.textContent = kick.watching;
   const ntw = $('nTw'); ntw.hidden = !watching.length; ntw.textContent = watching.length;
   const np = $('nPts'), nAll = watching.length + (kick.watching || 0); np.hidden = !nAll; if (np.dataset.n !== nAll + LANG) { np.dataset.n = nAll + LANG; np.textContent = ''; np.append(ico('eye'), String(nAll)); np.title = tr('nav.watchTip', { n: nAll }); }
@@ -2284,6 +2286,7 @@ suggest($('kickAddInput'), 'kick', addPicked('kickAdd'), (it) => !!S && S.kick.c
 const isTracked = (it) => !!S && S.drops.tracked.some((g) => g.id === it.id);
 suggest($('trackInput'), 'game', async (it) => { if (isTracked(it)) { toast(tr('ac.tracked')); return; } const r = await op({ op: 'trackToggle', game: { id: it.id, slug: it.slug, name: it.name, art: it.art } }); if (r) toast(tr('toast.tracked', { name: it.name })); }, isTracked);
 $('kickLogout').onclick = () => op({ op: 'kickLogout' });
+$('setKickBtn').onclick = (ev) => { if (!ev.currentTarget.dataset.out) { op({ op: 'kickLogout' }); return; } showSub('points', 'kick'); showTab('points'); if (!S || !S.kick.login) op({ op: 'kickLogin' }); };
 $('campSearch').oninput = () => render();
 $('refresh').dataset.recheck = '1'; $('refresh').onclick = () => recheck();
 $('loginBtn').onclick = () => op({ op: 'login' });

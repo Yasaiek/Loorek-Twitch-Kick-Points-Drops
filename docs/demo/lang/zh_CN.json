@@ -58,7 +58,6 @@
 "kick.max": "同时观看的频道数",
 "kick.maxHint": "观看列表中最靠前的正在直播的频道。",
 "kick.account": "Kick 账号",
-"kick.disconnect": "断开",
 "kick.empty": "添加你想收集积分的 Kick 频道。",
 "kick.noWindow": "无法打开登录窗口（没有 Edge/Chrome？）。请使用下面的手动方式。",
 "kick.closed": "窗口在 Kick 交出会话之前被关闭了。",
