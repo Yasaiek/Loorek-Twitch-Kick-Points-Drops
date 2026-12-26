@@ -2,6 +2,9 @@
 
 Ostatnie wersje po polsku, dla okna „Co nowego” w Loorku. Pełna lista: CHANGELOG.md.
 
+## 0.11.1
+- 🔧 **Okno nadąża za aktualizacją.** Otwarte okno Loorka potrafiło się zaciąć po aktualizacji, choć nowa wersja już działała. Teraz samo przechodzi na nową wersję.
+
 ## 0.11.0
 - 🚀 **Napisany od nowa w Ruście.** Loorek wygląda i działa tak samo, ale plik programu jest kilka razy mniejszy.
 - ⚡ **Kick wie, kto pyta.** Wcześniej Loorek przedstawiał się Kickowi jako przeglądarka. Teraz mówi wprost, że jest Loorkiem.

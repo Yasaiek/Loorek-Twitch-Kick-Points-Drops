@@ -50,6 +50,7 @@ fn main() {
     // The panel window is tied to the address it was opened on, so a version that replaces another one must come up on the very
     // same port (and with the same key): only then an open panel carries on and reloads itself.
     let given = env("DROPOMAT_PORT").parse::<u16>().ok().filter(|p| *p > 0);
+    if let Some(p) = given.filter(|_| updated || moved) { server::drop_inherited(p) }
     let bind = |p: u16| TcpListener::bind(("127.0.0.1", p)).ok();
     let mut l = None;
     for (n, p) in given.into_iter().chain(took.as_ref().map(|t| t.port)).chain([PORT]).enumerate() {

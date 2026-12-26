@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.11.1
+- 🔧 **The window keeps up after an update.** An open Loorek window could freeze after an update, although the new version was already running. Now it switches to the new version by itself.
+
 ## 0.11.0
 - 🚀 **Rewritten in Rust.** Loorek looks and works the same, but the program file is several times smaller.
 - ⚡ **Kick knows who is asking.** Loorek used to introduce itself to Kick as a browser; now it says plainly that it is Loorek.

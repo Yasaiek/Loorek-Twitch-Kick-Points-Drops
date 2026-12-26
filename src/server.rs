@@ -1,7 +1,8 @@
 //! The local server: the panel's page, its commands, and its suggestions.
 use crate::{campaign::Campaign, engine::*, i18n::{self, say, tr}, json::first, location, quiet, settings::Game, update, usage, util::*, win, APP, VERSION};
 use include_dir::{include_dir, Dir};
-use std::{io::{BufRead, BufReader, Read, Write}, net::{TcpListener, TcpStream}, sync::Arc, time::Duration};
+use std::{io::{BufRead, BufReader, Read, Write}, net::{TcpListener, TcpStream}, os::windows::io::AsRawSocket, sync::Arc, time::Duration};
+use windows::Win32::{Foundation::*, Networking::WinSock::*, Storage::FileSystem::{GetFileType, FILE_TYPE_PIPE}};
 
 pub static UI: Dir = include_dir!("$CARGO_MANIFEST_DIR/ui");
 /// The author's donation pages, opened from the "Support" banner. The panel only names one by its key, so it can open nothing else.
@@ -13,14 +14,30 @@ fn say_text(code: u16, s: &str) -> Answer { Answer { code, kind: "text/plain; ch
 fn say_json(j: &J) -> Answer { let mut body = j.to_string().into_bytes(); body.push(b'\n'); Answer { code: 200, kind: "application/json", body } }
 
 pub fn serve(e: Arc<Engine>, l: TcpListener) {
-    for c in l.incoming().flatten() { let e = e.clone(); spawn(move || { let _ = talk(&e, c); }) }
+    for c in l.incoming().flatten() { private(&c); let e = e.clone(); spawn(move || { let _ = talk(&e, c); }) }
+}
+/// Keeps a connection out of the programs started from here. Windows hands every accepted socket on to them, the next version
+/// after an update too; then the connection outlives this program and the panel waits forever for an answer on it.
+fn private(c: &TcpStream) { unsafe { let _ = SetHandleInformation(HANDLE(c.as_raw_socket() as _), HANDLE_FLAG_INHERIT.0, HANDLE_FLAGS(0)); } }
+/// Closes the connections to `port` that the previous version handed on in that way. Only before this program opens its own.
+pub fn drop_inherited(port: u16) {
+    drop(TcpListener::bind(("127.0.0.1", 0))); // starts Winsock
+    for h in (4..0x8000usize).step_by(4) {
+        let (mut a, mut n) = (SOCKADDR_IN::default(), size_of::<SOCKADDR_IN>() as i32);
+        unsafe {
+            if GetFileType(HANDLE(h as _)) != FILE_TYPE_PIPE { continue } // sockets are among these
+            if getsockname(SOCKET(h), &mut a as *mut _ as *mut SOCKADDR, &mut n) == 0 && a.sin_family == AF_INET && u16::from_be(a.sin_port) == port { closesocket(SOCKET(h)); }
+        }
+    }
 }
 /// One connection, as many requests as the other side sends.
 fn talk(e: &Arc<Engine>, mut c: TcpStream) -> std::io::Result<()> {
     c.set_read_timeout(Some(Duration::from_secs(90)))?;
     c.set_write_timeout(Some(Duration::from_secs(30)))?;
     c.set_nodelay(true)?;
-    let mut r = BufReader::new(c.try_clone()?);
+    let other = c.try_clone()?;
+    private(&other); // Windows makes the copy one to hand on again
+    let mut r = BufReader::new(other);
     loop {
         let Some(q) = head(&mut r)? else { return Ok(()) };
         if q.expect { c.write_all(b"HTTP/1.1 100 Continue\r\n\r\n")? }

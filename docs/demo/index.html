@@ -1094,7 +1094,7 @@ html.perf-noanim .rider, html.perf-noanim .cb-bang svg { animation: none; }
   </div>
 </div>
 
-<script>window.LOOREK_VERSION = "0.11.0";</script>
+<script>window.LOOREK_VERSION = "0.11.1";</script>
 <script src="sim.js"></script>
 <script>
 const KEY = '__KEY__';
@@ -1189,7 +1189,7 @@ const seen = { chan: new Set(), kick: new Set(), camp: new Set(), queue: new Set
 const sigs = {};
 
 async function api(path, body) {
-  const r = await fetch(path, { method: body ? 'POST' : 'GET', headers: { 'X-Dropomat-Key': KEY, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
+  const r = await fetch(path, { method: body ? 'POST' : 'GET', headers: { 'X-Dropomat-Key': KEY, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store', signal: body ? undefined : AbortSignal.timeout(20000) }); // no answer: asked again, never waited for forever
   if (!r.ok) throw new Error('http ' + r.status);
   return r.json();
 }
