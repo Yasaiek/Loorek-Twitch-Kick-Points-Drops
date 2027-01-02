@@ -2,6 +2,9 @@
 
 Ostatnie wersje po polsku, dla okna „Co nowego” w Loorku. Pełna lista: CHANGELOG.md.
 
+## 0.11.2
+- ⚡ **Koniec świątecznych ozdób.** Zniknęły Mikołaj za kursorem i lampki, na stronie też. Po pasku postępu znowu jeździ Loorek na deskorolce. Śnieg został tylko jako pogoda, którą sam włączasz w Ustawienia → Motywy i klimat.
+
 ## 0.11.1
 - 🔧 **Okno nadąża za aktualizacją.** Otwarte okno Loorka potrafiło się zaciąć po aktualizacji, choć nowa wersja już działała. Teraz samo przechodzi na nową wersję.
 

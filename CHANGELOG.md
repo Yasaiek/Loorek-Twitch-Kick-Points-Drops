@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.11.2
+- ⚡ **No more Christmas decorations.** Santa behind the pointer and the fairy lights are gone, on the website too. On the progress bar Loorek rides his skateboard again. Snow stays only as weather you can turn on in Settings → Themes and atmosphere.
+
 ## 0.11.1
 - 🔧 **The window keeps up after an update.** An open Loorek window could freeze after an update, although the new version was already running. Now it switches to the new version by itself.
 
